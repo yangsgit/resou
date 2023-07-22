@@ -1,0 +1,226 @@
+package controllers
+
+import (
+	"crypto/tls"
+	"encoding/json"
+	"errors"
+	"fmt"
+	"github.com/golang-jwt/jwt"
+	gomail "gopkg.in/gomail.v2"
+	"hash/fnv"
+	"hottopic/models"
+	"math/rand"
+	"net/http"
+	"strconv"
+	"strings"
+	"time"
+)
+
+var (
+	secretKey string = "secretJwtKey"
+)
+
+var (
+	ErrNotAuthenticated     = errors.New("controllers: not authenticated")
+	ErrMsgNotAuthenticated  = "Not authenticated"
+	ErrNotAuthorized        = errors.New("controllers: not authorized")
+	ErrMsgNoAuthorized      = "Not authorized"
+	ErrSignUpExistedUser    = errors.New("controller: user is already existed ")
+	ErrMsgSignUpExistedUser = "User is already existed"
+)
+
+func SignUp(w http.ResponseWriter, r *http.Request) {
+	ss, err := models.MainService()
+	us := ss.User
+	if err != nil {
+		panic(err)
+	}
+	defer ss.Close()
+
+	var user models.User
+
+	err = json.NewDecoder(r.Body).Decode(&user)
+	if err != nil {
+		http.Error(w, err.Error(), http.StatusBadRequest)
+		return
+	}
+
+	//TODO: need to check the error
+	existedUser, _ := us.ByEmail(user.Email)
+
+	if existedUser != nil {
+		http.Error(w, ErrMsgSignUpExistedUser, http.StatusBadRequest)
+		return
+	}
+
+	if err != nil {
+		http.Error(w, err.Error(), http.StatusInternalServerError)
+		return
+	}
+	code := r.URL.Query().Get("code")
+	originalCode := us.FindCodeByEmail(user.Email)
+	if code == strconv.FormatUint(uint64(originalCode), 10) {
+		us.Create(&user)
+		w.Header().Set("Content-Type", "application/json")
+		json.NewEncoder(w).Encode(user)
+	} else {
+		http.Error(w, ErrMsgNoAuthorized, http.StatusForbidden)
+		return
+	}
+}
+
+func SignIn(w http.ResponseWriter, r *http.Request) {
+	var authdetails models.Verification
+	err := json.NewDecoder(r.Body).Decode(&authdetails)
+	if err != nil {
+		http.Error(w, err.Error(), http.StatusInternalServerError)
+		return
+	}
+	ss, err := models.MainService()
+	us := ss.User
+	if err != nil {
+		w.Header().Set("Content-Type", "application/json")
+		http.Error(w, err.Error(), http.StatusInternalServerError)
+		return
+	}
+	defer ss.Close()
+
+	code := us.FindCodeByEmail(authdetails.Email)
+	authUser, err1 := us.ByEmail(authdetails.Email)
+	if err1 != nil {
+		http.Error(w, err1.Error(), http.StatusNotFound)
+		return
+	}
+	if code != hash(authdetails.Code) {
+		http.Error(w, err.Error(), http.StatusInternalServerError)
+		return
+	}
+
+	validToken, err2 := GenerateJWT(authdetails.ID, authdetails.Email)
+
+	if err2 != nil {
+		http.Error(w, err.Error(), http.StatusInternalServerError)
+		return
+	}
+
+	token := models.Token{
+		Role:        "User",
+		TokenString: validToken,
+		UserID:      authUser.ID,
+	}
+
+	w.Header().Set("Content-Type", "application/json")
+	json.NewEncoder(w).Encode(token)
+}
+
+func Authorize(handler http.HandlerFunc) http.HandlerFunc {
+
+	return func(w http.ResponseWriter, r *http.Request) {
+		if r.Header["Authorization"] == nil {
+			http.Error(w, "token is empty", http.StatusBadRequest)
+			return
+		}
+		var mySigningKey = []byte(secretKey)
+		reqToken := r.Header.Get("Authorization")
+		tokenString := strings.Split(reqToken, "Bearer ")[1]
+		fmt.Printf("token string %s", tokenString)
+		token, err := jwt.Parse(tokenString, func(token *jwt.Token) (interface{}, error) {
+			if _, ok := token.Method.(*jwt.SigningMethodHMAC); !ok {
+				return nil, ErrNotAuthorized
+			}
+			return mySigningKey, nil
+		})
+		if err != nil {
+			http.Error(w, err.Error(), http.StatusForbidden)
+			return
+		}
+		if claims, ok := token.Claims.(jwt.MapClaims); ok && token.Valid {
+			fmt.Printf("claims[UserID]: %s", claims["UserID"])
+			id, ok := claims["UserID"].(string)
+			if ok {
+				r.Header.Set("UserID", id)
+				handler.ServeHTTP(w, r)
+				return
+			} else {
+				http.Error(w, "Failed to parse jwt token", http.StatusForbidden)
+			}
+		} else {
+			http.Error(w, "Invalid Token", http.StatusForbidden)
+		}
+	}
+}
+
+func GenerateJWT(id uint, email string) (string, error) {
+	var mySigningKey = []byte(secretKey)
+	token := jwt.New(jwt.SigningMethodHS256)
+	claims := token.Claims.(jwt.MapClaims)
+
+	claims["authorized"] = true
+	claims["email"] = email
+	claims["UserID"] = strconv.FormatUint(uint64(id), 10)
+	claims["issuedAt"] = time.Now()
+
+	token.Claims = claims
+	tokenString, err := token.SignedString(mySigningKey)
+	if err != nil {
+		return "", err
+	}
+	return tokenString, nil
+}
+
+func SendVerificationEmail(w http.ResponseWriter, r *http.Request) {
+	err := r.ParseForm()
+	email := r.Form.Get("email")
+	code, _ := generateEmailCode(email)
+
+	m := gomail.NewMessage()
+	m.SetHeader("From", "resoutopic@gmail.com")
+	m.SetHeader("To", email)
+	m.SetHeader("Subject", "Resou邮箱验证码")
+
+	if err != nil || code <= 0 {
+		http.Error(w, "Failed to generate code", http.StatusBadRequest)
+		return
+	}
+	m.SetBody("text/plain", fmt.Sprintf("验证码：%d", code))
+
+	// Settings for SMTP server
+	d := gomail.NewDialer("smtp.gmail.com", 587, "resoutopic@gmail.com", "ooghapldhaqwxycw")
+
+	// This is only needed when SSL/TLS certificate is not valid on server.
+	// In production this should be set to false.
+	d.TLSConfig = &tls.Config{InsecureSkipVerify: true}
+
+	// Now send E-Mail
+	if err := d.DialAndSend(m); err != nil {
+		fmt.Println(err)
+		http.Error(w, err.Error(), http.StatusInternalServerError)
+	}
+	return
+}
+
+func generateEmailCode(email string) (uint, error) {
+	code := uint(rand.Intn(9999))
+	ss, err := models.MainService()
+	if err != nil {
+		return 0, err
+	}
+	us := ss.User
+	authCode := &models.Verification{
+		Email: email,
+		Code:  hash(code),
+	}
+
+	err = us.CreateAuthCode(authCode)
+	if err != nil {
+		panic(err)
+	}
+	return code, nil
+}
+
+func hash(code uint) uint {
+	h := fnv.New32a()
+	str := strconv.FormatUint(uint64(code), 10)
+	h.Write([]byte(str))
+	return uint(h.Sum32())
+}

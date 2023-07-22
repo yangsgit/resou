@@ -1,0 +1,73 @@
+package controllers
+
+import (
+	"encoding/json"
+	"fmt"
+	"hottopic/models"
+	"net/http"
+	"strconv"
+)
+
+// /create-blog
+func CreateBlog(w http.ResponseWriter, r *http.Request) {
+	userID := r.Header.Get("UserID")
+	ss, err := models.MainService()
+	bs := ss.Blog
+	if err != nil {
+		http.Error(w, err.Error(), http.StatusInternalServerError)
+		return
+	}
+	defer ss.Close()
+	var blog models.Blog
+	err = json.NewDecoder(r.Body).Decode(&blog)
+	if err != nil {
+
+		http.Error(w, err.Error(), http.StatusBadRequest)
+		return
+	}
+	authorized := strconv.FormatUint(uint64(blog.UserID), 10) == userID
+	fmt.Printf("userID from token %s", userID)
+	if !authorized {
+		http.Error(w, ErrMsgNoAuthorized, http.StatusForbidden)
+		return
+	}
+	err = bs.Create(&blog)
+	if err != nil {
+		http.Error(w, err.Error(), http.StatusInternalServerError)
+		return
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(http.StatusOK)
+	fmt.Printf("%+v\n", blog)
+	json.NewEncoder(w).Encode(blog)
+}
+
+func DeleteBlog(w http.ResponseWriter, r *http.Request) {
+	userID := r.Header.Get("UserID")
+	ss, err := models.MainService()
+	bs := ss.Blog
+	if err != nil {
+		http.Error(w, err.Error(), http.StatusInternalServerError)
+		return
+	}
+	defer ss.Close()
+	var blog models.Blog
+	err = json.NewDecoder(r.Body).Decode(&blog)
+	if err != nil {
+		http.Error(w, err.Error(), http.StatusBadRequest)
+		return
+	}
+	authorized := ToString(blog.UserID) == userID
+	if !authorized {
+		http.Error(w, ErrMsgNoAuthorized, http.StatusForbidden)
+		return
+	}
+	err = bs.Delete(blog.ID)
+	if err != nil {
+		http.Error(w, err.Error(), http.StatusInternalServerError)
+		return
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(http.StatusOK)
+	json.NewEncoder(w).Encode(blog)
+}

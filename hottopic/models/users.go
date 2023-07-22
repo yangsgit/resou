@@ -1,0 +1,70 @@
+package models
+
+import (
+	"errors"
+	"gorm.io/gorm"
+)
+
+var (
+	ErrNotFound       = errors.New("models: resource not found")
+	ErrInvalidID      = errors.New("models: ID provided is invalid")
+	ErrAlreadyExisted = errors.New("models: user already existed")
+	ErrWrongPassword  = errors.New("models: login with wrong password")
+)
+
+type User struct {
+	gorm.Model
+	Name    string `gorm:"not null; unique_index"`
+	Email   string `gorm:"not null; unique_index"`
+	profile string
+}
+
+func (us *UserService) ByID(id uint) (*User, error) {
+	var user User
+	err := us.db.Where("id = ?", id).First(&user).Error
+	return &user, err
+}
+
+func (us *UserService) Create(user *User) error {
+	return us.db.Create(user).Error
+}
+
+func (us *UserService) ByEmail(email string) (*User, error) {
+	var user User
+	err := us.db.Where("email = ?", email).First(&user).Error
+	return &user, err
+
+}
+
+func (us *UserService) Update(user *User) error {
+	return us.db.Save(user).Error
+}
+
+func (us *UserService) AutoMigrate() error {
+	if err := us.db.AutoMigrate(&User{}); err != nil {
+		return err
+	}
+	if err := us.db.AutoMigrate(&Verification{}); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (us *UserService) CreateAuthCode(verification *Verification) error {
+	if us.db.Model(&verification).Where("email = ?", verification.Email).Updates(&verification).RowsAffected == 0 {
+		err := us.db.Create(&verification).Error
+		if err != nil {
+			panic(err)
+		}
+	}
+	return nil
+}
+
+func (us *UserService) FindCodeByEmail(email string) uint {
+	var auth Verification
+	err := us.db.Where("email = ?", email).First(&Verification{}).Error
+	if err != nil {
+		panic(err)
+	}
+	return auth.Code
+}
