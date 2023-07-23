@@ -11,4 +11,6 @@ func main() {
 	}
 	defer ss.Close()
 	ss.AutoMigrateAll()
+	//code := ss.User.FindCodeByEmail("liyanghehe@gmail.com")
+	//fmt.Printf(strconv.Itoa(int(code)))
 }

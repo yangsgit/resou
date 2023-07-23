@@ -6,6 +6,7 @@ import (
 	"errors"
 	"fmt"
 	"github.com/golang-jwt/jwt"
+	"github.com/gorilla/mux"
 	gomail "gopkg.in/gomail.v2"
 	"hash/fnv"
 	"hottopic/models"
@@ -48,7 +49,7 @@ func SignUp(w http.ResponseWriter, r *http.Request) {
 	//TODO: need to check the error
 	existedUser, _ := us.ByEmail(user.Email)
 
-	if existedUser != nil {
+	if existedUser.Email == user.Email {
 		http.Error(w, ErrMsgSignUpExistedUser, http.StatusBadRequest)
 		return
 	}
@@ -57,9 +58,14 @@ func SignUp(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, err.Error(), http.StatusInternalServerError)
 		return
 	}
-	code := r.URL.Query().Get("code")
-	originalCode := us.FindCodeByEmail(user.Email)
-	if code == strconv.FormatUint(uint64(originalCode), 10) {
+	code := mux.Vars(r)["code"]
+	vcode, err := strconv.Atoi(code)
+	if err != nil {
+		panic(err)
+	}
+
+	hashedCode := us.FindCodeByEmail(user.Email)
+	if hash(uint(vcode)) == hashedCode {
 		us.Create(&user)
 		w.Header().Set("Content-Type", "application/json")
 		json.NewEncoder(w).Encode(user)
@@ -92,11 +98,11 @@ func SignIn(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if code != hash(authdetails.Code) {
-		http.Error(w, err.Error(), http.StatusInternalServerError)
+		http.Error(w, "Not Authorized", http.StatusInternalServerError)
 		return
 	}
 
-	validToken, err2 := GenerateJWT(authdetails.ID, authdetails.Email)
+	validToken, err2 := GenerateJWT(authUser.ID, authdetails.Email)
 
 	if err2 != nil {
 		http.Error(w, err.Error(), http.StatusInternalServerError)
@@ -136,6 +142,8 @@ func Authorize(handler http.HandlerFunc) http.HandlerFunc {
 		}
 		if claims, ok := token.Claims.(jwt.MapClaims); ok && token.Valid {
 			fmt.Printf("claims[UserID]: %s", claims["UserID"])
+			fmt.Printf("claims[email]: %s", claims["email"])
+
 			id, ok := claims["UserID"].(string)
 			if ok {
 				r.Header.Set("UserID", id)
@@ -196,7 +204,8 @@ func SendVerificationEmail(w http.ResponseWriter, r *http.Request) {
 		fmt.Println(err)
 		http.Error(w, err.Error(), http.StatusInternalServerError)
 	}
-	return
+	w.Header().Set("Content-Type", "application/json")
+	json.NewEncoder(w).Encode(code)
 }
 
 func generateEmailCode(email string) (uint, error) {

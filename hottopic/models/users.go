@@ -14,9 +14,8 @@ var (
 
 type User struct {
 	gorm.Model
-	Name    string `gorm:"not null; unique_index"`
-	Email   string `gorm:"not null; unique_index"`
-	profile string
+	Name  string `gorm:"not null; unique_index"`
+	Email string `gorm:"not null; unique_index"`
 }
 
 func (us *UserService) ByID(id uint) (*User, error) {
@@ -33,7 +32,6 @@ func (us *UserService) ByEmail(email string) (*User, error) {
 	var user User
 	err := us.db.Where("email = ?", email).First(&user).Error
 	return &user, err
-
 }
 
 func (us *UserService) Update(user *User) error {
@@ -62,7 +60,7 @@ func (us *UserService) CreateAuthCode(verification *Verification) error {
 
 func (us *UserService) FindCodeByEmail(email string) uint {
 	var auth Verification
-	err := us.db.Where("email = ?", email).First(&Verification{}).Error
+	err := us.db.Where("email = ?", email).First(&auth).Error
 	if err != nil {
 		panic(err)
 	}
