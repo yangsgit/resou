@@ -11,7 +11,4 @@ import UIKit
 class OnboardingProcess {
     let appCoordinator = AppCoordinator.shared
     let authentication = AuthenticationManager.shared
-     func applicationDidFinishLaunch() {
-        appCoordinator.initTabViewController()
-    }
 }

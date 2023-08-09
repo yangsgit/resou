@@ -11,36 +11,35 @@ import UIKit
 
 class MeCoordinator {
     static let shared = MeCoordinator()
-    let authentication = AuthenticationManager.shared
     
     let navigationViewController: UINavigationController = UIStoryboard.init(name: "Me", bundle: nil).instantiateViewController(withIdentifier: "MeNavigation") as! MeAuthenticatedNavigation
     
-    var meAuthenticatedViewController: MeAuthenticatedTableViewController {
-        let vc = UIStoryboard.init(name: "Me", bundle: nil).instantiateViewController(withIdentifier: "MeAuthenticated") as! MeAuthenticatedTableViewController
-        let vm = MeAuthViewModel()
-        vc.viewModel = vm
-        vm.updateMeRootViewController = { [weak self] in
-            self?.updateRootViewInNavigationController()
-        }
-        return vc
-    }
+//    var meAuthenticatedViewController: MeAuthenticatedTableViewController {
+//        let vc = UIStoryboard.init(name: "Me", bundle: nil).instantiateViewController(withIdentifier: "MeAuthenticated") as! MeAuthenticatedTableViewController
+//        let vm = MeAuthViewModel()
+//        vc.viewModel = vm
+//        vm.updateMeRootViewController = { [weak self] in
+//            self?.updateRootViewInNavigationController()
+//        }
+//        return vc
+//    }
+//    
+//    var meUnAuthenticatedViewController: MeUnAuthenticatedTableViewController {
+//        let vc = UIStoryboard.init(name: "Me", bundle: nil).instantiateViewController(withIdentifier: "MeUnAuthenticated") as! MeUnAuthenticatedTableViewController
+//        vc.viewModel = MeUnAuthViewModel()
+//        return vc
+//    }
+//        
+//    var rootViewController: UINavigationController {
+//        updateRootViewInNavigationController()
+//        return self.navigationViewController
+//    }
     
-    var meUnAuthenticatedViewController: MeUnAuthenticatedTableViewController {
-        let vc = UIStoryboard.init(name: "Me", bundle: nil).instantiateViewController(withIdentifier: "MeUnAuthenticated") as! MeUnAuthenticatedTableViewController
-        vc.viewModel = MeUnAuthViewModel()
-        return vc
-    }
-        
-    var rootViewController: UINavigationController {
-        updateRootViewInNavigationController()
-        return self.navigationViewController
-    }
-    
-    func updateRootViewInNavigationController() {
-        if authentication.isAuthenticated {
-            navigationViewController.setViewControllers([meAuthenticatedViewController], animated: false)
-        } else {
-            navigationViewController.setViewControllers([meUnAuthenticatedViewController], animated: false)
-        }
-    }
+//    func updateRootViewInNavigationController() {
+//        if authentication.isAuthenticated {
+//            navigationViewController.setViewControllers([meAuthenticatedViewController], animated: false)
+//        } else {
+//            navigationViewController.setViewControllers([meUnAuthenticatedViewController], animated: false)
+//        }
+//    }
 }

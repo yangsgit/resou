@@ -1,12 +1,6 @@
-//
-//  NetworkManager.swift
-//  chastar
-//
-//  Created by Yang Li on 6/21/20.
-//  Copyright © 2020 Yang Li. All rights reserved.
-//
 
 import Foundation
+import Alamofire
 
 class RequestManager {
     static func loadData(webPath: WebPath, webParameters: WebParameters? = nil, completionHandler: @escaping (CustomError?,[String: Any]?)->()) {

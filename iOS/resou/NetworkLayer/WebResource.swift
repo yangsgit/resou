@@ -54,7 +54,7 @@ enum WebPath {
             restPath = "/users/email_verify_code/\(email)/"
         case .register(let code):
             restPath = "/users/register/\(code)/"
-        case .uploadJourney(let journey):
+        case .uploadJourney:
             restPath = ""
             
         }

@@ -52,8 +52,8 @@ class ImagePickerManager: NSObject, UIImagePickerControllerDelegate, UINavigatio
         }
     }
     
-    func imagePickerController(_ picker: UIImagePickerController, didFinishPickingMediaWithInfo info: [String : Any]) {
-        guard let image = info[UIImagePickerControllerOriginalImage] as? UIImage  else { return }
+    private func imagePickerController(_ picker: UIImagePickerController, didFinishPickingMediaWithInfo info: [String : Any]) {
+        guard let image = info[UIImagePickerController.InfoKey.originalImage.rawValue] as? UIImage  else { return }
         imagePickerViewController.dismiss(animated: true, completion: nil)
         self.imageHandler(image)
     }

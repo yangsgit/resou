@@ -3,7 +3,7 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 56;
+	objectVersion = 55;
 	objects = {
 
 /* Begin PBXBuildFile section */
@@ -13,6 +13,8 @@
 		8F350D592A5CEB4800625B22 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 8F350D572A5CEB4800625B22 /* Main.storyboard */; };
 		8F350D5B2A5CEB4B00625B22 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 8F350D5A2A5CEB4B00625B22 /* Assets.xcassets */; };
 		8F350D5E2A5CEB4B00625B22 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 8F350D5C2A5CEB4B00625B22 /* LaunchScreen.storyboard */; };
+		8F5E9CBC2A81DCB2002234D2 /* HotTopicViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F5E9CBB2A81DCB2002234D2 /* HotTopicViewController.swift */; };
+		8F5E9CBE2A81EBDE002234D2 /* DropDownView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F5E9CBD2A81EBDE002234D2 /* DropDownView.swift */; };
 		8F6E04C82A78506D005C65C8 /* AuthenticationCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F6E04C12A78506D005C65C8 /* AuthenticationCoordinator.swift */; };
 		8F6E04C92A78506D005C65C8 /* AuthenticationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F6E04C22A78506D005C65C8 /* AuthenticationManager.swift */; };
 		8F6E04CA2A78506D005C65C8 /* ResetPasswordViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F6E04C32A78506D005C65C8 /* ResetPasswordViewController.swift */; };
@@ -46,9 +48,12 @@
 		8F6E05162A7859DA005C65C8 /* CustomAlert.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F6E05122A7859DA005C65C8 /* CustomAlert.swift */; };
 		8F6E051A2A785B89005C65C8 /* OnboardingProcess.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F6E05182A785B89005C65C8 /* OnboardingProcess.swift */; };
 		8F6E051B2A785B89005C65C8 /* CSGuidanceVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F6E05192A785B89005C65C8 /* CSGuidanceVC.swift */; };
+		E85FFC4AC5B13313856FB854 /* Pods_resou.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9EB2BEB35C11FA5645FF064C /* Pods_resou.framework */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		301D917C749CA3A058A563A8 /* Pods-resou.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-resou.debug.xcconfig"; path = "Target Support Files/Pods-resou/Pods-resou.debug.xcconfig"; sourceTree = "<group>"; };
+		6184F64B5FFE3B222D8B676D /* Pods-resou.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-resou.release.xcconfig"; path = "Target Support Files/Pods-resou/Pods-resou.release.xcconfig"; sourceTree = "<group>"; };
 		8F350D4E2A5CEB4700625B22 /* resou.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = resou.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		8F350D512A5CEB4800625B22 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		8F350D532A5CEB4800625B22 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
@@ -57,6 +62,8 @@
 		8F350D5A2A5CEB4B00625B22 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		8F350D5D2A5CEB4B00625B22 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		8F350D5F2A5CEB4B00625B22 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		8F5E9CBB2A81DCB2002234D2 /* HotTopicViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HotTopicViewController.swift; sourceTree = "<group>"; };
+		8F5E9CBD2A81EBDE002234D2 /* DropDownView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DropDownView.swift; sourceTree = "<group>"; };
 		8F6E04C12A78506D005C65C8 /* AuthenticationCoordinator.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AuthenticationCoordinator.swift; sourceTree = "<group>"; };
 		8F6E04C22A78506D005C65C8 /* AuthenticationManager.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AuthenticationManager.swift; sourceTree = "<group>"; };
 		8F6E04C32A78506D005C65C8 /* ResetPasswordViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ResetPasswordViewController.swift; sourceTree = "<group>"; };
@@ -90,6 +97,7 @@
 		8F6E05122A7859DA005C65C8 /* CustomAlert.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = CustomAlert.swift; sourceTree = "<group>"; };
 		8F6E05182A785B89005C65C8 /* OnboardingProcess.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = OnboardingProcess.swift; sourceTree = "<group>"; };
 		8F6E05192A785B89005C65C8 /* CSGuidanceVC.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = CSGuidanceVC.swift; sourceTree = "<group>"; };
+		9EB2BEB35C11FA5645FF064C /* Pods_resou.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_resou.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -97,17 +105,28 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				E85FFC4AC5B13313856FB854 /* Pods_resou.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		15C6C38D8633E7FE1ABF91A5 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				9EB2BEB35C11FA5645FF064C /* Pods_resou.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
 		8F350D452A5CEB4700625B22 = {
 			isa = PBXGroup;
 			children = (
 				8F350D502A5CEB4800625B22 /* resou */,
 				8F350D4F2A5CEB4700625B22 /* Products */,
+				92092F4F5D5251D8F8715F81 /* Pods */,
+				15C6C38D8633E7FE1ABF91A5 /* Frameworks */,
 			);
 			sourceTree = "<group>";
 		};
@@ -177,6 +196,8 @@
 				8F6E04E12A7850D4005C65C8 /* DiscoverCoordinator.swift */,
 				8F6E04E22A7850D4005C65C8 /* DiscoverRootNavigationViewController.swift */,
 				8F6E04E32A7850D4005C65C8 /* Discover.storyboard */,
+				8F5E9CBB2A81DCB2002234D2 /* HotTopicViewController.swift */,
+				8F5E9CBD2A81EBDE002234D2 /* DropDownView.swift */,
 			);
 			path = Topic;
 			sourceTree = "<group>";
@@ -223,6 +244,15 @@
 			path = Onboarding;
 			sourceTree = "<group>";
 		};
+		92092F4F5D5251D8F8715F81 /* Pods */ = {
+			isa = PBXGroup;
+			children = (
+				301D917C749CA3A058A563A8 /* Pods-resou.debug.xcconfig */,
+				6184F64B5FFE3B222D8B676D /* Pods-resou.release.xcconfig */,
+			);
+			path = Pods;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -230,9 +260,11 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 8F350D622A5CEB4B00625B22 /* Build configuration list for PBXNativeTarget "resou" */;
 			buildPhases = (
+				CBA51B3862BE8B29F41BD098 /* [CP] Check Pods Manifest.lock */,
 				8F350D4A2A5CEB4700625B22 /* Sources */,
 				8F350D4B2A5CEB4700625B22 /* Frameworks */,
 				8F350D4C2A5CEB4700625B22 /* Resources */,
+				5BCF7C417D1309702F2AD0D7 /* [CP] Embed Pods Frameworks */,
 			);
 			buildRules = (
 			);
@@ -259,7 +291,7 @@
 				};
 			};
 			buildConfigurationList = 8F350D492A5CEB4700625B22 /* Build configuration list for PBXProject "resou" */;
-			compatibilityVersion = "Xcode 14.0";
+			compatibilityVersion = "Xcode 13.0";
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
@@ -293,12 +325,55 @@
 		};
 /* End PBXResourcesBuildPhase section */
 
+/* Begin PBXShellScriptBuildPhase section */
+		5BCF7C417D1309702F2AD0D7 /* [CP] Embed Pods Frameworks */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-resou/Pods-resou-frameworks-${CONFIGURATION}-input-files.xcfilelist",
+			);
+			name = "[CP] Embed Pods Frameworks";
+			outputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-resou/Pods-resou-frameworks-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-resou/Pods-resou-frameworks.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
+		CBA51B3862BE8B29F41BD098 /* [CP] Check Pods Manifest.lock */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
+				"${PODS_ROOT}/Manifest.lock",
+			);
+			name = "[CP] Check Pods Manifest.lock";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/Pods-resou-checkManifestLockResult.txt",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+			showEnvVarsInLog = 0;
+		};
+/* End PBXShellScriptBuildPhase section */
+
 /* Begin PBXSourcesBuildPhase section */
 		8F350D4A2A5CEB4700625B22 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 				8F6E04FD2A78593A005C65C8 /* LocalStorageManager.swift in Sources */,
+				8F5E9CBC2A81DCB2002234D2 /* HotTopicViewController.swift in Sources */,
 				8F6E051A2A785B89005C65C8 /* OnboardingProcess.swift in Sources */,
 				8F6E04CC2A78506D005C65C8 /* LoginViewController.swift in Sources */,
 				8F6E05082A785980005C65C8 /* NetworkLayerError.swift in Sources */,
@@ -320,6 +395,7 @@
 				8F6E04CA2A78506D005C65C8 /* ResetPasswordViewController.swift in Sources */,
 				8F6E04C92A78506D005C65C8 /* AuthenticationManager.swift in Sources */,
 				8F6E05162A7859DA005C65C8 /* CustomAlert.swift in Sources */,
+				8F5E9CBE2A81EBDE002234D2 /* DropDownView.swift in Sources */,
 				8F6E04CE2A78506D005C65C8 /* AuthenticationNavigationViewController.swift in Sources */,
 				8F6E04E82A785329005C65C8 /* AppCoordinator.swift in Sources */,
 				8F6E05152A7859DA005C65C8 /* CustomError.swift in Sources */,
@@ -471,6 +547,7 @@
 		};
 		8F350D632A5CEB4B00625B22 /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 301D917C749CA3A058A563A8 /* Pods-resou.debug.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
@@ -484,6 +561,7 @@
 				INFOPLIST_KEY_UIMainStoryboardFile = Main;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -499,6 +577,7 @@
 		};
 		8F350D642A5CEB4B00625B22 /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 6184F64B5FFE3B222D8B676D /* Pods-resou.release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
@@ -512,6 +591,7 @@
 				INFOPLIST_KEY_UIMainStoryboardFile = Main;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",

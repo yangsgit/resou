@@ -15,7 +15,7 @@ class LocalStorageManager {
         let fileManager = FileManager.default
         let paths = (NSSearchPathForDirectoriesInDomains(.documentDirectory, .userDomainMask, true)[0] as NSString).appendingPathComponent(imageID)
         let fixedImage = fixOrientation(img: image)
-        let imageData = UIImageJPEGRepresentation(fixedImage, 0.25)
+        let imageData = fixedImage.jpegData(compressionQuality: 0.25)
         return fileManager.createFile(atPath: paths as String, contents: imageData, attributes: nil)
     }
         
@@ -43,7 +43,7 @@ class LocalStorageManager {
         let fileManager = FileManager.default
         let paths = (NSSearchPathForDirectoriesInDomains(.documentDirectory, .userDomainMask, true)[0] as NSString).appendingPathComponent(id)
         let fixedImage = fixOrientation(img: image)
-        let imageData = UIImageJPEGRepresentation(fixedImage, 0.25)
+        let imageData = fixedImage.jpegData(compressionQuality: 0.25)
         if fileManager.createFile(atPath: paths as String, contents: imageData, attributes: nil) {
             return id
         } else {

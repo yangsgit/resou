@@ -26,7 +26,7 @@ class LoginViewController: UIViewController {
                 self.present(CustomAlert.warningAlert(title: "Error", description: err.description), animated: true, completion: nil)
             } else {
                 self.dismiss(animated: true, completion: nil)
-                MeCoordinator.shared.updateRootViewInNavigationController()
+//                MeCoordinator.shared.updateRootViewInNavigationController()
             }
         }
     }

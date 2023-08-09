@@ -1,88 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="21507" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="wLy-Ck-LCU">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="21507" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
     <device id="retina6_1" orientation="portrait" appearance="light"/>
     <dependencies>
+        <deployment identifier="iOS"/>
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="21505"/>
-        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
-        <capability name="System colors in document resources" minToolsVersion="11.0"/>
-        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
-    <scenes>
-        <!--话题-->
-        <scene sceneID="0QE-RA-uye">
-            <objects>
-                <viewController id="OOU-na-ORT" sceneMemberID="viewController">
-                    <view key="view" contentMode="scaleToFill" id="fnX-cm-cAy">
-                        <rect key="frame" x="0.0" y="0.0" width="414" height="896"/>
-                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
-                        <viewLayoutGuide key="safeArea" id="Mc2-SI-fXh"/>
-                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
-                    </view>
-                    <navigationItem key="navigationItem" title="话题" id="92p-rQ-0Ss"/>
-                    <connections>
-                        <segue destination="kIf-d8-mSH" kind="show" id="fdq-2Z-fPG"/>
-                    </connections>
-                </viewController>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="6oE-h9-fii" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
-            </objects>
-            <point key="canvasLocation" x="-2010" y="-2866"/>
-        </scene>
-        <!--View Controller-->
-        <scene sceneID="0ZZ-8d-hq5">
-            <objects>
-                <viewController id="kIf-d8-mSH" sceneMemberID="viewController">
-                    <view key="view" contentMode="scaleToFill" id="vzV-ed-Scr">
-                        <rect key="frame" x="0.0" y="0.0" width="414" height="896"/>
-                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
-                        <viewLayoutGuide key="safeArea" id="tEQ-0l-Ww7"/>
-                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
-                    </view>
-                    <navigationItem key="navigationItem" id="8gb-CG-bYO"/>
-                </viewController>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="MSW-wd-uKA" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
-            </objects>
-            <point key="canvasLocation" x="-854" y="-2866"/>
-        </scene>
-        <!--Discover-->
-        <scene sceneID="C3W-eD-hxU">
-            <objects>
-                <navigationController storyboardIdentifier="DiscoverRootNavigationViewController" automaticallyAdjustsScrollViewInsets="NO" id="wLy-Ck-LCU" customClass="DiscoverRootNavigationViewController" customModule="resou" customModuleProvider="target" sceneMemberID="viewController">
-                    <tabBarItem key="tabBarItem" title="Discover" image="nav-outline" selectedImage="nav-solid" id="PRI-wx-KUx"/>
-                    <toolbarItems/>
-                    <navigationBar key="navigationBar" contentMode="scaleToFill" insetsLayoutMarginsFromSafeArea="NO" id="US6-z6-8kp">
-                        <rect key="frame" x="0.0" y="48" width="414" height="44"/>
-                        <autoresizingMask key="autoresizingMask"/>
-                    </navigationBar>
-                    <nil name="viewControllers"/>
-                    <connections>
-                        <segue destination="OOU-na-ORT" kind="relationship" relationship="rootViewController" id="M3n-9a-kdH"/>
-                    </connections>
-                </navigationController>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="Jbf-BC-bIn" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
-            </objects>
-            <point key="canvasLocation" x="-2863" y="-2866"/>
-        </scene>
-        <!--View Controller-->
-        <scene sceneID="pVl-jX-kbe">
-            <objects>
-                <viewController id="zZU-ab-sFy" sceneMemberID="viewController">
-                    <view key="view" contentMode="scaleToFill" id="9Ev-0q-vcd">
-                        <rect key="frame" x="0.0" y="0.0" width="414" height="896"/>
-                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
-                        <viewLayoutGuide key="safeArea" id="swz-L6-gCL"/>
-                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
-                    </view>
-                </viewController>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="Krr-EY-AZJ" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
-            </objects>
-            <point key="canvasLocation" x="47" y="-2866"/>
-        </scene>
-    </scenes>
-    <resources>
-        <image name="nav-outline" width="24" height="24"/>
-        <image name="nav-solid" width="24" height="24"/>
-        <systemColor name="systemBackgroundColor">
-            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-        </systemColor>
-    </resources>
+    <scenes/>
 </document>

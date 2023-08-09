@@ -4,24 +4,7 @@
     <option name="autoReloadType" value="ALL" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="f4abcf3e-a338-413f-b716-aab2945a9f6a" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/iOS/resou/Assets.xcassets/stary_night.imageset/Contents.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/iOS/resou/Assets.xcassets/stary_night.imageset/wwqhmnmhny.jpeg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/iOS/resou/Onboarding/CSGuidanceVC.swift" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/iOS/resou/Onboarding/OnboardingProcess.swift" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/iOS/resou/Storage/Configuration.plist" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/iOS/resou/Storage/ConfigurationManager.swift" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/iOS/resou/Storage/LocalStorageManager.swift" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/iOS/resou/Topic/Discover.storyboard" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/iOS/resou/Topic/DiscoverCoordinator.swift" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/iOS/resou/Topic/DiscoverRootNavigationViewController.swift" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/iOS/resou.xcodeproj/project.pbxproj" beforeDir="false" afterPath="$PROJECT_DIR$/iOS/resou.xcodeproj/project.pbxproj" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/iOS/resou.xcodeproj/project.xcworkspace/xcuserdata/yangli.xcuserdatad/UserInterfaceState.xcuserstate" beforeDir="false" afterPath="$PROJECT_DIR$/iOS/resou.xcodeproj/project.xcworkspace/xcuserdata/yangli.xcuserdatad/UserInterfaceState.xcuserstate" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/iOS/resou/AppDelegate.swift" beforeDir="false" afterPath="$PROJECT_DIR$/iOS/resou/AppDelegate.swift" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/iOS/resou/Base.lproj/LaunchScreen.storyboard" beforeDir="false" afterPath="$PROJECT_DIR$/iOS/resou/Base.lproj/LaunchScreen.storyboard" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/iOS/resou/Base.lproj/Main.storyboard" beforeDir="false" afterPath="$PROJECT_DIR$/iOS/resou/Base.lproj/Main.storyboard" afterDir="false" />
-    </list>
+    <list default="true" id="f4abcf3e-a338-413f-b716-aab2945a9f6a" name="Changes" comment="" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
