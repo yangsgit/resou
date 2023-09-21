@@ -2,7 +2,9 @@
 import UIKit
 
 class HotTopicViewController: UIViewController {
+
     
+    @IBOutlet weak var topicTableView: UITableView!
     
     private var titleButton: UIButton = {
         let button =  UIButton(type: .custom)
@@ -19,6 +21,8 @@ class HotTopicViewController: UIViewController {
     override func viewDidLoad() {
         titleButton.addTarget(self, action: #selector(clickOnButton), for: .touchUpInside)
         navigationItem.titleView = titleButton
+        self.topicTableView.delegate = self
+        self.topicTableView.dataSource = self
     }
     
     private var narrowDown: Bool = true {
@@ -35,5 +39,49 @@ class HotTopicViewController: UIViewController {
 
     @objc func clickOnButton() {
         narrowDown = !narrowDown
+        selectScope()
+    }
+    
+    
+    private func selectScope() {
+        let alert = UIAlertController(title: nil, message: nil, preferredStyle: .actionSheet)
+        
+        alert.addAction(UIAlertAction(title: "今日", style: .default , handler:{ (UIAlertAction)in
+            self.changeTitle(with: "今日")
+        }))
+        
+        alert.addAction(UIAlertAction(title: "7天", style: .default , handler:{ (UIAlertAction)in
+            self.changeTitle(with: "7天")
+        }))
+
+        alert.addAction(UIAlertAction(title: "30天", style: .default , handler:{ (UIAlertAction)in
+            self.changeTitle(with: "30天")
+        }))
+        
+        alert.addAction(UIAlertAction(title: "取消", style: .cancel, handler:{ (UIAlertAction)in
+            self.narrowDown = !self.narrowDown
+        }))
+
+        self.present(alert, animated: true, completion: {
+            print("completion block")
+        })
+    }
+    
+    private func changeTitle(with title: String) {
+        self.titleButton.setTitle(title, for: .normal)
+        narrowDown = !narrowDown
+    }
+}
+
+extension HotTopicViewController: UITableViewDelegate, UITableViewDataSource {
+    func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
+        return 10
+    }
+    
+    func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
+        let cell = UITableViewCell(style: .default, reuseIdentifier: "TOPICCELL")
+        cell.textLabel?.text = "# hot topic"
+        cell.textLabel?.font = .preferredFont(forTextStyle: .headline)
+        return cell
     }
 }

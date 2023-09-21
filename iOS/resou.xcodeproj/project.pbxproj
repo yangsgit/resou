@@ -32,7 +32,6 @@
 		8F6E04DF2A78508D005C65C8 /* MeUnAuthViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F6E04D72A78508C005C65C8 /* MeUnAuthViewModel.swift */; };
 		8F6E04E42A7850D4005C65C8 /* DiscoverCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F6E04E12A7850D4005C65C8 /* DiscoverCoordinator.swift */; };
 		8F6E04E52A7850D4005C65C8 /* DiscoverRootNavigationViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F6E04E22A7850D4005C65C8 /* DiscoverRootNavigationViewController.swift */; };
-		8F6E04E62A7850D4005C65C8 /* Discover.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 8F6E04E32A7850D4005C65C8 /* Discover.storyboard */; };
 		8F6E04E82A785329005C65C8 /* AppCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F6E04E72A785329005C65C8 /* AppCoordinator.swift */; };
 		8F6E04EA2A785348005C65C8 /* RootTabBarViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F6E04E92A785348005C65C8 /* RootTabBarViewController.swift */; };
 		8F6E04FD2A78593A005C65C8 /* LocalStorageManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F6E04FA2A78593A005C65C8 /* LocalStorageManager.swift */; };
@@ -83,7 +82,6 @@
 		8F6E04D72A78508C005C65C8 /* MeUnAuthViewModel.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MeUnAuthViewModel.swift; sourceTree = "<group>"; };
 		8F6E04E12A7850D4005C65C8 /* DiscoverCoordinator.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = DiscoverCoordinator.swift; sourceTree = "<group>"; };
 		8F6E04E22A7850D4005C65C8 /* DiscoverRootNavigationViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = DiscoverRootNavigationViewController.swift; sourceTree = "<group>"; };
-		8F6E04E32A7850D4005C65C8 /* Discover.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; path = Discover.storyboard; sourceTree = "<group>"; };
 		8F6E04E72A785329005C65C8 /* AppCoordinator.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AppCoordinator.swift; sourceTree = "<group>"; };
 		8F6E04E92A785348005C65C8 /* RootTabBarViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RootTabBarViewController.swift; sourceTree = "<group>"; };
 		8F6E04FA2A78593A005C65C8 /* LocalStorageManager.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = LocalStorageManager.swift; sourceTree = "<group>"; };
@@ -199,7 +197,6 @@
 			children = (
 				8F6E04E12A7850D4005C65C8 /* DiscoverCoordinator.swift */,
 				8F6E04E22A7850D4005C65C8 /* DiscoverRootNavigationViewController.swift */,
-				8F6E04E32A7850D4005C65C8 /* Discover.storyboard */,
 				8F5E9CBB2A81DCB2002234D2 /* HotTopicViewController.swift */,
 				8F5E9CBD2A81EBDE002234D2 /* DropDownView.swift */,
 				8FEFB0BC2A89BB6500C82188 /* TopicTableView.swift */,
@@ -325,7 +322,6 @@
 				8F6E04D82A78508D005C65C8 /* Me.storyboard in Resources */,
 				8F350D5B2A5CEB4B00625B22 /* Assets.xcassets in Resources */,
 				8F350D592A5CEB4800625B22 /* Main.storyboard in Resources */,
-				8F6E04E62A7850D4005C65C8 /* Discover.storyboard in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
