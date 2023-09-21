@@ -48,6 +48,8 @@
 		8F6E05162A7859DA005C65C8 /* CustomAlert.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F6E05122A7859DA005C65C8 /* CustomAlert.swift */; };
 		8F6E051A2A785B89005C65C8 /* OnboardingProcess.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F6E05182A785B89005C65C8 /* OnboardingProcess.swift */; };
 		8F6E051B2A785B89005C65C8 /* CSGuidanceVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F6E05192A785B89005C65C8 /* CSGuidanceVC.swift */; };
+		8FEFB0BD2A89BB6500C82188 /* TopicTableView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8FEFB0BC2A89BB6500C82188 /* TopicTableView.swift */; };
+		8FEFB0BF2A89BB7700C82188 /* TopicTableViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8FEFB0BE2A89BB7700C82188 /* TopicTableViewCell.swift */; };
 		E85FFC4AC5B13313856FB854 /* Pods_resou.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9EB2BEB35C11FA5645FF064C /* Pods_resou.framework */; };
 /* End PBXBuildFile section */
 
@@ -97,6 +99,8 @@
 		8F6E05122A7859DA005C65C8 /* CustomAlert.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = CustomAlert.swift; sourceTree = "<group>"; };
 		8F6E05182A785B89005C65C8 /* OnboardingProcess.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = OnboardingProcess.swift; sourceTree = "<group>"; };
 		8F6E05192A785B89005C65C8 /* CSGuidanceVC.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = CSGuidanceVC.swift; sourceTree = "<group>"; };
+		8FEFB0BC2A89BB6500C82188 /* TopicTableView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TopicTableView.swift; sourceTree = "<group>"; };
+		8FEFB0BE2A89BB7700C82188 /* TopicTableViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TopicTableViewCell.swift; sourceTree = "<group>"; };
 		9EB2BEB35C11FA5645FF064C /* Pods_resou.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_resou.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -198,6 +202,8 @@
 				8F6E04E32A7850D4005C65C8 /* Discover.storyboard */,
 				8F5E9CBB2A81DCB2002234D2 /* HotTopicViewController.swift */,
 				8F5E9CBD2A81EBDE002234D2 /* DropDownView.swift */,
+				8FEFB0BC2A89BB6500C82188 /* TopicTableView.swift */,
+				8FEFB0BE2A89BB7700C82188 /* TopicTableViewCell.swift */,
 			);
 			path = Topic;
 			sourceTree = "<group>";
@@ -397,6 +403,8 @@
 				8F6E05162A7859DA005C65C8 /* CustomAlert.swift in Sources */,
 				8F5E9CBE2A81EBDE002234D2 /* DropDownView.swift in Sources */,
 				8F6E04CE2A78506D005C65C8 /* AuthenticationNavigationViewController.swift in Sources */,
+				8FEFB0BF2A89BB7700C82188 /* TopicTableViewCell.swift in Sources */,
+				8FEFB0BD2A89BB6500C82188 /* TopicTableView.swift in Sources */,
 				8F6E04E82A785329005C65C8 /* AppCoordinator.swift in Sources */,
 				8F6E05152A7859DA005C65C8 /* CustomError.swift in Sources */,
 				8F6E05142A7859DA005C65C8 /* UITextView+DoneButton.swift in Sources */,
