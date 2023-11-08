@@ -4,7 +4,15 @@
     <option name="autoReloadType" value="ALL" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="f4abcf3e-a338-413f-b716-aab2945a9f6a" name="Changes" comment="" />
+    <list default="true" id="f4abcf3e-a338-413f-b716-aab2945a9f6a" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/iOS/Pods/Pods.xcodeproj/project.pbxproj" beforeDir="false" afterPath="$PROJECT_DIR$/iOS/Pods/Pods.xcodeproj/project.pbxproj" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/iOS/Pods/Pods.xcodeproj/xcuserdata/yangli.xcuserdatad/xcschemes/Alamofire.xcscheme" beforeDir="false" afterPath="$PROJECT_DIR$/iOS/Pods/Pods.xcodeproj/xcuserdata/yangli.xcuserdatad/xcschemes/Alamofire.xcscheme" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/iOS/Pods/Pods.xcodeproj/xcuserdata/yangli.xcuserdatad/xcschemes/Pods-resou.xcscheme" beforeDir="false" afterPath="$PROJECT_DIR$/iOS/Pods/Pods.xcodeproj/xcuserdata/yangli.xcuserdatad/xcschemes/Pods-resou.xcscheme" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/iOS/resou.xcodeproj/project.xcworkspace/xcuserdata/yangli.xcuserdatad/UserInterfaceState.xcuserstate" beforeDir="false" afterPath="$PROJECT_DIR$/iOS/resou.xcodeproj/project.xcworkspace/xcuserdata/yangli.xcuserdatad/UserInterfaceState.xcuserstate" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/iOS/resou.xcodeproj/xcuserdata/yangli.xcuserdatad/xcschemes/xcschememanagement.plist" beforeDir="false" afterPath="$PROJECT_DIR$/iOS/resou.xcodeproj/xcuserdata/yangli.xcuserdatad/xcschemes/xcschememanagement.plist" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/iOS/resou.xcworkspace/xcuserdata/yangli.xcuserdatad/UserInterfaceState.xcuserstate" beforeDir="false" afterPath="$PROJECT_DIR$/iOS/resou.xcworkspace/xcuserdata/yangli.xcuserdatad/UserInterfaceState.xcuserstate" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
