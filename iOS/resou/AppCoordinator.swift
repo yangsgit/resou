@@ -18,6 +18,5 @@ class AppCoordinator {
         return tabBarController
     }()
     let discoverCoordinator = DiscoverCoordinator.shared
-    let meCoordinator = MeCoordinator.shared
     let authentication = AuthenticationManager.shared
 }

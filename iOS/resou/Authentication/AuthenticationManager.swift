@@ -26,13 +26,20 @@ class AuthenticationManager {
             if let error = error {
                 completionHandler(error)
             } else if let token = responseDict?["token"] as? String {
-                self?  .configuration.setValue(key: .jwt, value: token)
+                let _ = self?.configuration.setValue(key: .jwt, value: token)
                 completionHandler(nil)
             }
         }
     }
     
     func logout() {
-        configuration.setValue(key: .jwt, value: "")
+        let _ = configuration.setValue(key: .jwt, value: "")
+    }
+    
+    var authController: AuthenticationEntryController {
+        let storyboard = UIStoryboard(name: "Main", bundle: nil)
+        let auth = storyboard.instantiateViewController(withIdentifier: "AuthenticationEntryController") as! AuthenticationEntryController
+        auth.isModalInPresentation = true
+        return auth
     }
 }

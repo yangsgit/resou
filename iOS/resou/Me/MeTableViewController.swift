@@ -16,23 +16,34 @@ enum TableRow: Int {
     case rowNumber
 }
 
-class MeAuthenticatedTableViewController: UITableViewController {
-
+class MeTableViewController: UITableViewController {
+    
     @IBOutlet weak var profileButton: UIButton!
-    var viewModel: MeAuthViewModel!
+    
+    let authManager = AuthenticationManager.shared
+    var viewModel: MeAuthViewModel?
     var imagePicker: ImagePickerManager?
     
     
     override func viewDidLoad() {
         super.viewDidLoad()
-        self.profileButton.setImage(viewModel.profileImage, for: .normal)
+        if !authManager.isAuthenticated {
+            let auth = authManager.authController
+            self.navigationController?.pushViewController(auth, animated: false)
+            auth.navigationItem.hidesBackButton = true
+        }
+        self.profileButton.setImage(viewModel?.profileImage, for: .normal)
+    }
+    
+    override func viewDidAppear(_ animated: Bool) {
+
     }
     
     @IBAction func ProfileTapped(_ sender: UIButton) {
         // open action view and take photo or select photo
         self.imagePicker = ImagePickerManager(viewController: self) { [weak self] image in
             self?.profileButton.setImage(image, for: .normal)
-            self?.viewModel.storeProfileImagePicked(image: image)
+            self?.viewModel?.storeProfileImagePicked(image: image)
         }
         imagePicker?.showActionSheet(title: "Update Profile", message: nil)
     }
@@ -53,7 +64,7 @@ class MeAuthenticatedTableViewController: UITableViewController {
         
         switch indexPath.row {
         case TableRow.logout.rawValue:
-            viewModel.logout()
+            viewModel?.logout()
         default:
             () // do nothing
         }

@@ -79,9 +79,7 @@ extension HotTopicViewController: UITableViewDelegate, UITableViewDataSource {
     }
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
-        let cell = UITableViewCell(style: .default, reuseIdentifier: "TOPICCELL")
-        cell.textLabel?.text = "# hot topic"
-        cell.textLabel?.font = .preferredFont(forTextStyle: .headline)
+        let cell = tableView.dequeueReusableCell(withIdentifier: "TOPICCELL", for: indexPath) as UITableViewCell
         return cell
     }
 }
