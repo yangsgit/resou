@@ -10,27 +10,11 @@ import Foundation
 import UIKit
 import Alamofire
 
-let domain: String = "http://127.0.0.1:8000"
-
-//enum WebMethod {
-//    case verifyEmail
-//    case register
-//    case login
-//
-//    var httpMethod: HttpMethod {
-//        switch self {
-//        case .verifyEmail:
-//            return .get
-//        case .login, .register:
-//            return .post
-//        }
-//    }
-//}
-
+let domain: String = "http://127.0.0.1:3000"
 
 enum WebPath {
     case verifyEmail(email: String)
-    case register(code: String)
+    case register(code: Int)
     case login
     case uploadJourney
     
@@ -49,9 +33,9 @@ enum WebPath {
         let restPath:String
         switch self {
         case .login:
-            restPath = "/login/"
+            restPath = "/signin"
         case .verifyEmail(let email):
-            restPath = "/users/email_verify_code/\(email)/"
+            restPath = "/sendEmailCode?email=\(email)"
         case .register(let code):
             restPath = "/users/register/\(code)/"
         case .uploadJourney:
@@ -64,15 +48,15 @@ enum WebPath {
 
 enum WebParameters {
     case verifyEmail
-    case register(name: String, mobile: String?, portrait: UIImage?, email: String, password: String)
-    case login(username: String, password: String)
+    case register(name: String, email: String)
+    case login(email: String, code: Int)
     
-    var parameters: [String: String] {
+    var parameters: [String: Any] {
         switch self {
-        case .register( let name, _,  _, let email, let password):
-            return ["username": name, "email": email, "password": password]
-        case .login(let username, let password):
-            return ["username": username, "password": password]
+        case .register( let name, let email):
+            return ["Name": name, "Email": email]
+        case .login(let username, let code):
+            return ["Email": username, "Code": code]
         default:
             return [:]
         }

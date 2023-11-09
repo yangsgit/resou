@@ -4,12 +4,13 @@ import Alamofire
 
 class RequestManager {
     static func loadData(webPath: WebPath, webParameters: WebParameters? = nil, completionHandler: @escaping (CustomError?,[String: Any]?)->()) {
-        AF.request(webPath.path, method: webPath.httpMethod, parameters: webParameters?.parameters).responseJSON { response in
-
+        AF.request(webPath.path, method: webPath.httpMethod, parameters: webParameters?.parameters, encoding: JSONEncoding.default).responseJSON { response in
+            debugPrint(response)
             guard let statusCode = response.response?.statusCode else {
-                completionHandler(CustomError(errorCode: NetworkLayerError.httpRequestError, innerError: response.error, description: "Failed to make http request"), nil)
+                completionHandler(CustomError(errorCode: NetworkLayerError.httpRequestError, innerError: response.error, description: "Failed to make the request"), nil)
                 return
             }
+            
             if statusCode >= 200 && statusCode < 400 {
                 if let responseData = response.value as? [String: Any] {
                     completionHandler(nil, responseData)
@@ -17,7 +18,7 @@ class RequestManager {
                     completionHandler(nil, nil)
                 }
             } else {
-                var errorDescription: String =  "Unknow error from server"
+                var errorDescription: String =  "Internal Error"
                 if let dic = response.value as? [String: Any], let message = getErrorMessage(responseValue: dic) {
                     errorDescription = message
                 }

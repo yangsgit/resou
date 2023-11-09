@@ -79,6 +79,7 @@ func SignIn(w http.ResponseWriter, r *http.Request) {
 	var authdetails models.Verification
 	err := json.NewDecoder(r.Body).Decode(&authdetails)
 	if err != nil {
+		fmt.Printf("sign in error is %s\n", err)
 		http.Error(w, err.Error(), http.StatusInternalServerError)
 		return
 	}

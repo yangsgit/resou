@@ -640,8 +640,8 @@
                     </view>
                     <navigationItem key="navigationItem" id="w3s-Qt-6s4"/>
                     <connections>
+                        <outlet property="code" destination="Ckx-YL-sh1" id="3im-EH-pIc"/>
                         <outlet property="email" destination="eRs-dn-awb" id="qez-sP-IUx"/>
-                        <outlet property="password" destination="Ckx-YL-sh1" id="3im-EH-pIc"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="ccq-wU-fcz" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>

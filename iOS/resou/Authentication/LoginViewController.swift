@@ -11,7 +11,9 @@ import UIKit
 class LoginViewController: UIViewController {
     
     @IBOutlet weak var email: UITextField!
-    @IBOutlet weak var password: UITextField!
+    @IBOutlet weak var code: UITextField!
+    let authManager = AuthenticationManager.shared
+    
     override func viewDidLoad() {
         super.viewDidLoad()
 
@@ -19,13 +21,21 @@ class LoginViewController: UIViewController {
     }
     
     @IBAction func sendVerificationCode(_ sender: UIButton) {
-        
+        if let email = email.text {
+            authManager.sendVerificationCode(email: email) { error in
+                if let err = error {
+                    self.present(CustomAlert.warningAlert(title: "Error", description: err.description), animated: true, completion: nil)
+                }else {
+                    self.present(CustomAlert.warningAlert(title: "Succeed", description: "The verification code has been sent, please check your email."), animated: true, completion: nil)
+                }
+            }
+        }
     }
     
     @IBAction func LoginBtnTap(_ sender: UIButton) {
-        guard let username = email.text else { return }
-        guard let password = password.text else { return }
-        AuthenticationManager.shared.login(username: username, password: password) { error in
+        guard let email = email.text else { return }
+        guard let code = Int(code.text ?? "0") else { return }
+        authManager.login(email: email, code: code) { error in
             if let err = error {
                 self.present(CustomAlert.warningAlert(title: "Error", description: err.description), animated: true, completion: nil)
             } else {

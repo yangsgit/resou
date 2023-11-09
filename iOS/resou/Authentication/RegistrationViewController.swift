@@ -33,20 +33,20 @@ class RegistrationViewController: UIViewController {
     }
     
     @IBAction func signup(_ sender: UIButton) {
-        guard let code = verifyCodeTextField.text, let email = emailTextField.text, let password = passwordTextField.text, let username = usernameField.text
+        guard let code = Int(verifyCodeTextField.text ?? ""), let email = emailTextField.text, let username = usernameField.text
             else {
                 self.present(CustomAlert.warningAlert(title: "", description: "Please fill all fields"), animated: true, completion: nil)
                 return
         }
         let path = WebPath.register(code: code)
-        let parameters = WebParameters.register(name: username, mobile: nil, portrait: nil, email: email, password: password)
+        let parameters = WebParameters.register(name: username, email: email)
         RequestManager.loadData(webPath: path, webParameters: parameters) { error, responseDict in
             if let err = error {
                 self.present(CustomAlert.warningAlert(title: "Error", description: err.description), animated: true, completion: nil)
             } else {
                 // login
                 let path = WebPath.login
-                let parameters = WebParameters.login(username: username, password: password)
+                let parameters = WebParameters.login(email: email, code: code)
                 RequestManager.loadData(webPath: path, webParameters: parameters) { (error, _) in
                     if let err = error {
                         self.present(CustomAlert.warningAlert(title: "Error", description: err.description), animated: true, completion: nil)
