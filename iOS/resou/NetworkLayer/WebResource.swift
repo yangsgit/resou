@@ -16,7 +16,7 @@ enum WebPath {
     case verifyEmail(email: String)
     case register(code: Int)
     case login
-    case uploadJourney
+    case uploadImage(userID: String)
     
     var httpMethod: HTTPMethod {
         switch self {
@@ -24,7 +24,7 @@ enum WebPath {
             return .get
         case .login,
             .register,
-            .uploadJourney:
+            .uploadImage:
             return .post
         }
     }
@@ -38,8 +38,8 @@ enum WebPath {
             restPath = "/sendEmailCode?email=\(email)"
         case .register(let code):
             restPath = "/users/register/\(code)/"
-        case .uploadJourney:
-            restPath = ""
+        case .uploadImage(let userID):
+            restPath = "/images/\(userID)"
             
         }
         return domain + restPath
@@ -50,6 +50,7 @@ enum WebParameters {
     case verifyEmail
     case register(name: String, email: String)
     case login(email: String, code: Int)
+    case uploadImage(imageID: String)
     
     var parameters: [String: Any] {
         switch self {
@@ -57,6 +58,8 @@ enum WebParameters {
             return ["Name": name, "Email": email]
         case .login(let username, let code):
             return ["Email": username, "Code": code]
+        case .uploadImage(let imageID):
+            return ["imageID": imageID]
         default:
             return [:]
         }

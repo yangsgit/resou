@@ -10,8 +10,9 @@ import UIKit
 
 enum TableRow: Int {
     case profile
-    case subsribe
-    case username
+    case userName
+    case createTopic
+    case myTopic
     case logout
     case rowNumber
 }
@@ -21,18 +22,14 @@ class MeTableViewController: UITableViewController {
     @IBOutlet weak var profileButton: UIButton!
     
     let authManager = AuthenticationManager.shared
-    var viewModel: MeAuthViewModel?
+    var viewModel = MeAuthViewModel()
     var imagePicker: ImagePickerManager?
     
     
     override func viewDidLoad() {
         super.viewDidLoad()
-        if !authManager.isAuthenticated {
-            let auth = authManager.authController
-            self.navigationController?.pushViewController(auth, animated: false)
-            auth.navigationItem.hidesBackButton = true
-        }
-        self.profileButton.setImage(viewModel?.profileImage, for: .normal)
+        showLoginIfNotAuthenticated()
+        self.profileButton.setImage(viewModel.profileImage, for: .normal)
     }
     
     override func viewDidAppear(_ animated: Bool) {
@@ -43,7 +40,15 @@ class MeTableViewController: UITableViewController {
         // open action view and take photo or select photo
         self.imagePicker = ImagePickerManager(viewController: self) { [weak self] image in
             self?.profileButton.setImage(image, for: .normal)
-            self?.viewModel?.storeProfileImagePicked(image: image)
+            if let id = self?.viewModel.storeProfileImagePicked(image: image) {
+                RequestManager.uploadImage(userID: ConfigurationManager.shared.getValue(key: .userID) as! String, image: image, imageID: id) { error, dict in
+                    if error != nil {
+                        let alert = CustomAlert.warningAlert(title: "Failed to upload image", description: error.debugDescription)
+                        self?.present(alert, animated: true)
+                    }
+                }
+            }
+            
         }
         imagePicker?.showActionSheet(title: "Update Profile", message: nil)
     }
@@ -64,9 +69,18 @@ class MeTableViewController: UITableViewController {
         
         switch indexPath.row {
         case TableRow.logout.rawValue:
-            viewModel?.logout()
+            viewModel.logout()
+            showLoginIfNotAuthenticated()
         default:
             () // do nothing
+        }
+    }
+    
+    func showLoginIfNotAuthenticated() {
+        if !authManager.isAuthenticated {
+            let auth = AppCoordinator.shared.authController
+            self.navigationController?.pushViewController(auth, animated: false)
+            auth.navigationItem.hidesBackButton = true
         }
     }
     

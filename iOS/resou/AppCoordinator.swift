@@ -11,12 +11,12 @@ import UIKit
 
 class AppCoordinator {
     static let shared = AppCoordinator()
-    
-    let tabBarViewController: UITabBarController = {
-        let mainStoryboard : UIStoryboard = UIStoryboard(name: "Main", bundle: nil)
-        let tabBarController: UITabBarController = mainStoryboard.instantiateViewController(withIdentifier: "ROOTTABBAR") as! UITabBarController
-        return tabBarController
-    }()
-    let discoverCoordinator = DiscoverCoordinator.shared
     let authentication = AuthenticationManager.shared
+
+    let authController: AuthenticationEntryController = {
+        let storyboard = UIStoryboard(name: "Main", bundle: nil)
+        let auth = storyboard.instantiateViewController(withIdentifier: "AuthenticationEntryController") as! AuthenticationEntryController
+        return auth
+    }()
+    
 }

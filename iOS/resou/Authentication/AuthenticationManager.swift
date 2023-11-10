@@ -12,17 +12,10 @@ import UIKit
 class AuthenticationManager {
     static let shared = AuthenticationManager()
     
-    
     public let configuration = ConfigurationManager.shared
     public var isAuthenticated: Bool {
         guard let jwtstr = configuration.getValue(key: .jwt) as? String, jwtstr.count > 0 else { return false }
         return true
-    }
-    public var authController: AuthenticationEntryController {
-        let storyboard = UIStoryboard(name: "Main", bundle: nil)
-        let auth = storyboard.instantiateViewController(withIdentifier: "AuthenticationEntryController") as! AuthenticationEntryController
-        auth.isModalInPresentation = true
-        return auth
     }
     
     // Server Api
@@ -40,9 +33,13 @@ class AuthenticationManager {
         RequestManager.loadData(webPath: path, webParameters: parameters) { [weak self] (error, responseDict) in
             if let error = error {
                 completionHandler(error)
-            } else if let token = responseDict?["token"] as? String {
+            }
+            if let token = responseDict?["token"] as? String,
+            let userID = responseDict?["userID"] as? Int {
                 let _ = self?.configuration.setValue(key: .jwt, value: token)
+                let _ = self?.configuration.setValue(key: .userID, value: userID)
                 completionHandler(nil)
+                AppCoordinator.shared.authController.popSelf()
             }
         }
     }

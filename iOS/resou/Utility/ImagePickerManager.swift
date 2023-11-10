@@ -23,6 +23,8 @@ class ImagePickerManager: NSObject, UIImagePickerControllerDelegate, UINavigatio
     init(viewController: UIViewController, imageHandler: @escaping (UIImage) -> Void) {
         self.viewController = viewController
         self.imageHandler = imageHandler
+        super.init()
+        imagePickerViewController.delegate = self
     }
     
     func showActionSheet(title: String?, message: String?) {
@@ -52,8 +54,8 @@ class ImagePickerManager: NSObject, UIImagePickerControllerDelegate, UINavigatio
         }
     }
     
-    private func imagePickerController(_ picker: UIImagePickerController, didFinishPickingMediaWithInfo info: [String : Any]) {
-        guard let image = info[UIImagePickerController.InfoKey.originalImage.rawValue] as? UIImage  else { return }
+    func imagePickerController(_ picker: UIImagePickerController, didFinishPickingMediaWithInfo info: [UIImagePickerController.InfoKey : Any]) {
+        guard let image = info[.originalImage] as? UIImage  else { return }
         imagePickerViewController.dismiss(animated: true, completion: nil)
         self.imageHandler(image)
     }

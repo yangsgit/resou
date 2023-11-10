@@ -28,6 +28,30 @@ class RequestManager {
         }
     }
      
+    static func uploadImage(userID: String, image: UIImage, imageID: String, webParameters: WebParameters? = nil, completionHandler: @escaping (CustomError?,[String: Any]?)->()) {
+        let imgData = image.jpegData(compressionQuality: 0.2)!
+        
+       AF.upload(multipartFormData: { multipartFormData in
+           multipartFormData.append(imgData, withName: "images",fileName: imageID, mimeType: "image/jpg")
+           if let params = webParameters?.parameters as? [String: String]  {
+               for (key, value) in params {
+                   multipartFormData.append(value.data(using: String.Encoding.utf8)!, withName: key)
+               } //Optional for extra parameters
+           }
+        },
+        to: WebPath.uploadImage(userID: userID).path).responseJSON { response in
+           switch response.result {
+           case .success(_):
+               let dict = response.value as? [String: Any]
+               print("Image upload succeed: \(String(describing: dict))")
+               completionHandler(nil, dict)
+           case .failure(let encodingError):
+               print(encodingError)
+               let customErr = CustomError(errorCode: NetworkLayerError.serverError, innerError: response.error, description: encodingError.localizedDescription)
+               completionHandler(customErr, nil)
+           }
+       }
+    }
     
     static func loadDecodable<A:Decodable>(webPath: WebPath, webParameters: WebParameters?, completionHandler: @escaping (CustomError?, A?) -> ()) {
         AF.request(webPath.path).responseDecodable(of: A.self) { response in

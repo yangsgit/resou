@@ -35,11 +35,11 @@ class LoginViewController: UIViewController {
     @IBAction func LoginBtnTap(_ sender: UIButton) {
         guard let email = email.text else { return }
         guard let code = Int(code.text ?? "0") else { return }
-        authManager.login(email: email, code: code) { error in
+        authManager.login(email: email, code: code) { [weak self] error in
             if let err = error {
-                self.present(CustomAlert.warningAlert(title: "Error", description: err.description), animated: true, completion: nil)
+                self?.present(CustomAlert.warningAlert(title: "Error", description: err.description), animated: true, completion: nil)
             } else {
-                self.dismiss(animated: true, completion: nil)
+                self?.dismiss(animated: true, completion: nil)
             }
         }
     }

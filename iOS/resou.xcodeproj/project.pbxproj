@@ -20,7 +20,6 @@
 		8F6E04CD2A78506D005C65C8 /* RegistrationViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F6E04C62A78506D005C65C8 /* RegistrationViewController.swift */; };
 		8F6E04D92A78508D005C65C8 /* MeAuthViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F6E04D12A78508C005C65C8 /* MeAuthViewModel.swift */; };
 		8F6E04DE2A78508D005C65C8 /* MeTableViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F6E04D62A78508C005C65C8 /* MeTableViewController.swift */; };
-		8F6E04E42A7850D4005C65C8 /* DiscoverCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F6E04E12A7850D4005C65C8 /* DiscoverCoordinator.swift */; };
 		8F6E04E52A7850D4005C65C8 /* DiscoverRootNavigationViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F6E04E22A7850D4005C65C8 /* DiscoverRootNavigationViewController.swift */; };
 		8F6E04E82A785329005C65C8 /* AppCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F6E04E72A785329005C65C8 /* AppCoordinator.swift */; };
 		8F6E04EA2A785348005C65C8 /* RootTabBarViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F6E04E92A785348005C65C8 /* RootTabBarViewController.swift */; };
@@ -28,7 +27,6 @@
 		8F6E04FE2A78593A005C65C8 /* Configuration.plist in Resources */ = {isa = PBXBuildFile; fileRef = 8F6E04FB2A78593A005C65C8 /* Configuration.plist */; };
 		8F6E04FF2A78593A005C65C8 /* ConfigurationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F6E04FC2A78593A005C65C8 /* ConfigurationManager.swift */; };
 		8F6E05052A785980005C65C8 /* RequestManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F6E05012A785980005C65C8 /* RequestManager.swift */; };
-		8F6E05062A785980005C65C8 /* Repository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F6E05022A785980005C65C8 /* Repository.swift */; };
 		8F6E05072A785980005C65C8 /* WebResource.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F6E05032A785980005C65C8 /* WebResource.swift */; };
 		8F6E05082A785980005C65C8 /* NetworkLayerError.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F6E05042A785980005C65C8 /* NetworkLayerError.swift */; };
 		8F6E05132A7859DA005C65C8 /* ImagePickerManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F6E050F2A7859DA005C65C8 /* ImagePickerManager.swift */; };
@@ -62,7 +60,6 @@
 		8F6E04C62A78506D005C65C8 /* RegistrationViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RegistrationViewController.swift; sourceTree = "<group>"; };
 		8F6E04D12A78508C005C65C8 /* MeAuthViewModel.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MeAuthViewModel.swift; sourceTree = "<group>"; };
 		8F6E04D62A78508C005C65C8 /* MeTableViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MeTableViewController.swift; sourceTree = "<group>"; };
-		8F6E04E12A7850D4005C65C8 /* DiscoverCoordinator.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = DiscoverCoordinator.swift; sourceTree = "<group>"; };
 		8F6E04E22A7850D4005C65C8 /* DiscoverRootNavigationViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = DiscoverRootNavigationViewController.swift; sourceTree = "<group>"; };
 		8F6E04E72A785329005C65C8 /* AppCoordinator.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AppCoordinator.swift; sourceTree = "<group>"; };
 		8F6E04E92A785348005C65C8 /* RootTabBarViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RootTabBarViewController.swift; sourceTree = "<group>"; };
@@ -70,7 +67,6 @@
 		8F6E04FB2A78593A005C65C8 /* Configuration.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = Configuration.plist; sourceTree = "<group>"; };
 		8F6E04FC2A78593A005C65C8 /* ConfigurationManager.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ConfigurationManager.swift; sourceTree = "<group>"; };
 		8F6E05012A785980005C65C8 /* RequestManager.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RequestManager.swift; sourceTree = "<group>"; };
-		8F6E05022A785980005C65C8 /* Repository.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Repository.swift; sourceTree = "<group>"; };
 		8F6E05032A785980005C65C8 /* WebResource.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = WebResource.swift; sourceTree = "<group>"; };
 		8F6E05042A785980005C65C8 /* NetworkLayerError.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = NetworkLayerError.swift; sourceTree = "<group>"; };
 		8F6E050F2A7859DA005C65C8 /* ImagePickerManager.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ImagePickerManager.swift; sourceTree = "<group>"; };
@@ -171,7 +167,6 @@
 			isa = PBXGroup;
 			children = (
 				8FEFB0C02ABD29A900C82188 /* Blog */,
-				8F6E04E12A7850D4005C65C8 /* DiscoverCoordinator.swift */,
 				8F6E04E22A7850D4005C65C8 /* DiscoverRootNavigationViewController.swift */,
 				8F5E9CBB2A81DCB2002234D2 /* HotTopicViewController.swift */,
 				8F5E9CBD2A81EBDE002234D2 /* DropDownView.swift */,
@@ -196,7 +191,6 @@
 			isa = PBXGroup;
 			children = (
 				8F6E05012A785980005C65C8 /* RequestManager.swift */,
-				8F6E05022A785980005C65C8 /* Repository.swift */,
 				8F6E05032A785980005C65C8 /* WebResource.swift */,
 				8F6E05042A785980005C65C8 /* NetworkLayerError.swift */,
 			);
@@ -369,8 +363,6 @@
 				8F350D522A5CEB4800625B22 /* AppDelegate.swift in Sources */,
 				8F6E05132A7859DA005C65C8 /* ImagePickerManager.swift in Sources */,
 				8F6E05052A785980005C65C8 /* RequestManager.swift in Sources */,
-				8F6E04E42A7850D4005C65C8 /* DiscoverCoordinator.swift in Sources */,
-				8F6E05062A785980005C65C8 /* Repository.swift in Sources */,
 				8F6E04EA2A785348005C65C8 /* RootTabBarViewController.swift in Sources */,
 				8F6E04C92A78506D005C65C8 /* AuthenticationManager.swift in Sources */,
 				8F6E05162A7859DA005C65C8 /* CustomAlert.swift in Sources */,

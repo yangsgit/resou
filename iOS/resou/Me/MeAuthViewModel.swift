@@ -13,18 +13,20 @@ class MeAuthViewModel {
     let authenticationManager = AuthenticationManager.shared
     let configurator = ConfigurationManager()
     
-    var updateMeRootViewController: () -> Void = {}
     var profileImage: UIImage? {
         guard let imageID = configurator.getValue(key: .profileImage) as? String else { return nil }
         return LocalStorageManager.getImage(imageID: imageID)
     }
     func logout() {
         authenticationManager.logout()
-        updateMeRootViewController()
     }
     
-    func storeProfileImagePicked(image: UIImage) {
-        guard let imageID = LocalStorageManager.saveImageAndGenerateID(image: image) else { return }
-        let _ = configurator.setValue(key: .profileImage, value: imageID)
+    func storeProfileImagePicked(image: UIImage) -> String? {
+        guard let imageID = LocalStorageManager.saveImageAndGenerateID(image: image) else { return nil }
+        if configurator.setValue(key: .profileImage, value: imageID) {
+            return imageID
+        }else {
+            return nil
+        }
     }
 }

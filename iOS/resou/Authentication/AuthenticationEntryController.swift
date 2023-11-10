@@ -2,5 +2,21 @@ import Foundation
 import UIKit
 
 class AuthenticationEntryController: UIViewController {
+    let authManager = AuthenticationManager.shared
     
+    override func viewDidAppear(_ animated: Bool) {
+        if let tabBarController = self.tabBarController, let items = tabBarController.tabBar.items {
+                items[1].isEnabled = false
+        }
+    }
+    
+    override func viewDidDisappear(_ animated: Bool) {
+        if let tabBarController = self.tabBarController, let items = tabBarController.tabBar.items {
+                items[1].isEnabled = true
+        }
+    }
+    
+    func popSelf() {
+        self.navigationController?.popToRootViewController(animated: false)
+    }
 }

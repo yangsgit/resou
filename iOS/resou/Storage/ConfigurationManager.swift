@@ -13,6 +13,7 @@ class ConfigurationManager {
     
     enum ConfigurationKey: String {
         case jwt
+        case userID
         case profileImage
     }
     
