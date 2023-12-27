@@ -4,7 +4,6 @@ import UIKit
 class BlogViewController: UIViewController {
         
     @IBOutlet weak var blogTableView: UITableView!
-    @IBOutlet weak var topicLabel: UILabel!
     
     override func viewDidLoad() {
         self.blogTableView.delegate = self

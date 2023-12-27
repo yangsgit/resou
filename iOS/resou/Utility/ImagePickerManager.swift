@@ -9,18 +9,13 @@
 import Foundation
 import UIKit
 
-protocol ImagePickerProvider {
-    var  viewController: UIViewController? { get }
-    var imageHandler: (UIImage) -> Void { get }
-}
-
 class ImagePickerManager: NSObject, UIImagePickerControllerDelegate, UINavigationControllerDelegate {
     weak var viewController: UIViewController?
-    var imageHandler: (UIImage) -> Void
+    var imageHandler: ((UIImage) -> Void)?
     
    let imagePickerViewController = UIImagePickerController()
     
-    init(viewController: UIViewController, imageHandler: @escaping (UIImage) -> Void) {
+    init(viewController: UIViewController?, imageHandler: ((UIImage) -> Void)?) {
         self.viewController = viewController
         self.imageHandler = imageHandler
         super.init()
@@ -57,6 +52,8 @@ class ImagePickerManager: NSObject, UIImagePickerControllerDelegate, UINavigatio
     func imagePickerController(_ picker: UIImagePickerController, didFinishPickingMediaWithInfo info: [UIImagePickerController.InfoKey : Any]) {
         guard let image = info[.originalImage] as? UIImage  else { return }
         imagePickerViewController.dismiss(animated: true, completion: nil)
-        self.imageHandler(image)
+        if let handler = self.imageHandler {
+            handler(image)
+        }
     }
 }

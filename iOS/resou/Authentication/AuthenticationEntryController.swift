@@ -10,7 +10,7 @@ class AuthenticationEntryController: UIViewController {
         }
     }
     
-    override func viewDidDisappear(_ animated: Bool) {
+    override func viewWillDisappear(_ animated: Bool) {
         if let tabBarController = self.tabBarController, let items = tabBarController.tabBar.items {
                 items[1].isEnabled = true
         }

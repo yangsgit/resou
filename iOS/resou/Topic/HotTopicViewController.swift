@@ -9,8 +9,9 @@ class HotTopicViewController: UIViewController {
     private var titleButton: UIButton = {
         let button =  UIButton(type: .custom)
         button.frame = CGRect(x: 0, y: 0, width: 100, height: 40)
-        button.backgroundColor = .red
+//        button.backgroundColor = .red
         button.setTitle("今日", for: .normal)
+        button.setTitleColor(.black, for: .normal)
         button.setImage(UIImage(named: "arrow-down"), for: .normal)
         button.semanticContentAttribute = .forceRightToLeft
         button.imageView?.contentMode = .scaleAspectFit
@@ -74,12 +75,20 @@ class HotTopicViewController: UIViewController {
 }
 
 extension HotTopicViewController: UITableViewDelegate, UITableViewDataSource {
+    
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        return 10
+        return MockTopic.topicArray.count
     }
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
-        let cell = tableView.dequeueReusableCell(withIdentifier: "TOPICCELL", for: indexPath) as UITableViewCell
+        let cell = tableView.dequeueReusableCell(withIdentifier: "TOPICCELL", for: indexPath) as! TopicTableViewCell
+        cell.topicLabel.text = MockTopic.topicArray[indexPath.row]
+        cell.rankingLabel.text = "\(indexPath.row + 1)"
         return cell
     }
+}
+
+
+struct MockTopic {
+    static let topicArray = ["冬至别熬夜", "2023年国际舞台上的中国风", "杨幂好像圣诞树", "腾讯游戏副总裁回应游戏新规", "运动员 饺子耳"]
 }
