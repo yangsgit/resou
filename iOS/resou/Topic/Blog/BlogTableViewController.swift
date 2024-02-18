@@ -9,6 +9,7 @@ class BlogViewController: UIViewController {
         self.blogTableView.delegate = self
         self.blogTableView.dataSource = self
     }
+    
 }
 
 extension BlogViewController: UITableViewDelegate, UITableViewDataSource {
