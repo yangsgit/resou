@@ -11,6 +11,36 @@ import (
 	"strconv"
 )
 
+func CommentOfBlog(w http.ResponseWriter, r *http.Request) {
+	TopicID := r.Header.Get("TopicID")
+	ss, err := models.MainService()
+	cs := ss.Comment
+	if err != nil {
+		http.Error(w, err.Error(), http.StatusInternalServerError)
+		return
+	}
+	defer ss.Close()
+	comments := cs.SearchByBlogID(TopicID)
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(http.StatusOK)
+	json.NewEncoder(w).Encode(comments)
+}
+
+func CommentOfUser(w http.ResponseWriter, r *http.Request) {
+	userID := r.Header.Get("UserID")
+	ss, err := models.MainService()
+	cs := ss.Comment
+	if err != nil {
+		http.Error(w, err.Error(), http.StatusInternalServerError)
+		return
+	}
+	defer ss.Close()
+	comments := cs.SearchByUserID(userID)
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(http.StatusOK)
+	json.NewEncoder(w).Encode(comments)
+}
+
 func CreateComment(w http.ResponseWriter, r *http.Request) {
 	ss, err := models.MainService()
 	as := ss.Comment
@@ -89,6 +119,7 @@ func UpdateComment(w http.ResponseWriter, r *http.Request) {
 	json.NewEncoder(w).Encode(article)
 }
 
+// upload multipule images
 func UploadImage(w http.ResponseWriter, r *http.Request) {
 	userID := r.Header.Get("UserID")
 	urlUserID := mux.Vars(r)["userID"]

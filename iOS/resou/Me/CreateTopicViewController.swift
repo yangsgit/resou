@@ -52,13 +52,43 @@ class CreateTopicViewController: UIViewController {
     }
     
     @IBAction func createTopic(_ sender: UIBarButtonItem) {
-        let topic = topicTextField.text
+        guard let topic = topicTextField.text else {
+            return
+        }
+        guard let content = contentTextView.text else { return }
         
-        let p1 = image1.image
-        let p2 = image2.image
-        let p3 = image3.image
-        let p4 = image4.image
+        var dict = [UIImage: String]()
+        var imageIDs = [String]()
+        if let p1 = image1.image {
+            dict[p1] = LocalStorageManager.generateImageID()
+            imageIDs.append(dict[p1]!)
+        }
+        if let p2 = image2.image {
+            dict[p2] = LocalStorageManager.generateImageID()
+            imageIDs.append(dict[p2]!)
+        }
+        if let p3 = image3.image {
+            dict[p3] = LocalStorageManager.generateImageID()
+            imageIDs.append(dict[p3]!)
+        }
+        if let p4 = image4.image {
+            dict[p4] = LocalStorageManager.generateImageID()
+            imageIDs.append(dict[p4]!)
+        }
         
-        let content = contentTextView.text
+        if let userID = ConfigurationManager.shared.getValue(key: .userID) as? String {
+            RequestManager.uploadImage(userID: userID, images: dict) { error, response in
+                if error != nil {
+                    //alert
+                }else {
+                    //uploaded
+                    RequestManager.loadData(webPath: .createTopic(userID: userID, images: imageIDs, Topic: topic, Content: content)) { error, responseDict in
+                        print(responseDict)
+                    }
+                }
+            }
+        }
+        
+        
     }
 }

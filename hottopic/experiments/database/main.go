@@ -1,7 +1,9 @@
 package main
 
 import (
+	"fmt"
 	"hottopic/models"
+	"strconv"
 )
 
 func main() {
@@ -11,6 +13,6 @@ func main() {
 	}
 	defer ss.Close()
 	ss.AutoMigrateAll()
-	//code := ss.User.FindCodeByEmail("liyanghehe@gmail.com")
-	//fmt.Printf(strconv.Itoa(int(code)))
+	code := ss.User.FindCodeByEmail("li@gmail.com")
+	fmt.Printf(strconv.Itoa(int(code)))
 }

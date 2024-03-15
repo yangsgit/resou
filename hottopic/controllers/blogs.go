@@ -8,6 +8,36 @@ import (
 	"strconv"
 )
 
+func BlogOfTopic(w http.ResponseWriter, r *http.Request) {
+	TopicID := r.Header.Get("TopicID")
+	ss, err := models.MainService()
+	bs := ss.Blog
+	if err != nil {
+		http.Error(w, err.Error(), http.StatusInternalServerError)
+		return
+	}
+	defer ss.Close()
+	blogs := bs.FindByTopic(TopicID)
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(http.StatusOK)
+	json.NewEncoder(w).Encode(blogs)
+}
+
+func BlogOfUser(w http.ResponseWriter, r *http.Request) {
+	userID := r.Header.Get("UserID")
+	ss, err := models.MainService()
+	bs := ss.Blog
+	if err != nil {
+		http.Error(w, err.Error(), http.StatusInternalServerError)
+		return
+	}
+	defer ss.Close()
+	blogs := bs.FindByUser(userID)
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(http.StatusOK)
+	json.NewEncoder(w).Encode(blogs)
+}
+
 // /create-blog
 func CreateBlog(w http.ResponseWriter, r *http.Request) {
 	userID := r.Header.Get("UserID")

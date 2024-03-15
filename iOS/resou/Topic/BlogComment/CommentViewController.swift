@@ -1,10 +1,3 @@
-//
-//  CommentViewController.swift
-//  resou
-//
-//  Created by Yang Li on 12/28/23.
-//
-
 import UIKit
 
 class CommentViewController: UIViewController {
@@ -21,14 +14,12 @@ class CommentViewController: UIViewController {
 
 extension CommentViewController: UITableViewDelegate, UITableViewDataSource {
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        <#code#>
+        return 0
     }
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
-        
+        return UITableViewCell()
     }
-    
-    
 }
 
 struct CommentViewModel {

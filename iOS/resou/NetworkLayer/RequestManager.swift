@@ -28,18 +28,24 @@ class RequestManager {
         }
     }
      
-    static func uploadImage(userID: String, image: UIImage, imageID: String, webParameters: WebParameters? = nil, completionHandler: @escaping (CustomError?,[String: Any]?)->()) {
-        let imgData = image.jpegData(compressionQuality: 0.2)!
-        
+    static func uploadImage(userID: String, images: [UIImage: String], webParameters: WebParameters? = nil, completionHandler: @escaping (CustomError?,[String: Any]?)->()) {
+        let imgData = images.map { (key: UIImage, value: String) in
+            return (key.jpegData(compressionQuality: 0.5)!, value)
+        }
        AF.upload(multipartFormData: { multipartFormData in
-           multipartFormData.append(imgData, withName: "images",fileName: imageID, mimeType: "image/jpg")
+           
+           for (imgData, imgID) in imgData {
+               multipartFormData.append(imgData, withName: "images",fileName: imgID, mimeType: "image/jpg")
+           }
+           
            if let params = webParameters?.parameters as? [String: String]  {
                for (key, value) in params {
                    multipartFormData.append(value.data(using: String.Encoding.utf8)!, withName: key)
                } //Optional for extra parameters
            }
         },
-        to: WebPath.uploadImage(userID: userID).path).responseJSON { response in
+        to: WebPath.uploadImage(userID: userID).path).responseJSON
+        { response in
            switch response.result {
            case .success(_):
                let dict = response.value as? [String: Any]

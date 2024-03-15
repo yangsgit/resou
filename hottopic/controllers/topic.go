@@ -8,6 +8,24 @@ import (
 	"strconv"
 )
 
+func TodayTopics(w http.ResponseWriter, r *http.Request) {
+	ss, err := models.MainService()
+	ts := ss.Topic
+	if err != nil {
+		http.Error(w, err.Error(), http.StatusInternalServerError)
+		return
+	}
+	defer ss.Close()
+	topics, err := ts.TodayTopics()
+	if err != nil {
+		http.Error(w, err.Error(), http.StatusInternalServerError)
+		return
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(http.StatusOK)
+	json.NewEncoder(w).Encode(topics)
+}
+
 // /create-topic
 func CreateTopic(w http.ResponseWriter, r *http.Request) {
 	userID := r.Header.Get("UserID")

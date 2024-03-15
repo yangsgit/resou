@@ -30,6 +30,60 @@ var (
 	ErrMsgSignUpExistedUser = "User is already existed"
 )
 
+func Subscribe(w http.ResponseWriter, r *http.Request) {
+	ss, err := models.MainService()
+	sus := ss.Subscribe
+	if err != nil {
+		panic(err)
+	}
+	defer ss.Close()
+
+	var sub models.Subscribe
+
+	err = json.NewDecoder(r.Body).Decode(&sub)
+	if err != nil {
+		http.Error(w, err.Error(), http.StatusBadRequest)
+		return
+	}
+
+	err = sus.Create(&sub)
+
+	if err != nil {
+		http.Error(w, err.Error(), http.StatusInternalServerError)
+		return
+	}
+
+	w.Header().Set("Content-Type", "application/json")
+	json.NewEncoder(w).Encode(sub)
+}
+
+func UnSubscribe(w http.ResponseWriter, r *http.Request) {
+	ss, err := models.MainService()
+	sus := ss.Subscribe
+	if err != nil {
+		panic(err)
+	}
+	defer ss.Close()
+
+	var sub models.Subscribe
+
+	err = json.NewDecoder(r.Body).Decode(&sub)
+	if err != nil {
+		http.Error(w, err.Error(), http.StatusBadRequest)
+		return
+	}
+
+	err = sus.Delete(&sub)
+
+	if err != nil {
+		http.Error(w, err.Error(), http.StatusInternalServerError)
+		return
+	}
+
+	w.Header().Set("Content-Type", "application/json")
+	json.NewEncoder(w).Encode(sub)
+}
+
 func SignUp(w http.ResponseWriter, r *http.Request) {
 	ss, err := models.MainService()
 	us := ss.User

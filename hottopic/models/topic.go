@@ -30,6 +30,12 @@ func (ts *TopicService) FindByName(name string) (*Topic, error) {
 	return &topic, err
 }
 
+func (ts *TopicService) TodayTopics() ([]Topic, error) {
+	var topics []Topic
+	err := ts.db.Limit(10).Find(&topics).Error
+	return topics, err
+}
+
 func (ts *TopicService) AutoMigrateTopic() error {
 	err := ts.db.AutoMigrate(&Topic{})
 	return err

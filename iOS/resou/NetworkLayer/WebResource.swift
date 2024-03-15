@@ -17,6 +17,7 @@ enum WebPath {
     case register(code: Int)
     case login
     case uploadImage(userID: String)
+    case createTopic(userID: String, images: [String], Topic: String, Content: String)
     
     var httpMethod: HTTPMethod {
         switch self {
@@ -24,7 +25,8 @@ enum WebPath {
             return .get
         case .login,
             .register,
-            .uploadImage:
+            .uploadImage,
+            .createTopic:
             return .post
         }
     }
@@ -40,7 +42,8 @@ enum WebPath {
             restPath = "/users/register/\(code)/"
         case .uploadImage(let userID):
             restPath = "/images/\(userID)"
-            
+        case .createTopic:
+            restPath = "/create-topic"
         }
         return domain + restPath
     }

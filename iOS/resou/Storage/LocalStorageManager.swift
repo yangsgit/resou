@@ -11,12 +11,36 @@ import UIKit
 
 class LocalStorageManager {
     // MARK: -File Persistence
-    static func saveImageAtDocumentsDirectory(image : UIImage, imageID: String) -> Bool {
+    static func saveImageAtDocumentsDirectory(image : UIImage, with imageID: String) -> Bool {
         let fileManager = FileManager.default
         let paths = (NSSearchPathForDirectoriesInDomains(.documentDirectory, .userDomainMask, true)[0] as NSString).appendingPathComponent(imageID)
         let fixedImage = fixOrientation(img: image)
         let imageData = fixedImage.jpegData(compressionQuality: 0.25)
         return fileManager.createFile(atPath: paths as String, contents: imageData, attributes: nil)
+    }
+    
+    static func saveImageAndGenerateID(image: UIImage) -> String? {
+        let id = Date().timeIntervalSinceReferenceDate.description
+        let fileManager = FileManager.default
+        let paths = (NSSearchPathForDirectoriesInDomains(.documentDirectory, .userDomainMask, true)[0] as NSString).appendingPathComponent(id)
+        let fixedImage = fixOrientation(img: image)
+        let imageData = fixedImage.jpegData(compressionQuality: 0.25)
+        if fileManager.createFile(atPath: paths as String, contents: imageData, attributes: nil) {
+            return id
+        } else {
+            NSLog("Error: failed to save file")
+            return nil
+        }
+    }
+    
+    static func saveImagesAndGenerateIDs(images: [UIImage]) -> [String] {
+        return images.map{
+            Self.saveImageAndGenerateID(image: $0) ?? "Failed to save image"
+        }
+    }
+    
+    static func generateImageID() -> String {
+        return Date().timeIntervalSinceReferenceDate.description
     }
         
     static func getImage(imageID: String, completionHandler: @escaping (UIImage?) -> Void) {
@@ -36,20 +60,6 @@ class LocalStorageManager {
             return UIImage(contentsOfFile: imagePath)
         }
         return nil
-    }
-    
-    static func saveImageAndGenerateID(image: UIImage) -> String? {
-        let id = Date().timeIntervalSinceReferenceDate.description
-        let fileManager = FileManager.default
-        let paths = (NSSearchPathForDirectoriesInDomains(.documentDirectory, .userDomainMask, true)[0] as NSString).appendingPathComponent(id)
-        let fixedImage = fixOrientation(img: image)
-        let imageData = fixedImage.jpegData(compressionQuality: 0.25)
-        if fileManager.createFile(atPath: paths as String, contents: imageData, attributes: nil) {
-            return id
-        } else {
-            NSLog("Error: failed to save file")
-            return nil
-        }
     }
         
     static func deleteImageAtDocumentsDirectory(imageID: String) {

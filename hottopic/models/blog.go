@@ -25,10 +25,16 @@ func (bs *BlogService) FindByID(id string) (*Blog, error) {
 	return &blog, err
 }
 
-func (bs *BlogService) FindByName(name string) (*Blog, error) {
-	var blog Blog
-	err := bs.db.Where("name = ?", name).First(&blog).Error
-	return &blog, err
+func (bs *BlogService) FindByUser(id string) []Blog {
+	var blogs []Blog
+	bs.db.Where("userid = ?", id).Find(&blogs)
+	return blogs
+}
+
+func (bs *BlogService) FindByTopic(id string) []Blog {
+	var blogs []Blog
+	bs.db.Where("topicid = ?", id).Find(&blogs)
+	return blogs
 }
 
 func (bs *BlogService) AutoMigrateBlog() error {
