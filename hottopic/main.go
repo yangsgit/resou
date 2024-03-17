@@ -13,16 +13,20 @@ func main() {
 	r.HandleFunc("/sendEmailCode", controllers.SendVerificationEmail)
 	r.HandleFunc("/signin", controllers.SignIn)
 	r.HandleFunc("/signup/{code:[0-9]+}", controllers.SignUp)
+
+	// topic
 	r.HandleFunc("/create-topic", controllers.Authorize(controllers.CreateTopic))
 	r.HandleFunc("/today-topics", controllers.TodayTopics)
-	r.HandleFunc("/create-blog", controllers.Authorize(controllers.CreateBlog))
+	r.HandleFunc("/all-topics", controllers.TodayTopics)
+
+	// blog & comment
+	r.HandleFunc("/create-blog/{UserID}", controllers.Authorize(controllers.CreateBlog))
 	r.HandleFunc("/delete-blog", controllers.Authorize(controllers.DeleteBlog))
-	r.HandleFunc("/blog-of-topic", controllers.BlogOfTopic)
-	r.HandleFunc("/blog-of-user", controllers.BlogOfUser)
+	r.HandleFunc("/blog-of-topic/{TopicID}", controllers.BlogOfTopic)
+	r.HandleFunc("/blog-of-user/{UserID}", controllers.BlogOfUser)
 	r.HandleFunc("/create-comment", controllers.Authorize(controllers.CreateComment))
 	r.HandleFunc("/delete-comment", controllers.Authorize(controllers.DeleteComment))
-	r.HandleFunc("/comment-of-blog", controllers.CommentOfBlog)
-	r.HandleFunc("/comment-of-user", controllers.CommentOfUser)
+	r.HandleFunc("/comment-of-blog/{BlogID}", controllers.CommentOfBlog)
 	r.HandleFunc("/images/{userID:[0-9]+}", controllers.Authorize(controllers.UploadImage))
 	r.HandleFunc("/images/{userID}/{imageID}", controllers.DownloadImage)
 	r.HandleFunc("/subscribe", controllers.Authorize(controllers.Subscribe))

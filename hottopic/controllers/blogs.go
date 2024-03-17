@@ -3,28 +3,39 @@ package controllers
 import (
 	"encoding/json"
 	"fmt"
+	"github.com/gorilla/mux"
 	"hottopic/models"
 	"net/http"
 	"strconv"
 )
 
 func BlogOfTopic(w http.ResponseWriter, r *http.Request) {
-	TopicID := r.Header.Get("TopicID")
+	vars := mux.Vars(r)
+	topid, ok := vars["TopicID"]
+	if !ok {
+		http.Error(w, "No Topic", http.StatusInternalServerError)
+		return
+	}
 	ss, err := models.MainService()
 	bs := ss.Blog
 	if err != nil {
-		http.Error(w, err.Error(), http.StatusInternalServerError)
+		http.Error(w, ErrMsgParameterOfUrl, http.StatusInternalServerError)
 		return
 	}
 	defer ss.Close()
-	blogs := bs.FindByTopic(TopicID)
+	blogs := bs.FindByTopic(topid)
 	w.Header().Set("Content-Type", "application/json")
 	w.WriteHeader(http.StatusOK)
 	json.NewEncoder(w).Encode(blogs)
 }
 
 func BlogOfUser(w http.ResponseWriter, r *http.Request) {
-	userID := r.Header.Get("UserID")
+	vars := mux.Vars(r)
+	userID, ok := vars["UserID"]
+	if !ok {
+		http.Error(w, ErrMsgParameterOfUrl, http.StatusInternalServerError)
+		return
+	}
 	ss, err := models.MainService()
 	bs := ss.Blog
 	if err != nil {

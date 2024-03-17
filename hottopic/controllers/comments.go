@@ -12,7 +12,12 @@ import (
 )
 
 func CommentOfBlog(w http.ResponseWriter, r *http.Request) {
-	TopicID := r.Header.Get("TopicID")
+	vars := mux.Vars(r)
+	blogID, ok := vars["BlogID"]
+	if !ok {
+		http.Error(w, ErrMsgParameterOfUrl, http.StatusInternalServerError)
+		return
+	}
 	ss, err := models.MainService()
 	cs := ss.Comment
 	if err != nil {
@@ -20,22 +25,7 @@ func CommentOfBlog(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	defer ss.Close()
-	comments := cs.SearchByBlogID(TopicID)
-	w.Header().Set("Content-Type", "application/json")
-	w.WriteHeader(http.StatusOK)
-	json.NewEncoder(w).Encode(comments)
-}
-
-func CommentOfUser(w http.ResponseWriter, r *http.Request) {
-	userID := r.Header.Get("UserID")
-	ss, err := models.MainService()
-	cs := ss.Comment
-	if err != nil {
-		http.Error(w, err.Error(), http.StatusInternalServerError)
-		return
-	}
-	defer ss.Close()
-	comments := cs.SearchByUserID(userID)
+	comments := cs.SearchByBlogID(blogID)
 	w.Header().Set("Content-Type", "application/json")
 	w.WriteHeader(http.StatusOK)
 	json.NewEncoder(w).Encode(comments)

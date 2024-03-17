@@ -27,13 +27,13 @@ func (bs *BlogService) FindByID(id string) (*Blog, error) {
 
 func (bs *BlogService) FindByUser(id string) []Blog {
 	var blogs []Blog
-	bs.db.Where("userid = ?", id).Find(&blogs)
+	bs.db.Where("user_id = ?", id).Find(&blogs)
 	return blogs
 }
 
 func (bs *BlogService) FindByTopic(id string) []Blog {
 	var blogs []Blog
-	bs.db.Where("topicid = ?", id).Find(&blogs)
+	bs.db.Where("topic_id = ?", id).Find(&blogs)
 	return blogs
 }
 

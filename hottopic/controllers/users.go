@@ -3,7 +3,6 @@ package controllers
 import (
 	"crypto/tls"
 	"encoding/json"
-	"errors"
 	"fmt"
 	"github.com/golang-jwt/jwt"
 	"github.com/gorilla/mux"
@@ -19,15 +18,6 @@ import (
 
 var (
 	secretKey string = "secretJwtKey"
-)
-
-var (
-	ErrNotAuthenticated     = errors.New("controllers: not authenticated")
-	ErrMsgNotAuthenticated  = "Not authenticated"
-	ErrNotAuthorized        = errors.New("controllers: not authorized")
-	ErrMsgNoAuthorized      = "Not authorized"
-	ErrSignUpExistedUser    = errors.New("controller: user is already existed ")
-	ErrMsgSignUpExistedUser = "User is already existed"
 )
 
 func Subscribe(w http.ResponseWriter, r *http.Request) {

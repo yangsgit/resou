@@ -28,15 +28,9 @@ func (cs *CommentService) SearchByID(ID uint) (*Comment, error) {
 	return &comment, err
 }
 
-func (cs *CommentService) SearchByUserID(id string) []Comment {
-	var comments []Comment
-	cs.db.Where("UserID = ?", id).Find(&comments)
-	return comments
-}
-
 func (cs *CommentService) SearchByBlogID(id string) []Comment {
 	var comments []Comment
-	cs.db.Where("BlogID = ?", id).Find(&comments)
+	cs.db.Where("Blog_ID = ?", id).Find(&comments)
 	return comments
 }
 
