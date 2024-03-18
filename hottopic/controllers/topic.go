@@ -8,7 +8,7 @@ import (
 	"strconv"
 )
 
-func TodayTopics(w http.ResponseWriter, r *http.Request) {
+func HotTopics(w http.ResponseWriter, r *http.Request) {
 	ss, err := models.MainService()
 	ts := ss.Topic
 	if err != nil {
@@ -16,7 +16,7 @@ func TodayTopics(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	defer ss.Close()
-	topics, err := ts.TodayTopics()
+	topics, err := ts.HotTopics()
 	if err != nil {
 		http.Error(w, err.Error(), http.StatusInternalServerError)
 		return

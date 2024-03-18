@@ -1,11 +1,3 @@
-//
-//  EndPoint.swift
-//  chastar
-//
-//  Created by Yang Li on 8/23/20.
-//  Copyright © 2020 Yang Li. All rights reserved.
-//
-
 import Foundation
 import UIKit
 import Alamofire
@@ -18,10 +10,12 @@ enum WebPath {
     case login
     case uploadImage(userID: String)
     case createTopic(userID: String, images: [String], Topic: String, Content: String)
+    case hotTopic
     
     var httpMethod: HTTPMethod {
         switch self {
-        case .verifyEmail:
+        case .verifyEmail,
+            .hotTopic:
             return .get
         case .login,
             .register,
@@ -32,20 +26,22 @@ enum WebPath {
     }
     
     var path: String {
-        let restPath:String
+        let path:String
         switch self {
         case .login:
-            restPath = "/signin"
+            path = "/signin"
         case .verifyEmail(let email):
-            restPath = "/sendEmailCode?email=\(email)"
+            path = "/sendEmailCode?email=\(email)"
         case .register(let code):
-            restPath = "/users/register/\(code)/"
+            path = "/users/register/\(code)/"
         case .uploadImage(let userID):
-            restPath = "/images/\(userID)"
+            path = "/images/\(userID)"
         case .createTopic:
-            restPath = "/create-topic"
+            path = "/create-topic"
+        case .hotTopic:
+            path = "/hot-topics"
         }
-        return domain + restPath
+        return domain + path
     }
 }
 

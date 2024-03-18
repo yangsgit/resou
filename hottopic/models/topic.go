@@ -1,6 +1,9 @@
 package models
 
-import "gorm.io/gorm"
+import (
+	"gorm.io/gorm"
+	"sort"
+)
 
 type Topic struct {
 	gorm.Model
@@ -32,8 +35,27 @@ func (ts *TopicService) FindByName(name string) (*Topic, error) {
 
 func (ts *TopicService) TodayTopics() ([]Topic, error) {
 	var topics []Topic
-	err := ts.db.Limit(10).Find(&topics).Error
+	err := ts.db.Find(&topics).Error
 	return topics, err
+}
+
+func (ts *TopicService) HotTopics() ([]Topic, error) {
+	var topics []Topic
+	err := ts.db.Find(&topics).Error
+	if err != nil {
+		return topics, err
+	}
+	TopicAndblogsCount := make(map[Topic]int64)
+	for i := range topics {
+		topicID := topics[i].ID
+		var count int64
+		ts.db.Model(&Blog{}).Where("topic_id = ?", topicID).Count(&count)
+		TopicAndblogsCount[topics[i]] = count
+	}
+	sort.SliceStable(topics, func(i, j int) bool {
+		return TopicAndblogsCount[topics[i]] > TopicAndblogsCount[topics[j]]
+	})
+	return topics, nil
 }
 
 func (ts *TopicService) AutoMigrateTopic() error {

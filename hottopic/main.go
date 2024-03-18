@@ -16,8 +16,7 @@ func main() {
 
 	// topic
 	r.HandleFunc("/create-topic", controllers.Authorize(controllers.CreateTopic))
-	r.HandleFunc("/today-topics", controllers.TodayTopics)
-	r.HandleFunc("/all-topics", controllers.TodayTopics)
+	r.HandleFunc("/hot-topics", controllers.HotTopics)
 
 	// blog & comment
 	r.HandleFunc("/create-blog/{UserID}", controllers.Authorize(controllers.CreateBlog))

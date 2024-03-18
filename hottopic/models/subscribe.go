@@ -13,8 +13,16 @@ func (ss *SubscribeService) Create(subscribe *Subscribe) error {
 }
 
 func (ss *SubscribeService) Delete(subscribe *Subscribe) error {
-	err := ss.db.Where("author = ?", subscribe.Author).Where("reader = ?", subscribe.Reader)
-	return err.Error
+	var subscription Subscribe
+	result := ss.db.Where("author = ?", subscribe.Author).Where("reader = ?", subscribe.Reader).First(&subscription)
+	if result.Error != nil {
+		return result.Error
+	}
+	result = ss.db.Unscoped().Delete(&subscription)
+	if result.Error != nil {
+		return result.Error
+	}
+	return nil
 }
 
 func (ss *SubscribeService) FindAllReaders(author uint) []Subscribe {
