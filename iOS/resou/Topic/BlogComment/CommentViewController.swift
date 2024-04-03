@@ -3,13 +3,28 @@ import UIKit
 class CommentViewController: UIViewController {
 
     @IBOutlet weak var commentTableView: UITableView!
-    var viewModel: CommentViewModel!
+    var blogID: String?
+    var viewModel: CommentViewModel = CommentViewModel(comments: []) {
+        didSet {
+            self.commentTableView.reloadData()
+        }
+    }
     
     override func viewDidLoad() {
         super.viewDidLoad()
-
     }
-
+    
+    override func viewWillAppear(_ animated: Bool) {
+        guard let currentBlog = blogID else { return }
+        RequestManager.loadDecodable(type: [Comment].self, webPath: .comments(blogID: currentBlog), webParameters: nil) {[weak self] result in
+            switch result {
+            case .success(let comments):
+                self?.viewModel = CommentViewModel(comments: comments ?? [])
+            case .failure(let error):
+                break
+            }
+        }
+    }
 }
 
 extension CommentViewController: UITableViewDelegate, UITableViewDataSource {
@@ -27,7 +42,7 @@ struct CommentViewModel {
 }
 
 
-struct Comment {
+struct Comment: Decodable {
     let userID: String
     let content: String
     let liked: Int

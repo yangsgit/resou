@@ -2,9 +2,14 @@
 import UIKit
 
 class HotTopicViewController: UIViewController {
-
     
     @IBOutlet weak var topicTableView: UITableView!
+    
+    var topicsArray: [Topic] = [] {
+        didSet {
+            self.topicTableView.reloadData()
+        }
+    }
     
     private var titleButton: UIButton = {
         let button =  UIButton(type: .custom)
@@ -47,18 +52,19 @@ class HotTopicViewController: UIViewController {
     private func selectScope() {
         let alert = UIAlertController(title: nil, message: nil, preferredStyle: .actionSheet)
         
-        alert.addAction(UIAlertAction(title: "今日", style: .default , handler:{ (UIAlertAction)in
-            self.changeTitle(with: "今日")
+        alert.addAction(UIAlertAction(title: "热门", style: .default , handler:{ (UIAlertAction)in
+            self.changeTitle(with: "热门")
         }))
+        
+        //
+        //        alert.addAction(UIAlertAction(title: "今日", style: .default , handler:{ (UIAlertAction)in
+        //            self.changeTitle(with: "今日")
+        //        }))
         
         alert.addAction(UIAlertAction(title: "7天", style: .default , handler:{ (UIAlertAction)in
             self.changeTitle(with: "7天")
         }))
 
-        alert.addAction(UIAlertAction(title: "30天", style: .default , handler:{ (UIAlertAction)in
-            self.changeTitle(with: "30天")
-        }))
-        
         alert.addAction(UIAlertAction(title: "取消", style: .cancel, handler:{ (UIAlertAction)in
             self.narrowDown = !self.narrowDown
         }))
@@ -72,23 +78,29 @@ class HotTopicViewController: UIViewController {
         self.titleButton.setTitle(title, for: .normal)
         narrowDown = !narrowDown
     }
+    
+    override func viewWillAppear(_ animated: Bool) {
+        RequestManager.loadDecodable(type: [Topic].self, webPath: .hotTopic, webParameters: nil) {[weak self] result in
+            switch result {
+            case .success(let topics):
+                self?.topicsArray = topics ?? []
+            case .failure(let error):
+                print(error)
+            }
+        }
+    }
 }
 
 extension HotTopicViewController: UITableViewDelegate, UITableViewDataSource {
     
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        return MockTopic.topicArray.count
+        return self.topicsArray.count
     }
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         let cell = tableView.dequeueReusableCell(withIdentifier: "TOPICCELL", for: indexPath) as! TopicTableViewCell
-        cell.topicLabel.text = MockTopic.topicArray[indexPath.row]
+        cell.topicLabel.text = self.topicsArray.map{$0.Title}[indexPath.row]
         cell.rankingLabel.text = "\(indexPath.row + 1)"
         return cell
     }
-}
-
-
-struct MockTopic {
-    static let topicArray = ["冬至别熬夜", "2023年国际舞台上的中国风", "杨幂好像圣诞树", "腾讯游戏副总裁回应游戏新规", "运动员 饺子耳"]
 }

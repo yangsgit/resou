@@ -13,6 +13,8 @@
 		8F25E0E72B3CBEFF007A4E6D /* ImageCarouselViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F25E0E62B3CBEFF007A4E6D /* ImageCarouselViewController.swift */; };
 		8F25E0EA2B3CC0A3007A4E6D /* PageViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F25E0E92B3CC0A3007A4E6D /* PageViewController.swift */; };
 		8F25E0ED2B3E0FB5007A4E6D /* CommentViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F25E0EC2B3E0FB5007A4E6D /* CommentViewController.swift */; };
+		8F25E0F02BA7F2A8007A4E6D /* Model.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F25E0EF2BA7F2A8007A4E6D /* Model.swift */; };
+		8F25E0F22BBC9934007A4E6D /* CommentCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F25E0F12BBC9934007A4E6D /* CommentCell.swift */; };
 		8F350D522A5CEB4800625B22 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F350D512A5CEB4800625B22 /* AppDelegate.swift */; };
 		8F350D542A5CEB4800625B22 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F350D532A5CEB4800625B22 /* SceneDelegate.swift */; };
 		8F350D562A5CEB4800625B22 /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F350D552A5CEB4800625B22 /* ViewController.swift */; };
@@ -57,6 +59,8 @@
 		8F25E0E62B3CBEFF007A4E6D /* ImageCarouselViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageCarouselViewController.swift; sourceTree = "<group>"; };
 		8F25E0E92B3CC0A3007A4E6D /* PageViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PageViewController.swift; sourceTree = "<group>"; };
 		8F25E0EC2B3E0FB5007A4E6D /* CommentViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommentViewController.swift; sourceTree = "<group>"; };
+		8F25E0EF2BA7F2A8007A4E6D /* Model.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Model.swift; sourceTree = "<group>"; };
+		8F25E0F12BBC9934007A4E6D /* CommentCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommentCell.swift; sourceTree = "<group>"; };
 		8F350D4E2A5CEB4700625B22 /* resou.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = resou.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		8F350D512A5CEB4800625B22 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		8F350D532A5CEB4800625B22 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
@@ -127,8 +131,22 @@
 			isa = PBXGroup;
 			children = (
 				8F25E0EC2B3E0FB5007A4E6D /* CommentViewController.swift */,
+				8F25E0F12BBC9934007A4E6D /* CommentCell.swift */,
 			);
 			path = BlogComment;
+			sourceTree = "<group>";
+		};
+		8F25E0EE2BA7F280007A4E6D /* HotTopic */ = {
+			isa = PBXGroup;
+			children = (
+				8F6E04E22A7850D4005C65C8 /* DiscoverRootNavigationViewController.swift */,
+				8F5E9CBB2A81DCB2002234D2 /* HotTopicViewController.swift */,
+				8F5E9CBD2A81EBDE002234D2 /* DropDownView.swift */,
+				8FEFB0BC2A89BB6500C82188 /* TopicTableView.swift */,
+				8FEFB0BE2A89BB7700C82188 /* TopicTableViewCell.swift */,
+				8F25E0EF2BA7F2A8007A4E6D /* Model.swift */,
+			);
+			path = HotTopic;
 			sourceTree = "<group>";
 		};
 		8F350D452A5CEB4700625B22 = {
@@ -196,14 +214,10 @@
 		8F6E04E02A7850D4005C65C8 /* Topic */ = {
 			isa = PBXGroup;
 			children = (
+				8F25E0EE2BA7F280007A4E6D /* HotTopic */,
 				8F25E0EB2B3E0F8F007A4E6D /* BlogComment */,
 				8F25E0E82B3CC08C007A4E6D /* ImageCarousel */,
 				8FEFB0C02ABD29A900C82188 /* Blog */,
-				8F6E04E22A7850D4005C65C8 /* DiscoverRootNavigationViewController.swift */,
-				8F5E9CBB2A81DCB2002234D2 /* HotTopicViewController.swift */,
-				8F5E9CBD2A81EBDE002234D2 /* DropDownView.swift */,
-				8FEFB0BC2A89BB6500C82188 /* TopicTableView.swift */,
-				8FEFB0BE2A89BB7700C82188 /* TopicTableViewCell.swift */,
 			);
 			path = Topic;
 			sourceTree = "<group>";
@@ -384,6 +398,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				8F25E0F02BA7F2A8007A4E6D /* Model.swift in Sources */,
 				8F6E04FD2A78593A005C65C8 /* LocalStorageManager.swift in Sources */,
 				8F25E0E22B362630007A4E6D /* TopicWholeTableViewCell.swift in Sources */,
 				8F5E9CBC2A81DCB2002234D2 /* HotTopicViewController.swift in Sources */,
@@ -406,6 +421,7 @@
 				8FEFB0BD2A89BB6500C82188 /* TopicTableView.swift in Sources */,
 				8F25E0E72B3CBEFF007A4E6D /* ImageCarouselViewController.swift in Sources */,
 				8F6E04E82A785329005C65C8 /* AppCoordinator.swift in Sources */,
+				8F25E0F22BBC9934007A4E6D /* CommentCell.swift in Sources */,
 				8F25E0ED2B3E0FB5007A4E6D /* CommentViewController.swift in Sources */,
 				8F6E05152A7859DA005C65C8 /* CustomError.swift in Sources */,
 				8F25E0E02AFEE03F007A4E6D /* CreateTopicViewController.swift in Sources */,

@@ -356,6 +356,56 @@
                             <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="m2O-tD-6DU">
                                 <rect key="frame" x="0.0" y="103" width="393" height="666"/>
                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                <prototypes>
+                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" insetsLayoutMarginsFromSafeArea="NO" selectionStyle="blue" hidesAccessoryWhenEditing="NO" indentationLevel="1" indentationWidth="0.0" rowHeight="117" id="Yzw-yA-OWQ" customClass="CommentCell" customModule="resou" customModuleProvider="target">
+                                        <rect key="frame" x="0.0" y="50" width="393" height="117"/>
+                                        <autoresizingMask key="autoresizingMask"/>
+                                        <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="Yzw-yA-OWQ" id="ZXS-HQ-cUq">
+                                            <rect key="frame" x="0.0" y="0.0" width="393" height="117"/>
+                                            <autoresizingMask key="autoresizingMask"/>
+                                            <subviews>
+                                                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="trailing" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="4C9-iW-Wlr" userLabel="like">
+                                                    <rect key="frame" x="253" y="92" width="120" height="25"/>
+                                                    <constraints>
+                                                        <constraint firstAttribute="width" constant="120" id="9dZ-rf-gcv"/>
+                                                        <constraint firstAttribute="height" constant="25" id="ISK-1h-KpS"/>
+                                                    </constraints>
+                                                    <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                                                    <state key="normal" title="50" backgroundImage="like"/>
+                                                    <buttonConfiguration key="configuration" style="plain" title="50">
+                                                        <backgroundConfiguration key="background" image="like" imageContentMode="scaleAspectFit"/>
+                                                        <directionalEdgeInsets key="contentInsets" top="0.0" leading="0.0" bottom="0.0" trailing="0.0"/>
+                                                    </buttonConfiguration>
+                                                </button>
+                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="dzo-an-oEh">
+                                                    <rect key="frame" x="50" y="11" width="323" height="81"/>
+                                                    <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                                    <nil key="textColor"/>
+                                                    <nil key="highlightedColor"/>
+                                                </label>
+                                                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="8XA-WL-X8w">
+                                                    <rect key="frame" x="0.0" y="0.0" width="35" height="35"/>
+                                                    <constraints>
+                                                        <constraint firstAttribute="width" constant="35" id="i1E-TR-pz7"/>
+                                                        <constraint firstAttribute="height" constant="35" id="xU1-g0-P9B"/>
+                                                    </constraints>
+                                                    <state key="normal" title="Button"/>
+                                                    <buttonConfiguration key="configuration" style="plain" title="Button"/>
+                                                </button>
+                                            </subviews>
+                                            <constraints>
+                                                <constraint firstAttribute="trailingMargin" secondItem="dzo-an-oEh" secondAttribute="trailing" id="6dF-3p-Ief"/>
+                                                <constraint firstItem="8XA-WL-X8w" firstAttribute="leading" secondItem="ZXS-HQ-cUq" secondAttribute="leading" id="7Gz-eg-fYn"/>
+                                                <constraint firstAttribute="bottom" secondItem="4C9-iW-Wlr" secondAttribute="bottom" id="82j-XT-kha"/>
+                                                <constraint firstItem="8XA-WL-X8w" firstAttribute="top" secondItem="ZXS-HQ-cUq" secondAttribute="top" id="AUj-NQ-3k5"/>
+                                                <constraint firstItem="4C9-iW-Wlr" firstAttribute="top" secondItem="dzo-an-oEh" secondAttribute="bottom" id="EBL-8a-d02"/>
+                                                <constraint firstItem="dzo-an-oEh" firstAttribute="top" secondItem="ZXS-HQ-cUq" secondAttribute="topMargin" id="gv1-Um-Ywq"/>
+                                                <constraint firstItem="dzo-an-oEh" firstAttribute="leading" secondItem="8XA-WL-X8w" secondAttribute="trailing" constant="15" id="l9g-PV-1bB"/>
+                                                <constraint firstAttribute="trailing" secondItem="4C9-iW-Wlr" secondAttribute="trailing" constant="20" id="wj5-Wp-ZDQ"/>
+                                            </constraints>
+                                        </tableViewCellContentView>
+                                    </tableViewCell>
+                                </prototypes>
                             </tableView>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="ccm-W1-fEw"/>
@@ -374,7 +424,7 @@
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="8yK-Po-UBk" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="244" y="-132"/>
+            <point key="canvasLocation" x="243.51145038167937" y="-132.3943661971831"/>
         </scene>
         <!--Tab Bar Controller-->
         <scene sceneID="ZK8-01-bwV">
