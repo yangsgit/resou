@@ -21,7 +21,7 @@ class CommentViewController: UIViewController {
             case .success(let comments):
                 self?.viewModel = CommentViewModel(comments: comments ?? [])
             case .failure(let error):
-                break
+                print(error)
             }
         }
     }

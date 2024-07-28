@@ -9,7 +9,7 @@ enum WebPath {
     case register(code: Int)
     case login
     case uploadImage(userID: String)
-    case createTopic(userID: String, images: [String], Topic: String, Content: String)
+    case createTopic(userID: String, images: String, Topic: String, Content: String)
     case hotTopic
     case comments(blogID: String)
     

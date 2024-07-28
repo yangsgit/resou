@@ -82,7 +82,8 @@ class CreateTopicViewController: UIViewController {
                     //alert
                 }else {
                     //uploaded
-                    RequestManager.loadData(webPath: .createTopic(userID: userID, images: imageIDs, Topic: topic, Content: content)) { error, responseDict in
+                    let images = imageIDs.joined(separator: ",")
+                    RequestManager.loadData(webPath: .createTopic(userID: userID, images: images, Topic: topic, Content: content)) { error, responseDict in
                         print(responseDict)
                     }
                 }

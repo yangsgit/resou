@@ -10,6 +10,7 @@ type Topic struct {
 	UserID  uint   `gorm:"not_null,index"`
 	Title   string `gorm:"not_null,unique"`
 	Content string `gorm:"not_null"`
+	Images  string
 }
 
 func (ts *TopicService) Create(topic *Topic) error {

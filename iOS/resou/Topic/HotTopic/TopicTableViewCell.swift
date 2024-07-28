@@ -12,4 +12,5 @@ class TopicTableViewCell: UITableViewCell {
     
     @IBOutlet weak var rankingLabel: UILabel!
     @IBOutlet weak var topicLabel: UILabel!
+    
 }
