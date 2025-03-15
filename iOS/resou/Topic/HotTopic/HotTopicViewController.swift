@@ -51,19 +51,22 @@ class HotTopicViewController: UIViewController {
     
     private func selectScope() {
         let alert = UIAlertController(title: nil, message: nil, preferredStyle: .actionSheet)
-        
-        alert.addAction(UIAlertAction(title: "热门", style: .default , handler:{ (UIAlertAction)in
-            self.changeTitle(with: "热门")
+
+        alert.addAction(UIAlertAction(title: "今日", style: .default , handler:{ (UIAlertAction)in
+            self.changeTitle(with: "今日")
         }))
-        
-        //
-        //        alert.addAction(UIAlertAction(title: "今日", style: .default , handler:{ (UIAlertAction)in
-        //            self.changeTitle(with: "今日")
-        //        }))
         
         alert.addAction(UIAlertAction(title: "7天", style: .default , handler:{ (UIAlertAction)in
             self.changeTitle(with: "7天")
         }))
+//
+//        alert.addAction(UIAlertAction(title: "30天", style: .default , handler:{ (UIAlertAction)in
+//            self.changeTitle(with: "30天")
+//        }))
+//
+//        alert.addAction(UIAlertAction(title: "", style: .default , handler:{ (UIAlertAction)in
+//            self.changeTitle(with: "30天")
+//        }))
 
         alert.addAction(UIAlertAction(title: "取消", style: .cancel, handler:{ (UIAlertAction)in
             self.narrowDown = !self.narrowDown
@@ -103,4 +106,13 @@ extension HotTopicViewController: UITableViewDelegate, UITableViewDataSource {
         cell.rankingLabel.text = "\(indexPath.row + 1)"
         return cell
     }
+    
+    func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+        let selectedTopic = topicsArray[indexPath.row]
+        
+        let vc = Coordinator.initializeViewController(with: "BlogViewController") as! BlogViewController
+        vc.blogTableViewModel = BlogTableViewModel(topic: selectedTopic)
+        self.navigationController?.pushViewController(vc, animated: true)
+    }
+    
 }

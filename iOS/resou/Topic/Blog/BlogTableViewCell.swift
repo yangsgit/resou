@@ -30,24 +30,18 @@ class BlogTableViewCell: UITableViewCell {
     func render(model: BlogCellMode) {
         self.content.text = model.content
         
-        if model.images.isEmpty {
-            imageHeight.constant = 0
-        }else {
-            imageHeight.constant = 80
-        }
-        
-        if let i1 = model.images.first {
-            image1.setBackgroundImage(UIImage(named: i1), for: .normal)
-        }
-        if model.images.indices.contains(1) {
-            image1.setBackgroundImage(UIImage(named: model.images[1]), for: .normal)
-        }
-        if model.images.indices.contains(2) {
-            image1.setBackgroundImage(UIImage(named: model.images[2]), for: .normal)
-        }
-        if model.images.indices.contains(3) {
-            image1.setBackgroundImage(UIImage(named: model.images[3]), for: .normal)
-        }
+//        if let i1 = model.images.first {
+//            image1.setBackgroundImage(UIImage(named: i1), for: .normal)
+//        }
+//        if model.images.indices.contains(1) {
+//            image1.setBackgroundImage(UIImage(named: model.images[1]), for: .normal)
+//        }
+//        if model.images.indices.contains(2) {
+//            image1.setBackgroundImage(UIImage(named: model.images[2]), for: .normal)
+//        }
+//        if model.images.indices.contains(3) {
+//            image1.setBackgroundImage(UIImage(named: model.images[3]), for: .normal)
+//        }
     }
 }
 

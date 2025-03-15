@@ -9,5 +9,4 @@ import Foundation
 
 struct BlogTableViewModel {
     let topic: Topic
-    let blogs: [Blog]
 }

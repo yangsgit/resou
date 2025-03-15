@@ -4,26 +4,7 @@
     <option name="autoReloadType" value="ALL" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="f4abcf3e-a338-413f-b716-aab2945a9f6a" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/iOS/resou/Topic/Blog/BlogTableViewModel.swift" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/resou.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/resou.iml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/hottopic/experiments/database/main.go" beforeDir="false" afterPath="$PROJECT_DIR$/hottopic/experiments/database/main.go" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/hottopic/models/blog.go" beforeDir="false" afterPath="$PROJECT_DIR$/hottopic/models/blog.go" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/hottopic/models/topic.go" beforeDir="false" afterPath="$PROJECT_DIR$/hottopic/models/topic.go" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/iOS/resou.xcodeproj/project.pbxproj" beforeDir="false" afterPath="$PROJECT_DIR$/iOS/resou.xcodeproj/project.pbxproj" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/iOS/resou.xcworkspace/xcuserdata/yangli.xcuserdatad/UserInterfaceState.xcuserstate" beforeDir="false" afterPath="$PROJECT_DIR$/iOS/resou.xcworkspace/xcuserdata/yangli.xcuserdatad/UserInterfaceState.xcuserstate" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/iOS/resou.xcworkspace/xcuserdata/yangli.xcuserdatad/xcdebugger/Breakpoints_v2.xcbkptlist" beforeDir="false" afterPath="$PROJECT_DIR$/iOS/resou.xcworkspace/xcuserdata/yangli.xcuserdatad/xcdebugger/Breakpoints_v2.xcbkptlist" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/iOS/resou/Base.lproj/Main.storyboard" beforeDir="false" afterPath="$PROJECT_DIR$/iOS/resou/Base.lproj/Main.storyboard" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/iOS/resou/Me/CreateTopicViewController.swift" beforeDir="false" afterPath="$PROJECT_DIR$/iOS/resou/Me/CreateTopicViewController.swift" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/iOS/resou/NetworkLayer/WebResource.swift" beforeDir="false" afterPath="$PROJECT_DIR$/iOS/resou/NetworkLayer/WebResource.swift" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/iOS/resou/Topic/Blog/BlogTableViewCell.swift" beforeDir="false" afterPath="$PROJECT_DIR$/iOS/resou/Topic/Blog/BlogTableViewCell.swift" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/iOS/resou/Topic/Blog/BlogTableViewController.swift" beforeDir="false" afterPath="$PROJECT_DIR$/iOS/resou/Topic/Blog/BlogTableViewController.swift" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/iOS/resou/Topic/Blog/TopicWholeTableViewCell.swift" beforeDir="false" afterPath="$PROJECT_DIR$/iOS/resou/Topic/Blog/TopicWholeTableViewCell.swift" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/iOS/resou/Topic/BlogComment/CommentViewController.swift" beforeDir="false" afterPath="$PROJECT_DIR$/iOS/resou/Topic/BlogComment/CommentViewController.swift" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/iOS/resou/Topic/HotTopic/Model.swift" beforeDir="false" afterPath="$PROJECT_DIR$/iOS/resou/Topic/Model.swift" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/iOS/resou/Topic/HotTopic/TopicTableViewCell.swift" beforeDir="false" afterPath="$PROJECT_DIR$/iOS/resou/Topic/HotTopic/TopicTableViewCell.swift" afterDir="false" />
-    </list>
+    <list default="true" id="f4abcf3e-a338-413f-b716-aab2945a9f6a" name="Changes" comment="" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />

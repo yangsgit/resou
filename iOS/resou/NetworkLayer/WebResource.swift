@@ -11,12 +11,14 @@ enum WebPath {
     case uploadImage(userID: String)
     case createTopic(userID: String, images: String, Topic: String, Content: String)
     case hotTopic
+    case blogs(topicID: Int)
     case comments(blogID: String)
     
     var httpMethod: HTTPMethod {
         switch self {
         case .verifyEmail,
             .hotTopic,
+            .blogs,
             .comments:
             return .get
         case .login,
@@ -42,6 +44,8 @@ enum WebPath {
             path = "/create-topic"
         case .hotTopic:
             path = "/hot-topics"
+        case .blogs(let topicID):
+            path = "/blog-of-topic/\(topicID)"
         case .comments(let blogID):
             path = "/comment-of-blog/\(blogID)"
         }
