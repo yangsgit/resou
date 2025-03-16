@@ -18,7 +18,7 @@ class ConfigurationManager {
     }
     
     func getValue(key: ConfigurationKey) -> Any? {
-        guard let value = self.configurationDictionary.value(forKey: key.rawValue) as? String, value.count > 0 else {
+        guard let value = self.configurationDictionary.value(forKey: key.rawValue) else {
                return nil
            }
            return value

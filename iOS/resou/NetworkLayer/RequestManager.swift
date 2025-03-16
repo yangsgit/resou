@@ -4,7 +4,10 @@ import Alamofire
 
 class RequestManager {
     static func loadData(webPath: WebPath, webParameters: WebParameters? = nil, completionHandler: @escaping (CustomError?,[String: Any]?)->()) {
-        AF.request(webPath.path, method: webPath.httpMethod, parameters: webParameters?.parameters, encoding: JSONEncoding.default).responseJSON { response in
+        
+        var headers = HTTPHeaders()
+        if let jwt = webPath.jwtHeader { headers.add(jwt) }
+        AF.request(webPath.path, method: webPath.httpMethod, parameters: webParameters?.parameters, encoding: JSONEncoding.default, headers: headers).responseJSON { response in
             debugPrint(response)
             
             switch response.result {

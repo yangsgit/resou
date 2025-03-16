@@ -9,7 +9,7 @@ enum WebPath {
     case register(code: Int)
     case login
     case uploadImage(userID: String)
-    case createTopic(userID: String, images: String, Topic: String, Content: String)
+    case createTopic
     case hotTopic
     case blogs(topicID: Int)
     case comments(blogID: String)
@@ -51,6 +51,13 @@ enum WebPath {
         }
         return domain + path
     }
+    
+    var jwtHeader: HTTPHeader? {
+        guard let jwt = ConfigurationManager.shared.getValue(key: .jwt) as? String else {
+            return nil
+        }
+        return HTTPHeader(name: "Authorization", value: "Bearer \(jwt)")
+    }
 }
 
 enum WebParameters {
@@ -58,6 +65,7 @@ enum WebParameters {
     case register(name: String, email: String)
     case login(email: String, code: Int)
     case uploadImage(imageID: String)
+    case createTopic(userID: Int, images: String, Topic: String, Content: String)
     
     var parameters: [String: Any] {
         switch self {
@@ -67,6 +75,8 @@ enum WebParameters {
             return ["Email": username, "Code": code]
         case .uploadImage(let imageID):
             return ["imageID": imageID]
+        case .createTopic(let userID, let images, let topic, let content):
+            return ["UserID": userID, "Title": topic, "Content": content, "Images": images]
         default:
             return [:]
         }
