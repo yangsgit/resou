@@ -20,6 +20,36 @@ var (
 	secretKey string = "secretJwtKey"
 )
 
+func UpdatePortrait(w http.ResponseWriter, r *http.Request) {
+	userID := r.Header.Get("UserID")
+	vars := mux.Vars(r)
+	portraitID, _ := vars["PortraitID"]
+	ss, err := models.MainService()
+	us := ss.User
+	if err != nil {
+		panic(err)
+	}
+	defer ss.Close()
+	numParseInt, errParseInt := strconv.ParseUint(userID, 10, 32) // base 10, 64-bit
+	if errParseInt != nil {
+		panic(errParseInt)
+	}
+	user, error := us.ByID(uint(numParseInt))
+	if error != nil {
+		http.Error(w, err.Error(), http.StatusBadRequest)
+		return
+	}
+	user.Portrait = portraitID
+	err = us.Update(user)
+	if err != nil {
+		http.Error(w, err.Error(), http.StatusInternalServerError)
+		return
+	}
+
+	w.Header().Set("Content-Type", "application/json")
+	json.NewEncoder(w).Encode(user)
+}
+
 func Subscribe(w http.ResponseWriter, r *http.Request) {
 	ss, err := models.MainService()
 	sus := ss.Subscribe

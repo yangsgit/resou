@@ -19,7 +19,6 @@ class AuthenticationManager {
     }
     
     // Server Api
-    
     public func sendVerificationCode(email: String, completionHandler: @escaping (CustomError?)->()) {
         let path = WebPath.verifyEmail(email: email)
         RequestManager.loadData(webPath: path) { error, dict in
@@ -47,6 +46,4 @@ class AuthenticationManager {
     public func logout() {
         let _ = configuration.setValue(key: .jwt, value: "")
     }
-    
-
 }

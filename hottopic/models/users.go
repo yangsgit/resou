@@ -14,8 +14,9 @@ var (
 
 type User struct {
 	gorm.Model
-	Name  string `gorm:"not null; unique_index"`
-	Email string `gorm:"not null; unique_index"`
+	Name     string `gorm:"not null; unique_index"`
+	Email    string `gorm:"not null; unique_index"`
+	Portrait string
 }
 
 func (us *UserService) ByID(id uint) (*User, error) {

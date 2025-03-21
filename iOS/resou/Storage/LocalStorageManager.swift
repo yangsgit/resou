@@ -1,11 +1,3 @@
-//
-//  FileStorageManager.swift
-//  chastar
-//
-//  Created by Yang Li on 3/24/20.
-//  Copyright © 2020 Yang Li. All rights reserved.
-//
-
 import Foundation
 import UIKit
 

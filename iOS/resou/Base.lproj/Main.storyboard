@@ -157,6 +157,8 @@
                                         <connections>
                                             <outlet property="content" destination="WXq-WR-UhC" id="OJA-cQ-Amb"/>
                                             <outlet property="topic" destination="hFT-4q-tmQ" id="9Wq-Yp-Msu"/>
+                                            <outlet property="userName" destination="Nyf-7D-2WR" id="bla-re-vwX"/>
+                                            <outlet property="userProfile" destination="hqF-Cp-oeh" id="bqe-8L-ynw"/>
                                         </connections>
                                     </tableViewCell>
                                     <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" insetsLayoutMarginsFromSafeArea="NO" selectionStyle="blue" hidesAccessoryWhenEditing="NO" indentationLevel="1" indentationWidth="0.0" reuseIdentifier="BLOGCELL" rowHeight="165" id="t9Z-LX-RvR" customClass="BlogTableViewCell" customModule="resou" customModuleProvider="target">

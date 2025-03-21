@@ -15,3 +15,11 @@ struct Blog: Codable {
     let TopicID: Int
     let Images: String?
 }
+
+
+struct User: Codable {
+    let ID: Int
+    let Name: String
+    let Email: String
+    let Portrait: String?
+}

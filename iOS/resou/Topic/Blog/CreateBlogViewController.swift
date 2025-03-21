@@ -33,8 +33,9 @@ class CreateBlogViewController: UIViewController {
     }
     
     @objc func rightButtonAction(sender: UIBarButtonItem) {
-        RequestManager.postData(webPath: .createBlog(userID: myUserID),
-                                webParameters: .createBlog(userID: myUserID, content: self.contentTextView.text, topicID: topID, title: nil, images: nil)) {  error in
+        guard let myID = myUserID else { return }
+        RequestManager.postData(webPath: .createBlog(userID: myID),
+                                webParameters: .createBlog(userID: myID, content: self.contentTextView.text, topicID: topID, title: nil, images: nil)) {  error in
             if let e = error {
                 self.present(CustomAlert.warningAlert(title: "Failed to submit", description: e.description), animated: true)
             }

@@ -46,6 +46,22 @@
             filePath = "resou/Authentication/AuthenticationManager.swift"
             startingColumnNumber = "9223372036854775807"
             endingColumnNumber = "9223372036854775807"
+            startingLineNumber = "30"
+            endingLineNumber = "30"
+            landmarkName = "login(email:code:completionHandler:)"
+            landmarkType = "7">
+         </BreakpointContent>
+      </BreakpointProxy>
+      <BreakpointProxy
+         BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
+         <BreakpointContent
+            uuid = "0E896B2D-A7CC-4D2E-953C-1CF18735617A"
+            shouldBeEnabled = "Yes"
+            ignoreCount = "0"
+            continueAfterRunningActions = "No"
+            filePath = "resou/Authentication/AuthenticationManager.swift"
+            startingColumnNumber = "9223372036854775807"
+            endingColumnNumber = "9223372036854775807"
             startingLineNumber = "31"
             endingLineNumber = "31"
             landmarkName = "login(email:code:completionHandler:)"
@@ -55,7 +71,7 @@
       <BreakpointProxy
          BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
          <BreakpointContent
-            uuid = "0E896B2D-A7CC-4D2E-953C-1CF18735617A"
+            uuid = "687B4E96-33F4-4BC2-9ED5-6DF15630CFD0"
             shouldBeEnabled = "Yes"
             ignoreCount = "0"
             continueAfterRunningActions = "No"
@@ -71,47 +87,63 @@
       <BreakpointProxy
          BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
          <BreakpointContent
-            uuid = "687B4E96-33F4-4BC2-9ED5-6DF15630CFD0"
+            uuid = "3C44955C-3DDC-4E5D-826E-A94FFF4EF2C0"
             shouldBeEnabled = "Yes"
             ignoreCount = "0"
             continueAfterRunningActions = "No"
-            filePath = "resou/Authentication/AuthenticationManager.swift"
+            filePath = "resou/NetworkLayer/WebResource.swift"
             startingColumnNumber = "9223372036854775807"
             endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "33"
-            endingLineNumber = "33"
-            landmarkName = "login(email:code:completionHandler:)"
+            startingLineNumber = "54"
+            endingLineNumber = "54"
+            landmarkName = "path"
+            landmarkType = "24">
+         </BreakpointContent>
+      </BreakpointProxy>
+      <BreakpointProxy
+         BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
+         <BreakpointContent
+            uuid = "08F694C6-4964-4E21-9785-2FE1BF8CA077"
+            shouldBeEnabled = "Yes"
+            ignoreCount = "0"
+            continueAfterRunningActions = "No"
+            filePath = "resou/Me/MeTableViewController.swift"
+            startingColumnNumber = "9223372036854775807"
+            endingColumnNumber = "9223372036854775807"
+            startingLineNumber = "44"
+            endingLineNumber = "44"
+            landmarkName = "ProfileTapped(_:)"
             landmarkType = "7">
             <Locations>
                <Location
-                  uuid = "687B4E96-33F4-4BC2-9ED5-6DF15630CFD0 - df4bf6c39f7e79f4"
+                  uuid = "08F694C6-4964-4E21-9785-2FE1BF8CA077 - 1d9a00e111fa6bf1"
                   shouldBeEnabled = "Yes"
                   ignoreCount = "0"
                   continueAfterRunningActions = "No"
-                  symbolName = "resou.AuthenticationManager.login(email: Swift.String, code: Swift.Int, completionHandler: (Swift.Optional&lt;resou.CustomError&gt;) -&gt; ()) -&gt; ()"
+                  symbolName = "closure #1 (Swift.Optional&lt;resou.CustomError&gt;, Swift.Optional&lt;Swift.Dictionary&lt;Swift.String, Any&gt;&gt;) -&gt; () in closure #1 (__C.UIImage) -&gt; () in resou.MeTableViewController.ProfileTapped(__C.UIButton) -&gt; ()"
                   moduleName = "resou"
                   usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/yangli/Documents/Github/resou/iOS/resou/Authentication/AuthenticationManager.swift"
+                  urlString = "file:///Users/yangli/Documents/Github/resou/iOS/resou/Me/MeTableViewController.swift"
                   startingColumnNumber = "9223372036854775807"
                   endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "33"
-                  endingLineNumber = "33"
-                  offsetFromSymbolStart = "320">
+                  startingLineNumber = "44"
+                  endingLineNumber = "44"
+                  offsetFromSymbolStart = "789">
                </Location>
                <Location
-                  uuid = "687B4E96-33F4-4BC2-9ED5-6DF15630CFD0 - 7c76f27bb6ad0770"
+                  uuid = "08F694C6-4964-4E21-9785-2FE1BF8CA077 - cc44e44961e30006"
                   shouldBeEnabled = "Yes"
                   ignoreCount = "0"
                   continueAfterRunningActions = "No"
-                  symbolName = "closure #1 (Swift.Optional&lt;resou.CustomError&gt;, Swift.Optional&lt;Swift.Dictionary&lt;Swift.String, Any&gt;&gt;) -&gt; () in resou.AuthenticationManager.login(email: Swift.String, code: Swift.Int, completionHandler: (Swift.Optional&lt;resou.CustomError&gt;) -&gt; ()) -&gt; ()"
+                  symbolName = "closure #1 (Swift.Result&lt;Swift.Optional&lt;resou.User&gt;, resou.CustomError&gt;) -&gt; () in closure #1 (Swift.Optional&lt;resou.CustomError&gt;, Swift.Optional&lt;Swift.Dictionary&lt;Swift.String, Any&gt;&gt;) -&gt; () in closure #1 (__C.UIImage) -&gt; () in resou.MeTableViewController.ProfileTapped(__C.UIButton) -&gt; ()"
                   moduleName = "resou"
                   usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/yangli/Documents/Github/resou/iOS/resou/Authentication/AuthenticationManager.swift"
+                  urlString = "file:///Users/yangli/Documents/Github/resou/iOS/resou/Me/MeTableViewController.swift"
                   startingColumnNumber = "9223372036854775807"
                   endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "33"
-                  endingLineNumber = "33"
-                  offsetFromSymbolStart = "217">
+                  startingLineNumber = "45"
+                  endingLineNumber = "45"
+                  offsetFromSymbolStart = "84">
                </Location>
             </Locations>
          </BreakpointContent>

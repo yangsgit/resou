@@ -8,7 +8,13 @@ enum WebPath {
     case verifyEmail(email: String)
     case register(code: Int)
     case login
-    case uploadImage(userID: String)
+    case updatePortrait(portraitID: String)
+    
+    // Image
+    case uploadImage(userID: Int)
+    case downloadImage(imageID: String)
+    
+    // Topic
     case createTopic
     case hotTopic
     case blogs(topicID: Int)
@@ -20,13 +26,17 @@ enum WebPath {
         case .verifyEmail,
             .hotTopic,
             .blogs,
-            .comments:
+            .comments,
+            .downloadImage
+            :
             return .get
         case .login,
             .register,
             .uploadImage,
             .createTopic,
-            .createBlog:
+            .createBlog,
+            .updatePortrait
+            :
             return .post
         }
     }
@@ -52,6 +62,10 @@ enum WebPath {
             path = "/comment-of-blog/\(blogID)"
         case .createBlog(let userID):
             path = "/create-blog/\(userID)"
+        case .updatePortrait(let portraitID):
+            path = "/update-portrait/\(portraitID)"
+        case .downloadImage(imageID: let imageID):
+            path = "/images/\(userID)/imageID"
         }
         return domain + path
     }

@@ -32,11 +32,24 @@ class MeTableViewController: UITableViewController {
         // open action view and take photo or select photo
         self.imagePicker = ImagePickerManager(viewController: self) { [weak self] image in
             self?.profileButton.setImage(image, for: .normal)
-            if let id = self?.viewModel.storeProfileImagePicked(image: image) {
-                RequestManager.uploadImage(userID: ConfigurationManager.shared.getValue(key: .userID) as? String ?? "", images: [image: id]) { error, dict in
+            if let id = self?.viewModel.storeProfileImagePicked(image: image), let userID = ConfigurationManager.shared.myUserID {
+
+                RequestManager.uploadImage(userID: userID, images: [image: id]) { error, dict in
                     if error != nil {
                         let alert = CustomAlert.warningAlert(title: "Failed to upload image", description: error!.description)
                         self?.present(alert, animated: true)
+                    }
+                    
+                    else {
+                        RequestManager.loadDecodable(type: User.self, webPath: .updatePortrait(portraitID: id), webParameters: nil) { result in
+                            switch result {
+                            case .success(let user):
+                                print(user)
+                            case .failure(let err):
+                                print(err)
+                            }
+                        }
+                        
                     }
                 }
             }
