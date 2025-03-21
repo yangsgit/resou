@@ -112,6 +112,7 @@ extension HotTopicViewController: UITableViewDelegate, UITableViewDataSource {
         
         let vc = Coordinator.initializeViewController(with: "BlogViewController") as! BlogViewController
         vc.blogTableViewModel = BlogTableViewModel(topic: selectedTopic)
+        
         self.navigationController?.pushViewController(vc, animated: true)
     }
     

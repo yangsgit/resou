@@ -17,6 +17,10 @@ class ConfigurationManager {
         case profileImage
     }
     
+    var myUserID: Int {
+        return self.getValue(key: .userID) as! Int
+    }
+    
     func getValue(key: ConfigurationKey) -> Any? {
         guard let value = self.configurationDictionary.value(forKey: key.rawValue) else {
                return nil

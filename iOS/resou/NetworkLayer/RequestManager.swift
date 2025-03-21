@@ -3,28 +3,45 @@ import Foundation
 import Alamofire
 
 class RequestManager {
-    static func loadData(webPath: WebPath, webParameters: WebParameters? = nil, completionHandler: @escaping (CustomError?,[String: Any]?)->()) {
-        
-        var headers = HTTPHeaders()
-        if let jwt = webPath.jwtHeader { headers.add(jwt) }
-        AF.request(webPath.path, method: webPath.httpMethod, parameters: webParameters?.parameters, encoding: JSONEncoding.default, headers: headers).responseJSON { response in
+    
+    static var jwtHeader: HTTPHeaders? {
+        guard let jwt = ConfigurationManager.shared.getValue(key: .jwt) as? String else {
+            return nil
+        }
+        return HTTPHeaders(["Authorization": "Bearer \(jwt)"])
+    }
+    
+    // post
+    static func postData(webPath: WebPath, webParameters: WebParameters, completionHandler: @escaping (CustomError?)->()) {
+        AF.request(webPath.path, method: webPath.httpMethod, parameters: webParameters.parameters, encoding: JSONEncoding.default, headers: jwtHeader).responseJSON { response in
             debugPrint(response)
             
             switch response.result {
             case .success(let data):
                 print(type(of: data))
-                if let responseData = response.value as? [String: Any] {
-                    completionHandler(nil, responseData)
-                } else {
-                    completionHandler(nil, nil)
-                }
+                completionHandler(nil)
             case .failure(let error):
                 let customErr = CustomError(errorCode: NetworkLayerError.serverError, innerError: error, description: error.localizedDescription)
-                completionHandler(customErr, nil)
+                completionHandler(customErr)
+            }
+        }
+    }
+    
+    // get
+    static func loadDecodable<T:Decodable>(type: T.Type, webPath: WebPath, webParameters: WebParameters?, completionHandler: @escaping (Result<T?, CustomError>) -> Void) {
+        
+        AF.request(webPath.path).responseDecodable(of: T.self) { response in
+            switch response.result {
+                case .success(let obj):
+                completionHandler(.success(obj))
+                case .failure(let error):
+                let error = CustomError(errorCode: NetworkLayerError.serverError, innerError: error, description: error.localizedDescription)
+                completionHandler(.failure(error))
             }
         }
     }
      
+    // upload image
     static func uploadImage(userID: String, images: [UIImage: String], webParameters: WebParameters? = nil, completionHandler: @escaping (CustomError?,[String: Any]?)->()) {
         let imgData = images.map { (key: UIImage, value: String) in
             return (key.jpegData(compressionQuality: 0.5)!, value)
@@ -56,14 +73,23 @@ class RequestManager {
        }
     }
     
-    static func loadDecodable<T:Decodable>(type: T.Type, webPath: WebPath, webParameters: WebParameters?, completionHandler: @escaping (Result<T?, CustomError>) -> Void) {
-        AF.request(webPath.path).responseDecodable(of: T.self) { response in
+    
+    static func loadData(webPath: WebPath, webParameters: WebParameters? = nil, completionHandler: @escaping (CustomError?,[String: Any]?)->()) {
+        
+        AF.request(webPath.path, method: webPath.httpMethod, parameters: webParameters?.parameters, encoding: JSONEncoding.default, headers: jwtHeader).responseJSON { response in
+            debugPrint(response)
+            
             switch response.result {
-                case .success(let obj):
-                completionHandler(.success(obj))
-                case .failure(let error):
-                let error = CustomError(errorCode: NetworkLayerError.serverError, innerError: error, description: error.localizedDescription)
-                completionHandler(.failure(error))
+            case .success(let data):
+                print(type(of: data))
+                if let responseData = response.value as? [String: Any] {
+                    completionHandler(nil, responseData)
+                } else {
+                    completionHandler(nil, nil)
+                }
+            case .failure(let error):
+                let customErr = CustomError(errorCode: NetworkLayerError.serverError, innerError: error, description: error.localizedDescription)
+                completionHandler(customErr, nil)
             }
         }
     }

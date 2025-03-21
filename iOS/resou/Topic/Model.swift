@@ -10,7 +10,7 @@ struct Topic: Codable {
 
 struct Blog: Codable {
     let UserID: Int
-    let Title: String
+    let Title: String?
     let Content: String
     let TopicID: Int
     let Images: String?

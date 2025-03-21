@@ -1,0 +1,12 @@
+{
+  "images" : [
+    {
+      "filename" : "up-arrow.png.pdf",
+      "idiom" : "universal"
+    }
+  ],
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
+  }
+}

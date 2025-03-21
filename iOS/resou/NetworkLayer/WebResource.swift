@@ -13,6 +13,7 @@ enum WebPath {
     case hotTopic
     case blogs(topicID: Int)
     case comments(blogID: String)
+    case createBlog(userID: Int)
     
     var httpMethod: HTTPMethod {
         switch self {
@@ -24,7 +25,8 @@ enum WebPath {
         case .login,
             .register,
             .uploadImage,
-            .createTopic:
+            .createTopic,
+            .createBlog:
             return .post
         }
     }
@@ -48,15 +50,10 @@ enum WebPath {
             path = "/blog-of-topic/\(topicID)"
         case .comments(let blogID):
             path = "/comment-of-blog/\(blogID)"
+        case .createBlog(let userID):
+            path = "/create-blog/\(userID)"
         }
         return domain + path
-    }
-    
-    var jwtHeader: HTTPHeader? {
-        guard let jwt = ConfigurationManager.shared.getValue(key: .jwt) as? String else {
-            return nil
-        }
-        return HTTPHeader(name: "Authorization", value: "Bearer \(jwt)")
     }
 }
 
@@ -66,6 +63,7 @@ enum WebParameters {
     case login(email: String, code: Int)
     case uploadImage(imageID: String)
     case createTopic(userID: Int, images: String, Topic: String, Content: String)
+    case createBlog(userID: Int, content: String, topicID: Int, title: String?, images: String?)
     
     var parameters: [String: Any] {
         switch self {
@@ -77,6 +75,11 @@ enum WebParameters {
             return ["imageID": imageID]
         case .createTopic(let userID, let images, let topic, let content):
             return ["UserID": userID, "Title": topic, "Content": content, "Images": images]
+        case .createBlog(let userID, let content, let topicID, let title, let images):
+            var dic: [String: Any] = ["UserID": userID, "Content": content, "TopicID": topicID]
+            if let t = title {dic["Title"] = t}
+            if let i = images {dic["Images"] = i}
+            return dic
         default:
             return [:]
         }

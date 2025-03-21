@@ -1,0 +1,44 @@
+import UIKit
+import Foundation
+
+
+class CreateBlogViewController: UIViewController {
+
+    var topID: Int!
+    let myUserID = ConfigurationManager.shared.myUserID
+    
+    @IBOutlet weak var contentTextView: UITextView!
+    
+    override func viewWillAppear(_ animated: Bool) {
+        
+        let leftButtonItem = UIBarButtonItem.init(
+              title: "取消",
+              style: .plain,
+              target: self,
+              action: #selector(leftButtonAction(sender:))
+              )
+        self.navigationItem.rightBarButtonItem = leftButtonItem
+        
+        let rightButtonItem = UIBarButtonItem.init(
+              title: "提交",
+              style: .plain,
+              target: self,
+              action: #selector(rightButtonAction(sender:))
+              )
+        self.navigationItem.rightBarButtonItem = rightButtonItem
+    }
+    
+    @objc func leftButtonAction(sender: UIBarButtonItem) {
+        self.dismiss(animated: true)
+    }
+    
+    @objc func rightButtonAction(sender: UIBarButtonItem) {
+        RequestManager.postData(webPath: .createBlog(userID: myUserID),
+                                webParameters: .createBlog(userID: myUserID, content: self.contentTextView.text, topicID: topID, title: nil, images: nil)) {  error in
+            if let e = error {
+                self.present(CustomAlert.warningAlert(title: "Failed to submit", description: e.description), animated: true)
+            }
+            self.navigationController?.popViewController(animated: true)
+        }
+    }
+}

@@ -1,11 +1,3 @@
-//
-//  AppCoordinator.swift
-//  chastar
-//
-//  Created by Yang Li on 9/11/20.
-//  Copyright © 2020 Yang Li. All rights reserved.
-//
-
 import Foundation
 import UIKit
 
@@ -19,4 +11,9 @@ class AppCoordinator {
         return auth
     }()
     
+    func initializeViewController(with identifier: String) -> UIViewController? {
+        let storyboard = UIStoryboard(name: "Main", bundle: nil)
+        let vc = storyboard.instantiateViewController(withIdentifier: identifier)
+        return vc
+    }
 }

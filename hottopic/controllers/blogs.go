@@ -51,7 +51,7 @@ func BlogOfUser(w http.ResponseWriter, r *http.Request) {
 
 // /create-blog
 func CreateBlog(w http.ResponseWriter, r *http.Request) {
-	userID := r.Header.Get("UserID")
+	userID := r.Header.Get("UserID") // this ID is extracted from jwt
 	ss, err := models.MainService()
 	bs := ss.Blog
 	if err != nil {
@@ -62,7 +62,6 @@ func CreateBlog(w http.ResponseWriter, r *http.Request) {
 	var blog models.Blog
 	err = json.NewDecoder(r.Body).Decode(&blog)
 	if err != nil {
-
 		http.Error(w, err.Error(), http.StatusBadRequest)
 		return
 	}
