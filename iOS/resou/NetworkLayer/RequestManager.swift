@@ -42,10 +42,20 @@ class RequestManager {
     }
      
     // upload image
-    static func uploadImage(userID: Int, images: [UIImage: String], webParameters: WebParameters? = nil, completionHandler: @escaping (CustomError?,[String: Any]?)->()) {
+    static func uploadImage(images: [UIImage: String], webParameters: WebParameters? = nil, completionHandler: @escaping (CustomError?,[String: Any]?)->()) {
         let imgData = images.map { (key: UIImage, value: String) in
-            return (key.jpegData(compressionQuality: 0.5)!, value)
+            
+            let targetQuality = 50
+            var imageData =  key.jpegData(compressionQuality: 1)!
+            var arg = 1.0
+            if imageData.count > targetQuality {
+                arg =  Double(targetQuality) / Double(imageData.count)
+            }
+            
+            let compressedData = key.jpegData(compressionQuality: CGFloat(arg))!
+            return(compressedData, value)
         }
+        
        AF.upload(multipartFormData: { multipartFormData in
            for (imgData, imgID) in imgData {
                multipartFormData.append(imgData, withName: "images",fileName: imgID, mimeType: "image/jpg")
@@ -57,8 +67,7 @@ class RequestManager {
                } //Optional for extra parameters
            }
         },
-                 to: WebPath.uploadImage(userID: userID).path,
-                 
+                 to: WebPath.uploadImage.path,
                  headers: jwtHeader).responseJSON
         { response in
            switch response.result {
@@ -74,8 +83,14 @@ class RequestManager {
        }
     }
     
+    // download image
     static func downloadImage(imageID: String, completionHandler: @escaping (UIImage?, CustomError?) -> Void) {
-        AF.request(WebPath.,method: .get).response{ response in
+        // check local first
+        if let image = LocalStorageManager.getImage(imageID: imageID) {
+            completionHandler(image, nil)
+            return
+        }
+        AF.request(WebPath.downloadImage(imageID: imageID).path, method: .get).response{ response in
 
           switch response.result {
            case .success(let responseData):
@@ -86,6 +101,17 @@ class RequestManager {
               completionHandler(nil, customErr)
            }
        }
+    }
+    
+    static func loadImage(id: String?, completionHandler: (UIImage) -> Void) {
+        guard let id = id else { return }
+        RequestManager.downloadImage(imageID: id) { image, error in
+            if let img = image {
+                completionHandler(img)
+            }else {
+                print("Image Download Failed")
+            }
+        }
     }
     
     

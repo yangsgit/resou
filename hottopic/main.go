@@ -29,9 +29,10 @@ func main() {
 	r.HandleFunc("/create-comment", controllers.Authorize(controllers.CreateComment))
 	r.HandleFunc("/delete-comment", controllers.Authorize(controllers.DeleteComment))
 	r.HandleFunc("/comment-of-blog/{BlogID}", controllers.CommentOfBlog)
-	r.HandleFunc("/images/{userID:[0-9]+}", controllers.Authorize(controllers.UploadImage))
-	r.HandleFunc("/images/{userID}/{imageID}", controllers.DownloadImage)
+	r.HandleFunc("/images", controllers.Authorize(controllers.UploadImage))
+	r.HandleFunc("/images/{imageID}", controllers.DownloadImage)
 	r.HandleFunc("/subscribe", controllers.Authorize(controllers.Subscribe))
 	r.HandleFunc("/unsubscribe", controllers.Authorize(controllers.UnSubscribe))
+
 	http.ListenAndServe("localhost:3000", r)
 }

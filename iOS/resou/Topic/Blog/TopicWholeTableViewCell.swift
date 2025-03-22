@@ -4,20 +4,26 @@ class TopicWholeTableViewCell: UITableViewCell {
     
     @IBOutlet weak var topic: UILabel!
     @IBOutlet weak var content: UILabel!
-        
-    
-    @IBOutlet weak var userProfile: UIButton!
+    @IBOutlet weak var userPortrait: UIButton!
     @IBOutlet weak var userName: UILabel!
     
-    func render(model: Topic) {
-        self.topic.text = model.Title
-        self.content.text = model.Content
+    func render(viewModel: TopicCellViewModel) {
+        self.topic.text = viewModel.topic.Title
+        self.content.text = viewModel.topic.Content
+        self.userName.text = viewModel.topicUser.Name
+        
+        if let imgID = viewModel.topicUser.Portrait {
+            RequestManager.downloadImage(imageID: imgID) { image, error in
+                if let img = image {
+                    self.userPortrait.setImage(img, for: .normal)
+                }
+            }
+        }
     }
 }
 
-struct TopicCellModel {
-    let topic: String
-    let content: String
-    let images: [String]
+struct TopicCellViewModel {
+    let topic: Topic
+    let topicUser: User
 }
 

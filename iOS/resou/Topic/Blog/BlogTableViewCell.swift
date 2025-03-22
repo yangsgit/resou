@@ -6,22 +6,19 @@ class BlogTableViewCell: UITableViewCell {
     
     @IBOutlet weak var userNameLable: UILabel!
     
-    @IBAction func profileThumbnail(_ sender: UIButton) {
-    }
+    @IBOutlet weak var portraitButton: UIButton!
+
     
-    func render(model: BlogCellMode) {
-        self.content.text = model.content
+    func render(model: BlogCellViewModel) {
+        self.userNameLable.text = model.user.Name
+        self.content.text = model.blog.Content
+        RequestManager.loadImage(id: model.user.Portrait) { img in
+            self.portraitButton.setImage(img, for: .normal)
+        }
     }
 }
 
-struct BlogCellMode {
-    let title: String?
-    let content: String
-    let images: [String]
-    
-    init(model: Blog) {
-        title = model.Title
-        content = model.Content
-        images = model.Images?.components(separatedBy: " ") ?? []
-    }
+struct BlogCellViewModel {
+    let blog: Blog
+    let user: User
 }

@@ -12,7 +12,7 @@ class LocalStorageManager {
     }
     
     static func saveImageAndGenerateID(image: UIImage) -> String? {
-        let id = Date().timeIntervalSinceReferenceDate.description
+        let id = NSUUID().uuidString + "." + String(describing: ConfigurationManager.shared.myUserID)
         let fileManager = FileManager.default
         let paths = (NSSearchPathForDirectoriesInDomains(.documentDirectory, .userDomainMask, true)[0] as NSString).appendingPathComponent(id)
         let fixedImage = fixOrientation(img: image)

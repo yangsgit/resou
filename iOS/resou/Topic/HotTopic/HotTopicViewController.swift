@@ -14,8 +14,7 @@ class HotTopicViewController: UIViewController {
     private var titleButton: UIButton = {
         let button =  UIButton(type: .custom)
         button.frame = CGRect(x: 0, y: 0, width: 100, height: 40)
-//        button.backgroundColor = .red
-        button.setTitle("今日", for: .normal)
+        button.setTitle("关注的话题", for: .normal)
         button.setTitleColor(.black, for: .normal)
         button.setImage(UIImage(named: "arrow-down"), for: .normal)
         button.semanticContentAttribute = .forceRightToLeft
@@ -52,21 +51,17 @@ class HotTopicViewController: UIViewController {
     private func selectScope() {
         let alert = UIAlertController(title: nil, message: nil, preferredStyle: .actionSheet)
 
-        alert.addAction(UIAlertAction(title: "今日", style: .default , handler:{ (UIAlertAction)in
-            self.changeTitle(with: "今日")
+        alert.addAction(UIAlertAction(title: "最新", style: .default , handler:{ (UIAlertAction)in
+            self.changeTitle(with: "最新")
         }))
         
-        alert.addAction(UIAlertAction(title: "7天", style: .default , handler:{ (UIAlertAction)in
-            self.changeTitle(with: "7天")
+        alert.addAction(UIAlertAction(title: "热门", style: .default , handler:{ (UIAlertAction)in
+            self.changeTitle(with: "热门")
         }))
-//
-//        alert.addAction(UIAlertAction(title: "30天", style: .default , handler:{ (UIAlertAction)in
-//            self.changeTitle(with: "30天")
-//        }))
-//
-//        alert.addAction(UIAlertAction(title: "", style: .default , handler:{ (UIAlertAction)in
-//            self.changeTitle(with: "30天")
-//        }))
+        
+        alert.addAction(UIAlertAction(title: "关注的话题", style: .default , handler:{ (UIAlertAction)in
+            self.changeTitle(with: "关注的话题")
+        }))
 
         alert.addAction(UIAlertAction(title: "取消", style: .cancel, handler:{ (UIAlertAction)in
             self.narrowDown = !self.narrowDown
@@ -112,7 +107,6 @@ extension HotTopicViewController: UITableViewDelegate, UITableViewDataSource {
         
         let vc = Coordinator.initializeViewController(with: "BlogViewController") as! BlogViewController
         vc.blogTableViewModel = BlogTableViewModel(topic: selectedTopic)
-        
         self.navigationController?.pushViewController(vc, animated: true)
     }
     
