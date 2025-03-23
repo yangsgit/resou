@@ -1,35 +1,52 @@
-//
-//  BlogTableViewModel.swift
-//  resou
-//
-//  Created by Yang Li on 4/3/24.
-//
-
 import Foundation
 
-struct BlogTableViewModel {
+class BlogTableViewModel {
     let topic: Topic
-    var topicCellViewModel: TopicCellViewModel?
-    var blogCellViewModel: [BlogCellViewModel]
+    var topicUser: User?
+
+    init(topic: Topic, topicUser: User?) {
+        self.topic = topic
+        self.topicUser = topicUser
+    }
+    
+    var blogs: [Blog] = []
+    var blogUsers: [User] = []
+    var loadDataCompletionHandler: ((CustomError?) -> Void)?
     
     // load data
-    func laodData() {
+    func startToloadBlogs() {
         
-        // 1 load the user of the topic
-        // 2 load the
-        RequestManager.loadDecodable(type: [Blog].self, webPath: .blogs(topicID: topic.ID), webParameters: nil, completionHandler: {[weak self] result in
+        // 1 load the blogs of the topic
+        // 2 load the users of blogs
+        RequestManager.requestDecodableWithDecodableResponse(type: [Blog].self, webPath: .blogs(topicID: topic.ID), webParameters: nil, completionHandler: {[weak self] result in
             switch result {
             case .success(let blogs):
                 self?.blogs = blogs ?? []
+                self?.loadUsers()
             case .failure(let error):
-                print(error)
+                if let handler = self?.loadDataCompletionHandler {
+                    handler(error)
+                }
             }
         })
-        
-        topicCellViewModel = TopicCellViewModel(topic: <#T##Topic#>, toppicUser: <#T##User#>)
-        blogCellViewModel = BlogCellViewModel(model: <#T##Blog#>)
-        
-        vc.blogTableViewModel = BlogTableViewModel(topicCellViewModel: <#T##TopicCellViewModel#>, blogCellViewModel: <#T##BlogCellViewModel#>)
-        
     }
+    
+    
+    private func loadUsers() {
+        let usersID = blogs.map{$0.UserID}
+        RequestManager.requestDecodableWithDecodableResponse(type: [User].self, webPath: .getUsers, webParameters: .getUsers(usersID: usersID)) {[weak self] result in
+            switch result {
+            case .success(let users):
+                self?.blogUsers = users ?? []
+                if let handler = self?.loadDataCompletionHandler {
+                    handler(nil)
+                }
+            case .failure(let error):
+                if let handler = self?.loadDataCompletionHandler {
+                    handler(error)
+                }
+            }
+        }
+    }
+    
 }

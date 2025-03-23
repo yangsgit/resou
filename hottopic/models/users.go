@@ -25,6 +25,11 @@ func (us *UserService) ByID(id uint) (*User, error) {
 	return &user, err
 }
 
+func (us *UserService) ByIDs(ids []uint) ([]User, error) {
+	var users []User
+	err := us.db.Where("id IN ?", ids).Find(&users).Error
+	return users, err
+}
 func (us *UserService) Create(user *User) error {
 	return us.db.Create(user).Error
 }

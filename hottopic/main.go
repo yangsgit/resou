@@ -15,6 +15,8 @@ func main() {
 	r.HandleFunc("/signup/{code:[0-9]+}", controllers.SignUp)
 
 	// user
+	r.HandleFunc("/get-user/{UserID}", controllers.GetUser)
+	r.HandleFunc("/get-users", controllers.GetUsers)
 	r.HandleFunc("/update-portrait/{PortraitID}", controllers.Authorize(controllers.UpdatePortrait))
 
 	// topic

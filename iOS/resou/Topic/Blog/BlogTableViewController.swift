@@ -5,12 +5,7 @@ class BlogViewController: UIViewController {
         
     @IBOutlet weak var blogTableView: UITableView!
     
-    var blogTableViewModel: BlogTableViewModel!
-    var blogs: [Blog] = [] {
-        didSet {
-            self.blogTableView.reloadData()
-        }
-    }
+    var viewModel: BlogTableViewModel!
     
     override func viewWillAppear(_ animated: Bool) {
         self.blogTableView.delegate = self
@@ -25,9 +20,18 @@ class BlogViewController: UIViewController {
         self.navigationItem.rightBarButtonItem = rightButtonItem
     }
     
+    override func viewDidLoad() {
+        viewModel.loadDataCompletionHandler = { error in
+            if let err = error {
+                self.present(CustomAlert.warningAlert(title: "Load Data Failed", description: err.description), animated: true)
+            }
+            self.blogTableView.reloadData()
+        }
+    }
+    
     @objc func rightButtonAction(sender: UIBarButtonItem) {
         if let createBlogVC = AppCoordinator.shared.initializeViewController(with: "CREATEBLOG") as? CreateBlogViewController {
-            createBlogVC.topID = blogTableViewModel.topic.ID
+            createBlogVC.topicID = viewModel.topic.ID
             self.navigationController?.pushViewController(createBlogVC, animated: true)
         }
     }
@@ -44,18 +48,23 @@ extension BlogViewController: UITableViewDelegate, UITableViewDataSource {
         if section == 0 {
             return 1
         }else {
-            return blogs.count
+            return viewModel.blogs.count
         }
     }
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         if indexPath.section == 0 {
             let cell =  tableView.dequeueReusableCell(withIdentifier: "TOPICCELL", for: indexPath) as! TopicWholeTableViewCell
-            cell.render(viewModel: blogTableViewModel.topicCellViewModel)
+            
+            cell.render(viewModel: TopicCellViewModel(topic: viewModel.topic, topicUser: viewModel.topicUser))
             return cell
         } else {
             let cell = tableView.dequeueReusableCell(withIdentifier: "BLOGCELL", for: indexPath) as! BlogTableViewCell
-            cell.render(model: BlogCellMode(model: blogs[indexPath.row]))
+            
+            let blog = viewModel.blogs[indexPath.row]
+            let user = viewModel.blogUsers.first{$0.ID == blog.UserID} 
+            let cellVM = BlogCellViewModel(blog: blog, user: user)
+            cell.render(model: cellVM)
             return cell
         }
     }

@@ -16,7 +16,7 @@ class CommentViewController: UIViewController {
     
     override func viewWillAppear(_ animated: Bool) {
         guard let currentBlog = blogID else { return }
-        RequestManager.loadDecodable(type: [Comment].self, webPath: .comments(blogID: currentBlog), webParameters: nil) {[weak self] result in
+        RequestManager.requestDecodableWithDecodableResponse(type: [Comment].self, webPath: .comments(blogID: currentBlog), webParameters: nil) {[weak self] result in
             switch result {
             case .success(let comments):
                 self?.viewModel = CommentViewModel(comments: comments ?? [])

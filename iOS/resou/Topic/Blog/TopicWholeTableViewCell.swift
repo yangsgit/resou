@@ -10,9 +10,9 @@ class TopicWholeTableViewCell: UITableViewCell {
     func render(viewModel: TopicCellViewModel) {
         self.topic.text = viewModel.topic.Title
         self.content.text = viewModel.topic.Content
-        self.userName.text = viewModel.topicUser.Name
+        self.userName.text = viewModel.topicUser?.Name
         
-        if let imgID = viewModel.topicUser.Portrait {
+        if let imgID = viewModel.topicUser?.Portrait {
             RequestManager.downloadImage(imageID: imgID) { image, error in
                 if let img = image {
                     self.userPortrait.setImage(img, for: .normal)
@@ -24,6 +24,6 @@ class TopicWholeTableViewCell: UITableViewCell {
 
 struct TopicCellViewModel {
     let topic: Topic
-    let topicUser: User
+    var topicUser: User?
 }
 

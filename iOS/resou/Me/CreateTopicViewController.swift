@@ -18,7 +18,7 @@ class CreateTopicViewController: UIViewController {
         guard let content = contentTextView.text else { return }
         if let userID = ConfigurationManager.shared.getValue(key: .userID) as? Int {
             //uploaded
-            RequestManager.loadData(webPath: .createTopic, webParameters: .createTopic(userID: userID, images: "", Topic: topic, Content: content)) { error, responseDict in
+            RequestManager.requestDataWithJsonResponse(webPath: .createTopic, webParameters: .createTopic(userID: userID, images: "", Topic: topic, Content: content)) { error, responseDict in
                 if let err = error {
                     self.present(CustomAlert.warningAlert(title: "Error", description: err.description), animated: true)
                 }

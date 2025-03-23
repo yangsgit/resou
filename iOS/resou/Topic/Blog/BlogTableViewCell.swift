@@ -10,9 +10,9 @@ class BlogTableViewCell: UITableViewCell {
 
     
     func render(model: BlogCellViewModel) {
-        self.userNameLable.text = model.user.Name
+        self.userNameLable.text = model.user?.Name
         self.content.text = model.blog.Content
-        RequestManager.loadImage(id: model.user.Portrait) { img in
+        RequestManager.loadImage(id: model.user?.Portrait) { img in
             self.portraitButton.setImage(img, for: .normal)
         }
     }
@@ -20,5 +20,5 @@ class BlogTableViewCell: UITableViewCell {
 
 struct BlogCellViewModel {
     let blog: Blog
-    let user: User
+    let user: User?
 }

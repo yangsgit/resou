@@ -21,7 +21,7 @@ class AuthenticationManager {
     // Server Api
     public func sendVerificationCode(email: String, completionHandler: @escaping (CustomError?)->()) {
         let path = WebPath.verifyEmail(email: email)
-        RequestManager.loadData(webPath: path) { error, dict in
+        RequestManager.requestDataWithJsonResponse(webPath: path) { error, dict in
             completionHandler(error)
         }
     }
@@ -29,7 +29,7 @@ class AuthenticationManager {
     public func login(email: String, code: Int, completionHandler: @escaping (CustomError?)->()) {
         let path = WebPath.login
         let parameters = WebParameters.login(email: email, code: code)
-        RequestManager.loadData(webPath: path, webParameters: parameters) { [weak self] (error, responseDict) in
+        RequestManager.requestDataWithJsonResponse(webPath: path, webParameters: parameters) { [weak self] (error, responseDict) in
             if let error = error {
                 completionHandler(error)
             }

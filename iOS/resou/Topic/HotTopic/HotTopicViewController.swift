@@ -2,14 +2,10 @@
 import UIKit
 
 class HotTopicViewController: UIViewController {
-    
     @IBOutlet weak var topicTableView: UITableView!
-    
-    var topicsArray: [Topic] = [] {
-        didSet {
-            self.topicTableView.reloadData()
-        }
-    }
+    let refreshControl = UIRefreshControl()
+
+    var viewModel: HotTopicViewModel = HotTopicViewModel()
     
     private var titleButton: UIButton = {
         let button =  UIButton(type: .custom)
@@ -24,10 +20,30 @@ class HotTopicViewController: UIViewController {
     }()
         
     override func viewDidLoad() {
+        setupRefresher()
+        viewModel.dataLoadComletionHander = {[weak self] error in
+            if let err = error {
+                let alert = CustomAlert.warningAlert(title: "Load Data Failed", description: err.description)
+                self?.present(alert, animated: true)
+            }
+            self?.topicTableView.reloadData()
+            self?.refreshControl.endRefreshing()
+        }
+        viewModel.loadTopics()
         titleButton.addTarget(self, action: #selector(clickOnButton), for: .touchUpInside)
         navigationItem.titleView = titleButton
         self.topicTableView.delegate = self
         self.topicTableView.dataSource = self
+    }
+    
+    func setupRefresher() {
+        refreshControl.attributedTitle = NSAttributedString(string: "Pull to refresh")
+        refreshControl.addTarget(self, action: #selector(self.refresh(_:)), for: .valueChanged)
+        topicTableView.addSubview(refreshControl) // not required when using UITableViewController
+    }
+    
+    @objc func refresh(_ sender: AnyObject) {
+        viewModel.loadTopics()
     }
     
     private var narrowDown: Bool = true {
@@ -78,35 +94,29 @@ class HotTopicViewController: UIViewController {
     }
     
     override func viewWillAppear(_ animated: Bool) {
-        RequestManager.loadDecodable(type: [Topic].self, webPath: .hotTopic, webParameters: nil) {[weak self] result in
-            switch result {
-            case .success(let topics):
-                self?.topicsArray = topics ?? []
-            case .failure(let error):
-                print(error)
-            }
-        }
     }
+    
+
 }
 
 extension HotTopicViewController: UITableViewDelegate, UITableViewDataSource {
     
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        return self.topicsArray.count
+        return self.viewModel.topicsArray.count
     }
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         let cell = tableView.dequeueReusableCell(withIdentifier: "TOPICCELL", for: indexPath) as! TopicTableViewCell
-        cell.topicLabel.text = self.topicsArray.map{$0.Title}[indexPath.row]
+        cell.topicLabel.text = self.viewModel.topicsArray.map{$0.Title}[indexPath.row]
         cell.rankingLabel.text = "\(indexPath.row + 1)"
         return cell
     }
     
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
-        let selectedTopic = topicsArray[indexPath.row]
+        let selectedTopic = viewModel.topicsArray[indexPath.row]
         
         let vc = Coordinator.initializeViewController(with: "BlogViewController") as! BlogViewController
-        vc.blogTableViewModel = BlogTableViewModel(topic: selectedTopic)
+        vc.viewModel = BlogTableViewModel(topic: selectedTopic, topicUser: viewModel.usersOfTopic.first{$0.ID == selectedTopic.UserID})
         self.navigationController?.pushViewController(vc, animated: true)
     }
     

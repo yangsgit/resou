@@ -24,7 +24,7 @@ class RegistrationViewController: UIViewController {
     @IBAction func sendVerifyCode(_ sender: UIButton) {
         guard let email = emailTextField.text else { return }
         let path = WebPath.verifyEmail(email: email)
-        RequestManager.loadData(webPath: path) { [weak self] error, dic  in
+        RequestManager.requestDataWithJsonResponse(webPath: path) { [weak self] error, dic  in
             if let result = dic, let code = result["code"] as? Int {
                 self?.sendVerifyCodeBtn.titleLabel?.text = "Send Code Again"
                 print(code)
@@ -40,14 +40,14 @@ class RegistrationViewController: UIViewController {
         }
         let path = WebPath.register(code: code)
         let parameters = WebParameters.register(name: username, email: email)
-        RequestManager.loadData(webPath: path, webParameters: parameters) { error, responseDict in
+        RequestManager.requestDataWithJsonResponse(webPath: path, webParameters: parameters) { error, responseDict in
             if let err = error {
                 self.present(CustomAlert.warningAlert(title: "Error", description: err.description), animated: true, completion: nil)
             } else {
                 // login
                 let path = WebPath.login
                 let parameters = WebParameters.login(email: email, code: code)
-                RequestManager.loadData(webPath: path, webParameters: parameters) { (error, _) in
+                RequestManager.requestDataWithJsonResponse(webPath: path, webParameters: parameters) { (error, _) in
                     if let err = error {
                         self.present(CustomAlert.warningAlert(title: "Error", description: err.description), animated: true, completion: nil)
                     } else {

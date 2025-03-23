@@ -20,6 +20,46 @@ var (
 	secretKey string = "secretJwtKey"
 )
 
+func GetUser(w http.ResponseWriter, r *http.Request) {
+	vars := mux.Vars(r)
+	userID, _ := vars["UserID"]
+	ss, err := models.MainService()
+	us := ss.User
+	if err != nil {
+		panic(err)
+	}
+	defer ss.Close()
+	uID, err := strconv.ParseUint(userID, 10, 32)
+	user, err := us.ByID(uint(uID))
+	if err != nil {
+		http.Error(w, err.Error(), http.StatusBadRequest)
+	}
+	w.Header().Set("Content-Type", "application/json")
+	json.NewEncoder(w).Encode(user)
+}
+
+func GetUsers(w http.ResponseWriter, r *http.Request) {
+	ss, err := models.MainService()
+	us := ss.User
+	if err != nil {
+		panic(err)
+	}
+	defer ss.Close()
+
+	var uIDs map[string][]uint
+	err = json.NewDecoder(r.Body).Decode(&uIDs)
+	if err != nil {
+		http.Error(w, "Invalid request body", http.StatusBadRequest)
+	}
+
+	users, err := us.ByIDs(uIDs["UsersID"])
+	if err != nil {
+		http.Error(w, err.Error(), http.StatusBadRequest)
+	}
+	w.Header().Set("Content-Type", "application/json")
+	json.NewEncoder(w).Encode(users)
+}
+
 func UpdatePortrait(w http.ResponseWriter, r *http.Request) {
 	userID := r.Header.Get("UserID")
 	vars := mux.Vars(r)

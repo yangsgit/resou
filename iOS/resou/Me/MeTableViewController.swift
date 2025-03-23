@@ -39,7 +39,7 @@ class MeTableViewController: UITableViewController {
                         self?.present(alert, animated: true)
                     }
                     else {
-                        RequestManager.loadDecodable(type: User.self, webPath: .updatePortrait(portraitID: id), webParameters: nil) { result in
+                        RequestManager.requestDecodableWithDecodableResponse(type: User.self, webPath: .updatePortrait(portraitID: id), webParameters: nil) { result in
                             switch result {
                             case .success(let user):
                                 print(user ?? "success")

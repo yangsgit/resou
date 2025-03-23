@@ -4,7 +4,7 @@ import Foundation
 
 class CreateBlogViewController: UIViewController {
 
-    var topID: Int!
+    var topicID: Int!
     let myUserID = ConfigurationManager.shared.myUserID
     
     @IBOutlet weak var contentTextView: UITextView!
@@ -34,8 +34,8 @@ class CreateBlogViewController: UIViewController {
     
     @objc func rightButtonAction(sender: UIBarButtonItem) {
         guard let myID = myUserID else { return }
-        RequestManager.postData(webPath: .createBlog(userID: myID),
-                                webParameters: .createBlog(userID: myID, content: self.contentTextView.text, topicID: topID, title: nil, images: nil)) {  error in
+        RequestManager.requestDataWithoutResponseData(webPath: .createBlog(userID: myID),
+                                webParameters: .createBlog(userID: myID, content: self.contentTextView.text, topicID: topicID, title: nil, images: nil)) {  error in
             if let e = error {
                 self.present(CustomAlert.warningAlert(title: "Failed to submit", description: e.description), animated: true)
             }

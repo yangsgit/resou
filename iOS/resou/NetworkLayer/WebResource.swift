@@ -2,13 +2,17 @@ import Foundation
 import UIKit
 import Alamofire
 
-let domain: String = "http://127.0.0.1:3000"
+let domain: String = "http://yang.local:3000"
 
 enum WebPath {
     case verifyEmail(email: String)
     case register(code: Int)
     case login
     case updatePortrait(portraitID: String)
+    
+    // User
+    case getUser(id: Int)
+    case getUsers
     
     // Image
     case uploadImage
@@ -27,7 +31,8 @@ enum WebPath {
             .hotTopic,
             .blogs,
             .comments,
-            .downloadImage
+            .downloadImage,
+            .getUser
             :
             return .get
         case .login,
@@ -35,7 +40,8 @@ enum WebPath {
             .uploadImage,
             .createTopic,
             .createBlog,
-            .updatePortrait
+            .updatePortrait,
+            .getUsers
             :
             return .post
         }
@@ -66,6 +72,10 @@ enum WebPath {
             path = "/update-portrait/\(portraitID)"
         case .downloadImage(let imageID):
             path = "/images/\(imageID)"
+        case .getUser(id: let id):
+            path = "/get-user/\(id)"
+        case .getUsers:
+            path = "/get-users"
         }
         return domain + path
     }
@@ -78,6 +88,7 @@ enum WebParameters {
     case uploadImage(imageID: String)
     case createTopic(userID: Int, images: String, Topic: String, Content: String)
     case createBlog(userID: Int, content: String, topicID: Int, title: String?, images: String?)
+    case getUsers(usersID: [Int])
     
     var parameters: [String: Any] {
         switch self {
@@ -94,6 +105,8 @@ enum WebParameters {
             if let t = title {dic["Title"] = t}
             if let i = images {dic["Images"] = i}
             return dic
+        case .getUsers(let usersID):
+            return ["UsersID": usersID]
         default:
             return [:]
         }

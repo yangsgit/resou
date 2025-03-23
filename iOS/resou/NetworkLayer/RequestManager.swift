@@ -11,8 +11,8 @@ class RequestManager {
         return HTTPHeaders(["Authorization": "Bearer \(jwt)"])
     }
     
-    // post
-    static func postData(webPath: WebPath, webParameters: WebParameters, completionHandler: @escaping (CustomError?)->()) {
+    // post json and no response data
+    static func requestDataWithoutResponseData(webPath: WebPath, webParameters: WebParameters, completionHandler: @escaping (CustomError?)->()) {
         AF.request(webPath.path, method: webPath.httpMethod, parameters: webParameters.parameters, encoding: JSONEncoding.default, headers: jwtHeader).responseJSON { response in
             debugPrint(response)
             
@@ -27,10 +27,46 @@ class RequestManager {
         }
     }
     
-    // get
-    static func loadDecodable<T:Decodable>(type: T.Type, webPath: WebPath, webParameters: WebParameters?, completionHandler: @escaping (Result<T?, CustomError>) -> Void) {
+    
+    // post json and get json data
+    static func requestDataWithJsonResponse(webPath: WebPath, webParameters: WebParameters? = nil, completionHandler: @escaping (CustomError?,[String: Any]?)->()) {
+        AF.request(webPath.path, method: webPath.httpMethod, parameters: webParameters?.parameters, encoding: JSONEncoding.default, headers: jwtHeader).responseJSON { response in
+            debugPrint(response)
+            
+            switch response.result {
+            case .success(let data):
+                print(type(of: data))
+                if let responseData = response.value as? [String: Any] {
+                    completionHandler(nil, responseData)
+                } else {
+                    completionHandler(nil, nil)
+                }
+            case .failure(let error):
+                let customErr = CustomError(errorCode: NetworkLayerError.serverError, innerError: error, description: error.localizedDescription)
+                completionHandler(customErr, nil)
+            }
+        }
+    }
+    
+    // post json get decodable
+    static func requestJsonWithDecodableResponse<T:Decodable>(type: T.Type, webPath: WebPath, webParameters: WebParameters? = nil, completionHandler: @escaping (Result<T?, CustomError>) -> Void) {
+        AF.request(webPath.path, method: webPath.httpMethod, parameters: webParameters?.parameters, encoding: JSONEncoding.default, headers: jwtHeader).responseDecodable(of: T.self) { response in
+            debugPrint(response)
+            
+            switch response.result {
+                case .success(let obj):
+                completionHandler(.success(obj))
+                case .failure(let error):
+                let error = CustomError(errorCode: NetworkLayerError.serverError, innerError: error, description: error.localizedDescription)
+                completionHandler(.failure(error))
+            }
+        }
+    }
+    
+    // get and response decodable
+    static func requestDecodableWithDecodableResponse<T:Decodable>(type: T.Type, webPath: WebPath, webParameters: WebParameters?, completionHandler: @escaping (Result<T?, CustomError>) -> Void) {
         
-        AF.request(webPath.path).responseDecodable(of: T.self) { response in
+        AF.request(webPath.path, method: webPath.httpMethod, parameters: webParameters?.parameters).responseDecodable(of: T.self) { response in
             switch response.result {
                 case .success(let obj):
                 completionHandler(.success(obj))
@@ -103,34 +139,13 @@ class RequestManager {
        }
     }
     
-    static func loadImage(id: String?, completionHandler: (UIImage) -> Void) {
+    static func loadImage(id: String?, completionHandler: @escaping (UIImage) -> Void) {
         guard let id = id else { return }
         RequestManager.downloadImage(imageID: id) { image, error in
             if let img = image {
                 completionHandler(img)
             }else {
                 print("Image Download Failed")
-            }
-        }
-    }
-    
-    
-    static func loadData(webPath: WebPath, webParameters: WebParameters? = nil, completionHandler: @escaping (CustomError?,[String: Any]?)->()) {
-        
-        AF.request(webPath.path, method: webPath.httpMethod, parameters: webParameters?.parameters, encoding: JSONEncoding.default, headers: jwtHeader).responseJSON { response in
-            debugPrint(response)
-            
-            switch response.result {
-            case .success(let data):
-                print(type(of: data))
-                if let responseData = response.value as? [String: Any] {
-                    completionHandler(nil, responseData)
-                } else {
-                    completionHandler(nil, nil)
-                }
-            case .failure(let error):
-                let customErr = CustomError(errorCode: NetworkLayerError.serverError, innerError: error, description: error.localizedDescription)
-                completionHandler(customErr, nil)
             }
         }
     }
