@@ -5,18 +5,15 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="f4abcf3e-a338-413f-b716-aab2945a9f6a" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/iOS/resou/Utility/DragToRefresh.swift" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/hottopic/images/8C7E39C5-FA6B-4361-B5F1-F86ADC2D92D9.Optional(2)" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/hottopic/images/A3867299-F18D-467D-8E07-E4F491D2B05E.Optional(2)" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/hottopic/images/A9F8AAC2-CDF3-4BF4-91D7-0556F4A8CFA6.Optional(2)" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/hottopic/images/B01F1C7F-36FA-487C-B9C1-08D5F63D5C8B.Optional(2)" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/hottopic/images/BC28B98B-A704-4DDD-9344-71FC9B763F68.Optional(2)" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/iOS/resou.xcodeproj/project.pbxproj" beforeDir="false" afterPath="$PROJECT_DIR$/iOS/resou.xcodeproj/project.pbxproj" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/iOS/resou.xcworkspace/xcuserdata/yangli.xcuserdatad/UserInterfaceState.xcuserstate" beforeDir="false" afterPath="$PROJECT_DIR$/iOS/resou.xcworkspace/xcuserdata/yangli.xcuserdatad/UserInterfaceState.xcuserstate" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/iOS/resou.xcworkspace/xcuserdata/yangli.xcuserdatad/xcdebugger/Breakpoints_v2.xcbkptlist" beforeDir="false" afterPath="$PROJECT_DIR$/iOS/resou.xcworkspace/xcuserdata/yangli.xcuserdatad/xcdebugger/Breakpoints_v2.xcbkptlist" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/iOS/resou/Topic/Blog/BlogTableViewController.swift" beforeDir="false" afterPath="$PROJECT_DIR$/iOS/resou/Topic/Blog/BlogTableViewController.swift" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/iOS/resou/Topic/HotTopic/HotTopicViewController.swift" beforeDir="false" afterPath="$PROJECT_DIR$/iOS/resou/Topic/HotTopic/HotTopicViewController.swift" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/iOS/resou/Base.lproj/Main.storyboard" beforeDir="false" afterPath="$PROJECT_DIR$/iOS/resou/Base.lproj/Main.storyboard" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/iOS/resou/Me/MeAuthViewModel.swift" beforeDir="false" afterPath="$PROJECT_DIR$/iOS/resou/Me/MeAuthViewModel.swift" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/iOS/resou/Me/MeTableViewController.swift" beforeDir="false" afterPath="$PROJECT_DIR$/iOS/resou/Me/MeTableViewController.swift" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/iOS/resou/NetworkLayer/RequestManager.swift" beforeDir="false" afterPath="$PROJECT_DIR$/iOS/resou/NetworkLayer/RequestManager.swift" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/iOS/resou/NetworkLayer/WebResource.swift" beforeDir="false" afterPath="$PROJECT_DIR$/iOS/resou/NetworkLayer/WebResource.swift" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/iOS/resou/Storage/LocalStorageManager.swift" beforeDir="false" afterPath="$PROJECT_DIR$/iOS/resou/Storage/LocalStorageManager.swift" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -147,19 +144,19 @@
           <option name="timeStamp" value="1" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="DlvLineBreakpoint">
-          <url>file://$PROJECT_DIR$/hottopic/controllers/images.go</url>
-          <line>21</line>
-          <option name="timeStamp" value="36" />
+          <url>file://$PROJECT_DIR$/hottopic/controllers/users.go</url>
+          <line>77</line>
+          <option name="timeStamp" value="53" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="DlvLineBreakpoint">
-          <url>file://$PROJECT_DIR$/hottopic/controllers/images.go</url>
-          <line>22</line>
-          <option name="timeStamp" value="37" />
+          <url>file://$PROJECT_DIR$/hottopic/controllers/users.go</url>
+          <line>72</line>
+          <option name="timeStamp" value="54" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="DlvLineBreakpoint">
-          <url>file://$PROJECT_DIR$/hottopic/controllers/images.go</url>
-          <line>23</line>
-          <option name="timeStamp" value="38" />
+          <url>file://$PROJECT_DIR$/hottopic/controllers/users.go</url>
+          <line>63</line>
+          <option name="timeStamp" value="55" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>

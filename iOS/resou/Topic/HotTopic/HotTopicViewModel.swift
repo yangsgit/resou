@@ -15,7 +15,6 @@ class HotTopicViewModel {
                 print(error)
             }
         }
-
     }
     
     private func loadUsersOfTopics(usersID: [Int]) {

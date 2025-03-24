@@ -12,8 +12,17 @@ class BlogTableViewCell: UITableViewCell {
     func render(model: BlogCellViewModel) {
         self.userNameLable.text = model.user?.Name
         self.content.text = model.blog.Content
-        RequestManager.loadImage(id: model.user?.Portrait) { img in
-            self.portraitButton.setImage(img, for: .normal)
+        DispatchQueue.global(qos: .background).async {
+            RequestManager.loadImage(id: model.user?.Portrait) { image in
+                DispatchQueue.main.async {
+                    if let img = image {
+                        self.portraitButton.setImage(img, for: .normal)
+                    }else {
+                        self.portraitButton.setImage(UIImage(named: "portrait"), for: .normal)
+                    }
+                }
+
+            }
         }
     }
 }

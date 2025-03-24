@@ -13,9 +13,11 @@ class TopicWholeTableViewCell: UITableViewCell {
         self.userName.text = viewModel.topicUser?.Name
         
         if let imgID = viewModel.topicUser?.Portrait {
-            RequestManager.downloadImage(imageID: imgID) { image, error in
-                if let img = image {
-                    self.userPortrait.setImage(img, for: .normal)
+            DispatchQueue.main.async {
+                RequestManager.downloadImage(imageID: imgID) { image, error in
+                    if let img = image {
+                        self.userPortrait.setImage(img, for: .normal)
+                    }
                 }
             }
         }

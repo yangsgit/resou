@@ -3,7 +3,22 @@ import UIKit
 
 class LocalStorageManager {
     // MARK: -File Persistence
-    static func saveImageAtDocumentsDirectory(image : UIImage, with imageID: String) -> Bool {
+    
+    static func savePortrait(image: UIImage, userID: Int) -> String? {
+        let id = "portrait" + "." + String(describing: userID)
+        let fileManager = FileManager.default
+        let paths = (NSSearchPathForDirectoriesInDomains(.documentDirectory, .userDomainMask, true)[0] as NSString).appendingPathComponent(id)
+        let fixedImage = fixOrientation(img: image)
+        let imageData = fixedImage.jpegData(compressionQuality: 0.25)
+        if fileManager.createFile(atPath: paths as String, contents: imageData, attributes: nil) {
+            return id
+        } else {
+            NSLog("Error: failed to save file")
+            return nil
+        }
+    }
+
+    static func saveImageToLocal(image : UIImage, with imageID: String) -> Bool {
         let fileManager = FileManager.default
         let paths = (NSSearchPathForDirectoriesInDomains(.documentDirectory, .userDomainMask, true)[0] as NSString).appendingPathComponent(imageID)
         let fixedImage = fixOrientation(img: image)

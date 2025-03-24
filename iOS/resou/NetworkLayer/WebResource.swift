@@ -32,7 +32,8 @@ enum WebPath {
             .blogs,
             .comments,
             .downloadImage,
-            .getUser
+            .getUser,
+            .updatePortrait
             :
             return .get
         case .login,
@@ -40,7 +41,6 @@ enum WebPath {
             .uploadImage,
             .createTopic,
             .createBlog,
-            .updatePortrait,
             .getUsers
             :
             return .post

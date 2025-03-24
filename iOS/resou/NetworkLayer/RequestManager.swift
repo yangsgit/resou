@@ -66,7 +66,7 @@ class RequestManager {
     // get and response decodable
     static func requestDecodableWithDecodableResponse<T:Decodable>(type: T.Type, webPath: WebPath, webParameters: WebParameters?, completionHandler: @escaping (Result<T?, CustomError>) -> Void) {
         
-        AF.request(webPath.path, method: webPath.httpMethod, parameters: webParameters?.parameters).responseDecodable(of: T.self) { response in
+        AF.request(webPath.path, method: webPath.httpMethod, parameters: webParameters?.parameters, headers: jwtHeader).responseDecodable(of: T.self) { response in
             switch response.result {
                 case .success(let obj):
                 completionHandler(.success(obj))
@@ -130,8 +130,11 @@ class RequestManager {
 
           switch response.result {
            case .success(let responseData):
-             completionHandler(UIImage(data: responseData!, scale:1), nil)
-
+              if let image = UIImage(data: responseData!, scale:1) {
+                  let _ = LocalStorageManager.saveImageToLocal(image: image, with: imageID)
+                  completionHandler(image, nil)
+              }
+              completionHandler(nil, nil)
            case .failure(let error):
               let customErr = CustomError(errorCode: NetworkLayerError.serverError, innerError: error, description: error.localizedDescription)
               completionHandler(nil, customErr)
@@ -139,12 +142,20 @@ class RequestManager {
        }
     }
     
-    static func loadImage(id: String?, completionHandler: @escaping (UIImage) -> Void) {
-        guard let id = id else { return }
+    static func loadImage(id: String?, completionHandler: @escaping (UIImage?) -> Void) {
+        guard let id = id, !id.isEmpty else {
+            completionHandler(nil)
+            return
+        }
+        if let image = LocalStorageManager.getImage(imageID: id) {
+            completionHandler(image)
+            return
+        }
         RequestManager.downloadImage(imageID: id) { image, error in
             if let img = image {
                 completionHandler(img)
             }else {
+                completionHandler(nil)
                 print("Image Download Failed")
             }
         }
