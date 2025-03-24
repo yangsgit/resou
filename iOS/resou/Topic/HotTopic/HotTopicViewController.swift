@@ -20,7 +20,7 @@ class HotTopicViewController: UIViewController {
     }()
         
     override func viewDidLoad() {
-        setupRefresher()
+        setupRefresher(refreshControl: refreshControl, tableView: self.topicTableView)
         viewModel.dataLoadComletionHander = {[weak self] error in
             if let err = error {
                 let alert = CustomAlert.warningAlert(title: "Load Data Failed", description: err.description)
@@ -36,13 +36,7 @@ class HotTopicViewController: UIViewController {
         self.topicTableView.dataSource = self
     }
     
-    func setupRefresher() {
-        refreshControl.attributedTitle = NSAttributedString(string: "Pull to refresh")
-        refreshControl.addTarget(self, action: #selector(self.refresh(_:)), for: .valueChanged)
-        topicTableView.addSubview(refreshControl) // not required when using UITableViewController
-    }
-    
-    @objc func refresh(_ sender: AnyObject) {
+    @objc override func refresh(_ sender: AnyObject) {
         viewModel.loadTopics()
     }
     

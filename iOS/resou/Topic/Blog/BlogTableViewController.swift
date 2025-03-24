@@ -2,7 +2,7 @@
 import UIKit
 
 class BlogViewController: UIViewController {
-        
+    let refreshControl = UIRefreshControl()
     @IBOutlet weak var blogTableView: UITableView!
     
     var viewModel: BlogTableViewModel!
@@ -21,12 +21,19 @@ class BlogViewController: UIViewController {
     }
     
     override func viewDidLoad() {
-        viewModel.loadDataCompletionHandler = { error in
+        setupRefresher(refreshControl: refreshControl, tableView: blogTableView)
+        viewModel.loadDataCompletionHandler = { [weak self] error in
             if let err = error {
-                self.present(CustomAlert.warningAlert(title: "Load Data Failed", description: err.description), animated: true)
+                self?.present(CustomAlert.warningAlert(title: "Load Data Failed", description: err.description), animated: true)
             }
-            self.blogTableView.reloadData()
+            self?.blogTableView.reloadData()
+            self?.refreshControl.endRefreshing()
         }
+        viewModel.startToloadBlogs()
+    }
+
+    @objc override func refresh(_ sender: AnyObject) {
+        viewModel.startToloadBlogs()
     }
     
     @objc func rightButtonAction(sender: UIBarButtonItem) {

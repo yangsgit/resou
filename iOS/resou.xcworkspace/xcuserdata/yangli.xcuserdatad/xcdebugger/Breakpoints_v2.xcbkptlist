@@ -20,7 +20,7 @@
             landmarkType = "7">
             <Locations>
                <Location
-                  uuid = "737FB318-FB8D-4E61-AF55-AE6AEE6656BD - 669b1a95e6ac5388"
+                  uuid = "737FB318-FB8D-4E61-AF55-AE6AEE6656BD - 669b1a95e6ac48d4"
                   shouldBeEnabled = "Yes"
                   ignoreCount = "0"
                   continueAfterRunningActions = "No"
@@ -30,12 +30,12 @@
                   urlString = "file:///Users/yangli/Documents/Github/resou/iOS/resou/NetworkLayer/RequestManager.swift"
                   startingColumnNumber = "9223372036854775807"
                   endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "49"
-                  endingLineNumber = "49"
+                  startingLineNumber = "85"
+                  endingLineNumber = "85"
                   offsetFromSymbolStart = "127">
                </Location>
                <Location
-                  uuid = "737FB318-FB8D-4E61-AF55-AE6AEE6656BD - 669b1a95e6ac5388"
+                  uuid = "737FB318-FB8D-4E61-AF55-AE6AEE6656BD - 669b1a95e6ac48d4"
                   shouldBeEnabled = "Yes"
                   ignoreCount = "0"
                   continueAfterRunningActions = "No"
@@ -45,8 +45,8 @@
                   urlString = "file:///Users/yangli/Documents/Github/resou/iOS/resou/NetworkLayer/RequestManager.swift"
                   startingColumnNumber = "9223372036854775807"
                   endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "49"
-                  endingLineNumber = "49"
+                  startingLineNumber = "85"
+                  endingLineNumber = "85"
                   offsetFromSymbolStart = "177">
                </Location>
             </Locations>
@@ -112,54 +112,6 @@
                   startingLineNumber = "13"
                   endingLineNumber = "13"
                   offsetFromSymbolStart = "8">
-               </Location>
-            </Locations>
-         </BreakpointContent>
-      </BreakpointProxy>
-      <BreakpointProxy
-         BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
-         <BreakpointContent
-            uuid = "5344A055-B6F8-4600-AAF6-EBD5702079FD"
-            shouldBeEnabled = "Yes"
-            ignoreCount = "0"
-            continueAfterRunningActions = "No"
-            filePath = "resou/Topic/Blog/BlogTableViewModel.swift"
-            startingColumnNumber = "9223372036854775807"
-            endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "36"
-            endingLineNumber = "36"
-            landmarkName = "loadUsers()"
-            landmarkType = "7">
-            <Locations>
-               <Location
-                  uuid = "5344A055-B6F8-4600-AAF6-EBD5702079FD - 5da16ccfb3409b8b"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "resou.BlogTableViewModel.loadUsers() -&gt; ()"
-                  moduleName = "resou"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/yangli/Documents/Github/resou/iOS/resou/Topic/Blog/BlogTableViewModel.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "36"
-                  endingLineNumber = "36"
-                  offsetFromSymbolStart = "47">
-               </Location>
-               <Location
-                  uuid = "5344A055-B6F8-4600-AAF6-EBD5702079FD - 8849b7afee06099d"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "closure #1 (resou.Blog) -&gt; Swift.Int in resou.BlogTableViewModel.loadUsers() -&gt; ()"
-                  moduleName = "resou"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/yangli/Documents/Github/resou/iOS/resou/Topic/Blog/BlogTableViewModel.swift"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "36"
-                  endingLineNumber = "36"
-                  offsetFromSymbolStart = "7">
                </Location>
             </Locations>
          </BreakpointContent>

@@ -47,6 +47,7 @@
 		8F752F012C59DA0B0049CEB3 /* Coordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F752F002C59DA0B0049CEB3 /* Coordinator.swift */; };
 		8F7F5F742D8F149E0019FA48 /* BlogViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F7F5F732D8F149E0019FA48 /* BlogViewModel.swift */; };
 		8F7F5F782D8FB2EC0019FA48 /* HotTopicViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F7F5F772D8FB2EC0019FA48 /* HotTopicViewModel.swift */; };
+		8F7F5F7C2D90DA3A0019FA48 /* DragToRefresh.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F7F5F7B2D90DA3A0019FA48 /* DragToRefresh.swift */; };
 		8F994E8D2D8B9C7500A3849F /* CreateBlogViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F994E8C2D8B9C7500A3849F /* CreateBlogViewController.swift */; };
 		8FEFB0BF2A89BB7700C82188 /* TopicTableViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8FEFB0BE2A89BB7700C82188 /* TopicTableViewCell.swift */; };
 		8FEFB0C22ABD29D300C82188 /* BlogTableViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8FEFB0C12ABD29D300C82188 /* BlogTableViewController.swift */; };
@@ -99,6 +100,7 @@
 		8F752F002C59DA0B0049CEB3 /* Coordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Coordinator.swift; sourceTree = "<group>"; };
 		8F7F5F732D8F149E0019FA48 /* BlogViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BlogViewModel.swift; sourceTree = "<group>"; };
 		8F7F5F772D8FB2EC0019FA48 /* HotTopicViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HotTopicViewModel.swift; sourceTree = "<group>"; };
+		8F7F5F7B2D90DA3A0019FA48 /* DragToRefresh.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DragToRefresh.swift; sourceTree = "<group>"; };
 		8F994E8C2D8B9C7500A3849F /* CreateBlogViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CreateBlogViewController.swift; sourceTree = "<group>"; };
 		8FEFB0BE2A89BB7700C82188 /* TopicTableViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TopicTableViewCell.swift; sourceTree = "<group>"; };
 		8FEFB0C12ABD29D300C82188 /* BlogTableViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BlogTableViewController.swift; sourceTree = "<group>"; };
@@ -259,6 +261,7 @@
 				8F6E05112A7859DA005C65C8 /* CustomError.swift */,
 				8F6E05122A7859DA005C65C8 /* CustomAlert.swift */,
 				8F752F002C59DA0B0049CEB3 /* Coordinator.swift */,
+				8F7F5F7B2D90DA3A0019FA48 /* DragToRefresh.swift */,
 			);
 			path = Utility;
 			sourceTree = "<group>";
@@ -434,6 +437,7 @@
 				8F5E9CBE2A81EBDE002234D2 /* DropDownView.swift in Sources */,
 				8FEFB0BF2A89BB7700C82188 /* TopicTableViewCell.swift in Sources */,
 				8F25E0E72B3CBEFF007A4E6D /* ImageCarouselViewController.swift in Sources */,
+				8F7F5F7C2D90DA3A0019FA48 /* DragToRefresh.swift in Sources */,
 				8F6E04E82A785329005C65C8 /* AppCoordinator.swift in Sources */,
 				8F25E0F22BBC9934007A4E6D /* CommentCell.swift in Sources */,
 				8F7F5F742D8F149E0019FA48 /* BlogViewModel.swift in Sources */,

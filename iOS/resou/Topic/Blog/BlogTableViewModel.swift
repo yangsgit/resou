@@ -34,7 +34,8 @@ class BlogTableViewModel {
     
     private func loadUsers() {
         let usersID = blogs.map{$0.UserID}
-        RequestManager.requestDecodableWithDecodableResponse(type: [User].self, webPath: .getUsers, webParameters: .getUsers(usersID: usersID)) {[weak self] result in
+        
+        RequestManager.requestJsonWithDecodableResponse(type: [User].self, webPath: .getUsers, webParameters: .getUsers(usersID: usersID)) {[weak self] result in
             switch result {
             case .success(let users):
                 self?.blogUsers = users ?? []
@@ -46,7 +47,9 @@ class BlogTableViewModel {
                     handler(error)
                 }
             }
+        
         }
+
     }
     
 }
