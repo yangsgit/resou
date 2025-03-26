@@ -10,17 +10,50 @@ class BlogViewController: UIViewController {
     override func viewWillAppear(_ animated: Bool) {
         self.blogTableView.delegate = self
         self.blogTableView.dataSource = self
+//
+//        let rightButtonItem = UIBarButtonItem.init(
+//              title: "回答",
+//              style: .plain,
+//              target: self,
+//              action: #selector(rightButtonAction(sender:))
+//              )
+//        rightButtonItem.tintColor = .black
+//        rightButtonItem.image = UIImage(named: "edit")
         
-        let rightButtonItem = UIBarButtonItem.init(
-              title: "回复",
-              style: .plain,
-              target: self,
-              action: #selector(rightButtonAction(sender:))
-              )
-        self.navigationItem.rightBarButtonItem = rightButtonItem
+        let button =  UIButton(type: .custom)
+        button.setImage(UIImage(named: "edit"), for: .normal)
+        button.addTarget(self, action: #selector(rightButtonAction), for: .touchUpInside)
+            button.frame = CGRectMake(0, 0, 53, 31)
+        button.imageEdgeInsets = UIEdgeInsets(top: 0, left: -10, bottom: 0, right: 10)//move image to the right
+        button.setTitle("回答", for: .normal)
+        button.setTitleColor(.black, for: .normal)
+        
+            let label = UILabel(frame: CGRectMake(3, 5, 50, 20))
+            label.font = UIFont(name: "Arial-BoldMT", size: 16)
+            label.text = "回答"
+        label.textAlignment = .center
+        label.textColor = UIColor.black
+        label.backgroundColor =   UIColor.clear
+//            button.addSubview(label)
+            let barButton = UIBarButtonItem(customView: button)
+            self.navigationItem.rightBarButtonItem = barButton
+        
+//        self.navigationItem.rightBarButtonItem = rightButtonItem
+        
+        let left = UIBarButtonItem(image: UIImage(named: "left"), style: .plain, target: self, action: #selector(leftButtonAction))
+        left.tintColor = .darkGray
+        self.navigationItem.leftBarButtonItem = left
+        
+    }
+    
+    
+    
+    @objc func leftButtonAction(sender: UIBarButtonItem) {
+        self.navigationController?.popViewController(animated: true)
     }
     
     override func viewDidLoad() {
+        self.navigationItem.backButtonTitle = nil
         setupRefresher(refreshControl: refreshControl, tableView: blogTableView)
         viewModel.loadDataCompletionHandler = { [weak self] error in
             if let err = error {
@@ -36,7 +69,7 @@ class BlogViewController: UIViewController {
         viewModel.startToloadBlogs()
     }
     
-    @objc func rightButtonAction(sender: UIBarButtonItem) {
+    @objc func rightButtonAction() {
         if let createBlogVC = AppCoordinator.shared.initializeViewController(with: "CREATEBLOG") as? CreateBlogViewController {
             createBlogVC.topicID = viewModel.topic.ID
             self.navigationController?.pushViewController(createBlogVC, animated: true)
@@ -69,7 +102,7 @@ extension BlogViewController: UITableViewDelegate, UITableViewDataSource {
             let cell = tableView.dequeueReusableCell(withIdentifier: "BLOGCELL", for: indexPath) as! BlogTableViewCell
             
             let blog = viewModel.blogs[indexPath.row]
-            let user = viewModel.blogUsers.first{$0.ID == blog.UserID} 
+            let user = viewModel.blogUsers.first{$0.ID == blog.UserID}
             let cellVM = BlogCellViewModel(blog: blog, user: user)
             cell.render(model: cellVM)
             return cell

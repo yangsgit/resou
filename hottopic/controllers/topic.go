@@ -3,6 +3,7 @@ package controllers
 import (
 	"encoding/json"
 	"fmt"
+	"github.com/gorilla/mux"
 	"hottopic/models"
 	"net/http"
 	"strconv"
@@ -26,7 +27,7 @@ func HotTopics(w http.ResponseWriter, r *http.Request) {
 	json.NewEncoder(w).Encode(topics)
 }
 
-// /create-topic
+// create-topic
 func CreateTopic(w http.ResponseWriter, r *http.Request) {
 	userID := r.Header.Get("UserID")
 	ss, err := models.MainService()
@@ -58,6 +59,27 @@ func CreateTopic(w http.ResponseWriter, r *http.Request) {
 	w.WriteHeader(http.StatusOK)
 	fmt.Printf("%+v\n", topic)
 	json.NewEncoder(w).Encode(topic)
+}
+
+func TopicOfUser(w http.ResponseWriter, r *http.Request) {
+	vars := mux.Vars(r)
+	userID := vars["UserID"]
+
+	ss, err := models.MainService()
+	ts := ss.Topic
+	if err != nil {
+		http.Error(w, err.Error(), http.StatusInternalServerError)
+		return
+	}
+	defer ss.Close()
+	topics := ts.TopicsOfUser(userID)
+	if err != nil {
+		http.Error(w, err.Error(), http.StatusInternalServerError)
+		return
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(http.StatusOK)
+	json.NewEncoder(w).Encode(topics)
 }
 
 func DeleteTopic(w http.ResponseWriter, r *http.Request) {

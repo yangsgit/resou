@@ -59,6 +59,12 @@ func (ts *TopicService) HotTopics() ([]Topic, error) {
 	return topics, nil
 }
 
+func (ts *TopicService) TopicsOfUser(user string) []Topic {
+	var topics []Topic
+	ts.db.Where("user_id = ?").Find(&topics)
+	return topics
+}
+
 func (ts *TopicService) AutoMigrateTopic() error {
 	err := ts.db.AutoMigrate(&Topic{})
 	return err

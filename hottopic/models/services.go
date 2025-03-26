@@ -7,14 +7,19 @@ import (
 )
 
 type Services struct {
-	User      UserService
-	Blog      BlogService
-	Comment   CommentService
-	Topic     TopicService
-	Subscribe SubscribeService
+	User          UserService
+	Blog          BlogService
+	Comment       CommentService
+	Topic         TopicService
+	FollowedTopic FollowedTopicService
+	Subscribe     SubscribeService
 }
 
 type TopicService struct {
+	db *gorm.DB
+}
+
+type FollowedTopicService struct {
 	db *gorm.DB
 }
 

@@ -26,6 +26,11 @@ class CreateBlogViewController: UIViewController {
               action: #selector(rightButtonAction(sender:))
               )
         self.navigationItem.rightBarButtonItem = rightButtonItem
+        self.contentTextView.addDoneButton(title: "完成", target: self, selector: #selector(textInputDone))
+    }
+    
+    @objc func textInputDone() {
+        self.contentTextView.endEditing(true)
     }
     
     @objc func leftButtonAction(sender: UIBarButtonItem) {

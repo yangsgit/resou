@@ -38,6 +38,12 @@ func (bs *BlogService) FindByTopic(id string) []Blog {
 	return blogs
 }
 
+func (bs *BlogService) BlogsOfUser(userID string) []Blog {
+	var blogs []Blog
+	bs.db.Where("user_id = ?", userID).Find(&blogs)
+	return blogs
+}
+
 func (bs *BlogService) AutoMigrateBlog() error {
 	err := bs.db.AutoMigrate(&Blog{})
 	return err

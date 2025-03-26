@@ -15,7 +15,7 @@ class HotTopicViewController: UIViewController {
         button.setImage(UIImage(named: "arrow-down"), for: .normal)
         button.semanticContentAttribute = .forceRightToLeft
         button.imageView?.contentMode = .scaleAspectFit
-        button.imageEdgeInsets = UIEdgeInsets(top: 30, left: 150, bottom: 30, right: 150)
+        button.imageEdgeInsets = UIEdgeInsets(top: 30, left: 160, bottom: 30, right: 160)
         return button
     }()
         
@@ -29,6 +29,7 @@ class HotTopicViewController: UIViewController {
             self?.topicTableView.reloadData()
             self?.refreshControl.endRefreshing()
         }
+        
         viewModel.loadTopics()
         titleButton.addTarget(self, action: #selector(clickOnButton), for: .touchUpInside)
         navigationItem.titleView = titleButton

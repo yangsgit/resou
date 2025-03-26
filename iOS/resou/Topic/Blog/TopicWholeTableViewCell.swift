@@ -7,7 +7,13 @@ class TopicWholeTableViewCell: UITableViewCell {
     @IBOutlet weak var userPortrait: UIButton!
     @IBOutlet weak var userName: UILabel!
     
+    @IBOutlet weak var followTopicButton: UIButton!
+    
     func render(viewModel: TopicCellViewModel) {
+        followTopicButton.layer.cornerRadius = 10
+//        followTopicButton.layer.borderWidth = 1
+//        followTopicButton.layer.borderColor = UIColor.black.cgColor
+        
         self.topic.text = viewModel.topic.Title
         self.content.text = viewModel.topic.Content
         self.userName.text = viewModel.topicUser?.Name

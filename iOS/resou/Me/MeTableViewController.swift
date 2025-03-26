@@ -22,6 +22,8 @@ class MeTableViewController: UITableViewController {
         super.viewDidLoad()
         showLoginIfNotAuthenticated()
         self.profileButton.setImage(viewModel.profileImage, for: .normal)
+        self.profileButton.layer.cornerRadius = 10
+        self.profileButton.clipsToBounds = true
     }
     
     override func viewDidAppear(_ animated: Bool) {

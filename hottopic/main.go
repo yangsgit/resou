@@ -22,17 +22,24 @@ func main() {
 	// topic
 	r.HandleFunc("/create-topic", controllers.Authorize(controllers.CreateTopic))
 	r.HandleFunc("/hot-topics", controllers.HotTopics)
+	r.HandleFunc("/topics-of-user/{UserID}", controllers.TopicOfUser)
 
-	// blog & comment
+	// blog
 	r.HandleFunc("/create-blog/{UserID}", controllers.Authorize(controllers.CreateBlog))
 	r.HandleFunc("/delete-blog", controllers.Authorize(controllers.DeleteBlog))
 	r.HandleFunc("/blog-of-topic/{TopicID}", controllers.BlogOfTopic)
 	r.HandleFunc("/blog-of-user/{UserID}", controllers.BlogOfUser)
+
+	// comment
 	r.HandleFunc("/create-comment", controllers.Authorize(controllers.CreateComment))
 	r.HandleFunc("/delete-comment", controllers.Authorize(controllers.DeleteComment))
 	r.HandleFunc("/comment-of-blog/{BlogID}", controllers.CommentOfBlog)
+
+	// image
 	r.HandleFunc("/images", controllers.Authorize(controllers.UploadImage))
 	r.HandleFunc("/images/{imageID}", controllers.DownloadImage)
+
+	// subscribe
 	r.HandleFunc("/subscribe", controllers.Authorize(controllers.Subscribe))
 	r.HandleFunc("/unsubscribe", controllers.Authorize(controllers.UnSubscribe))
 
