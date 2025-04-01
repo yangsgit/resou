@@ -11,5 +11,5 @@ type Verification struct {
 type Token struct {
 	Role        string `json:"role"`
 	TokenString string `json:"token"`
-	UserID      uint   `json:"userID"`
+	User        User   `json:"user"`
 }

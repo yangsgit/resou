@@ -3,10 +3,12 @@ import Foundation
 class BlogTableViewModel {
     let topic: Topic
     var topicUser: User?
+    var isMyTopic: Bool
 
-    init(topic: Topic, topicUser: User?) {
+    init(topic: Topic, topicUser: User?, isMy: Bool = false) {
         self.topic = topic
         self.topicUser = topicUser
+        self.isMyTopic = isMy
     }
     
     var blogs: [Blog] = []

@@ -227,7 +227,7 @@ func SignIn(w http.ResponseWriter, r *http.Request) {
 	token := models.Token{
 		Role:        "User",
 		TokenString: validToken,
-		UserID:      authUser.ID,
+		User:        *authUser,
 	}
 
 	w.Header().Set("Content-Type", "application/json")

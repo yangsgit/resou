@@ -5,22 +5,18 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="f4abcf3e-a338-413f-b716-aab2945a9f6a" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/hottopic/models/followedTopic.go" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/iOS/resou/Me/MyTopicViewController.swift" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/hottopic/controllers/topic.go" beforeDir="false" afterPath="$PROJECT_DIR$/hottopic/controllers/topic.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/hottopic/controllers/users.go" beforeDir="false" afterPath="$PROJECT_DIR$/hottopic/controllers/users.go" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/hottopic/main.go" beforeDir="false" afterPath="$PROJECT_DIR$/hottopic/main.go" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/hottopic/models/blog.go" beforeDir="false" afterPath="$PROJECT_DIR$/hottopic/models/blog.go" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/hottopic/models/services.go" beforeDir="false" afterPath="$PROJECT_DIR$/hottopic/models/services.go" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/hottopic/models/topic.go" beforeDir="false" afterPath="$PROJECT_DIR$/hottopic/models/topic.go" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/iOS/resou.xcodeproj/project.pbxproj" beforeDir="false" afterPath="$PROJECT_DIR$/iOS/resou.xcodeproj/project.pbxproj" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/hottopic/models/followedTopic.go" beforeDir="false" afterPath="$PROJECT_DIR$/hottopic/models/followedTopic.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/hottopic/models/verification.go" beforeDir="false" afterPath="$PROJECT_DIR$/hottopic/models/verification.go" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/iOS/resou.xcworkspace/xcuserdata/yangli.xcuserdatad/UserInterfaceState.xcuserstate" beforeDir="false" afterPath="$PROJECT_DIR$/iOS/resou.xcworkspace/xcuserdata/yangli.xcuserdatad/UserInterfaceState.xcuserstate" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/iOS/resou.xcworkspace/xcuserdata/yangli.xcuserdatad/xcdebugger/Breakpoints_v2.xcbkptlist" beforeDir="false" afterPath="$PROJECT_DIR$/iOS/resou.xcworkspace/xcuserdata/yangli.xcuserdatad/xcdebugger/Breakpoints_v2.xcbkptlist" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/iOS/resou/Authentication/AuthenticationManager.swift" beforeDir="false" afterPath="$PROJECT_DIR$/iOS/resou/Authentication/AuthenticationManager.swift" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/iOS/resou/Base.lproj/Main.storyboard" beforeDir="false" afterPath="$PROJECT_DIR$/iOS/resou/Base.lproj/Main.storyboard" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/iOS/resou/Topic/Blog/BlogTableViewCell.swift" beforeDir="false" afterPath="$PROJECT_DIR$/iOS/resou/Topic/Blog/BlogTableViewCell.swift" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/iOS/resou/Topic/Blog/BlogTableViewController.swift" beforeDir="false" afterPath="$PROJECT_DIR$/iOS/resou/Topic/Blog/BlogTableViewController.swift" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/iOS/resou/Topic/Blog/CreateBlogViewController.swift" beforeDir="false" afterPath="$PROJECT_DIR$/iOS/resou/Topic/Blog/CreateBlogViewController.swift" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/iOS/resou/Topic/Blog/TopicWholeTableViewCell.swift" beforeDir="false" afterPath="$PROJECT_DIR$/iOS/resou/Topic/Blog/TopicWholeTableViewCell.swift" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/iOS/resou/Me/MeTableViewController.swift" beforeDir="false" afterPath="$PROJECT_DIR$/iOS/resou/Me/MeTableViewController.swift" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/iOS/resou/Me/MyTopicViewController.swift" beforeDir="false" afterPath="$PROJECT_DIR$/iOS/resou/Me/MyTopicViewController.swift" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/iOS/resou/NetworkLayer/WebResource.swift" beforeDir="false" afterPath="$PROJECT_DIR$/iOS/resou/NetworkLayer/WebResource.swift" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/iOS/resou/Storage/ConfigurationManager.swift" beforeDir="false" afterPath="$PROJECT_DIR$/iOS/resou/Storage/ConfigurationManager.swift" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -164,6 +160,21 @@
           <url>file://$PROJECT_DIR$/hottopic/controllers/users.go</url>
           <line>63</line>
           <option name="timeStamp" value="55" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="DlvLineBreakpoint">
+          <url>file://$PROJECT_DIR$/hottopic/models/topic.go</url>
+          <line>62</line>
+          <option name="timeStamp" value="56" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="DlvLineBreakpoint">
+          <url>file://$PROJECT_DIR$/hottopic/models/topic.go</url>
+          <line>63</line>
+          <option name="timeStamp" value="57" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="DlvLineBreakpoint">
+          <url>file://$PROJECT_DIR$/hottopic/models/topic.go</url>
+          <line>64</line>
+          <option name="timeStamp" value="58" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>

@@ -1,11 +1,3 @@
-//
-//  ConfigurationManager.swift
-//  chastar
-//
-//  Created by Yang Li on 9/9/20.
-//  Copyright © 2020 Yang Li. All rights reserved.
-//
-
 import Foundation
 
 class ConfigurationManager {
@@ -15,6 +7,16 @@ class ConfigurationManager {
         case jwt
         case userID
         case profileImage
+        case userName
+        case email
+    }
+    
+    var getMyself: User {
+        return User(ID: self.getValue(key: .userID) as! Int,
+                    Name: self.getValue(key: .userName) as? String ?? "",
+                    Email: self.getValue(key: .email) as! String,
+                    Portrait: self.getValue(key: .profileImage) as? String
+        )
     }
     
     var myUserID: Int? {

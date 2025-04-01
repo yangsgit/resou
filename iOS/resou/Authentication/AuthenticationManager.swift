@@ -29,6 +29,23 @@ class AuthenticationManager {
     public func login(email: String, code: Int, completionHandler: @escaping (CustomError?)->()) {
         let path = WebPath.login
         let parameters = WebParameters.login(email: email, code: code)
+        
+        RequestManager.requestJsonWithDecodableResponse(type: TokenModel.self, webPath: .login, webParameters: parameters) {[weak self] result in
+            switch result {
+            case .success(let tokenModel):
+                if let model = tokenModel {
+                    let _ = self?.configuration.setValue(key: .jwt, value: model.token)
+                    let _ = self?.configuration.setValue(key: .userID, value: model.user.ID)
+                    let _ = self?.configuration.setValue(key: .email, value: model.user.Email)
+                    let _ = self?.configuration.setValue(key: .profileImage, value: model.user.Portrait)
+                }
+                completionHandler(nil)
+                AppCoordinator.shared.authController.popSelf()
+            case .failure(let error):
+                    completionHandler(error)
+            }
+        }
+        
         RequestManager.requestDataWithJsonResponse(webPath: path, webParameters: parameters) { [weak self] (error, responseDict) in
             if let error = error {
                 completionHandler(error)
@@ -45,5 +62,10 @@ class AuthenticationManager {
     
     public func logout() {
         let _ = configuration.setValue(key: .jwt, value: "")
+    }
+    
+    struct TokenModel: Decodable {
+        let token: String
+        let user: User
     }
 }

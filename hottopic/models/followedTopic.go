@@ -15,24 +15,21 @@ func (fts *FollowedTopicService) Create(topic *FollowedTopic) error {
 }
 
 func (fts *FollowedTopicService) Delete(topicID uint, userID uint) error {
-	ft, error := fts.FindFolloweTopic(userID, topicID)
-	if error != nil {
-		return error
+	ft, err := fts.FindFollowedTopic(userID, topicID)
+	if err != nil {
+		return err
 	}
 	return fts.db.Unscoped().Delete(ft).Error
 }
 
 func (fts *FollowedTopicService) FindFollowedTopic(userID uint, topicID uint) (*FollowedTopic, error) {
 	var ft FollowedTopic
-	err := fts.db.Where("UserID = ? & TopicID = ", userID, topicID).First(&ft).Error
+	err := fts.db.Where("UserID = ? AND TopicID = ?", userID, topicID).First(&ft).Error
 	return &ft, err
 }
 
-func (fts *FollowedTopicService) FindAllTopicsFollowedByUser(userID uint) []Topic {
+func (fts *FollowedTopicService) FindAllTopicsFollowedByUser(userID uint) ([]FollowedTopic, error) {
 	var ft []FollowedTopic
-	fts.db.Where("user_id = ?").Find(&ft)
-
-	var topics []Topic
-
-	return topics
+	err := fts.db.Where("user_id = ?").Find(&ft).Error
+	return ft, err
 }

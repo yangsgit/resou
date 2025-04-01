@@ -39,7 +39,7 @@
                                                 </label>
                                                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="TkB-Vh-ZK3">
                                                     <rect key="frame" x="57" y="11" width="316" height="27"/>
-                                                    <fontDescription key="fontDescription" type="system" pointSize="20"/>
+                                                    <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                                     <nil key="textColor"/>
                                                     <nil key="highlightedColor"/>
                                                 </label>
@@ -487,14 +487,14 @@
                                         <inset key="separatorInset" minX="1000" minY="0.0" maxX="0.0" maxY="0.0"/>
                                     </tableViewCell>
                                     <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" id="vsg-7v-rVD">
-                                        <rect key="frame" x="0.0" y="175" width="393" height="53.666667938232422"/>
+                                        <rect key="frame" x="0.0" y="175" width="393" height="54"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="vsg-7v-rVD" id="LzJ-VF-s1B">
-                                            <rect key="frame" x="0.0" y="0.0" width="393" height="53.666667938232422"/>
+                                            <rect key="frame" x="0.0" y="0.0" width="393" height="54"/>
                                             <autoresizingMask key="autoresizingMask"/>
                                             <subviews>
                                                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="汉堡大叔" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="yGX-zc-vwt">
-                                                    <rect key="frame" x="20" y="11.000000000000002" width="353" height="31.666666666666671"/>
+                                                    <rect key="frame" x="20" y="11" width="353" height="32"/>
                                                     <fontDescription key="fontDescription" type="system" pointSize="26"/>
                                                     <nil key="textColor"/>
                                                     <nil key="highlightedColor"/>
@@ -510,7 +510,7 @@
                                         <inset key="separatorInset" minX="15" minY="0.0" maxX="15" maxY="0.0"/>
                                     </tableViewCell>
                                     <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" accessoryType="disclosureIndicator" indentationWidth="10" textLabel="sLg-OK-GI8" rowHeight="44" style="IBUITableViewCellStyleDefault" id="pAq-8l-aJ0">
-                                        <rect key="frame" x="0.0" y="228.66666793823242" width="393" height="44"/>
+                                        <rect key="frame" x="0.0" y="229" width="393" height="44"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="pAq-8l-aJ0" id="D2w-y5-zPm">
                                             <rect key="frame" x="0.0" y="0.0" width="362.66666666666669" height="44"/>
@@ -530,7 +530,7 @@
                                         </connections>
                                     </tableViewCell>
                                     <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" accessoryType="disclosureIndicator" indentationWidth="10" textLabel="d0j-OZ-6CT" rowHeight="44" style="IBUITableViewCellStyleDefault" id="MQM-Ln-fbn">
-                                        <rect key="frame" x="0.0" y="272.66666793823242" width="393" height="44"/>
+                                        <rect key="frame" x="0.0" y="273" width="393" height="44"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="MQM-Ln-fbn" id="20z-My-6ek">
                                             <rect key="frame" x="0.0" y="0.0" width="362.66666666666669" height="44"/>
@@ -549,28 +549,8 @@
                                             <segue destination="KnK-pu-kkE" kind="show" id="fQg-F0-PSq"/>
                                         </connections>
                                     </tableViewCell>
-                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" accessoryType="disclosureIndicator" indentationWidth="10" textLabel="S9K-sJ-ovx" rowHeight="44" style="IBUITableViewCellStyleDefault" id="E7P-uM-QsV">
-                                        <rect key="frame" x="0.0" y="316.66666793823242" width="393" height="44"/>
-                                        <autoresizingMask key="autoresizingMask"/>
-                                        <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="E7P-uM-QsV" id="FIe-59-1Wr">
-                                            <rect key="frame" x="0.0" y="0.0" width="362.66666666666669" height="44"/>
-                                            <autoresizingMask key="autoresizingMask"/>
-                                            <subviews>
-                                                <label opaque="NO" multipleTouchEnabled="YES" contentMode="left" insetsLayoutMarginsFromSafeArea="NO" text="我的回答" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" id="S9K-sJ-ovx">
-                                                    <rect key="frame" x="20" y="0.0" width="334.66666666666669" height="44"/>
-                                                    <autoresizingMask key="autoresizingMask"/>
-                                                    <fontDescription key="fontDescription" type="system" pointSize="17"/>
-                                                    <nil key="textColor"/>
-                                                    <nil key="highlightedColor"/>
-                                                </label>
-                                            </subviews>
-                                        </tableViewCellContentView>
-                                        <connections>
-                                            <segue destination="6kV-Do-C1r" kind="show" id="Wdj-89-BhC"/>
-                                        </connections>
-                                    </tableViewCell>
                                     <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" accessoryType="disclosureIndicator" indentationWidth="10" textLabel="V0B-zK-DQe" rowHeight="44" style="IBUITableViewCellStyleDefault" id="Nnm-dc-Xpq">
-                                        <rect key="frame" x="0.0" y="360.66666793823242" width="393" height="44"/>
+                                        <rect key="frame" x="0.0" y="317" width="393" height="44"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="Nnm-dc-Xpq" id="Yd2-LV-Gvv">
                                             <rect key="frame" x="0.0" y="0.0" width="362.66666666666669" height="44"/>
@@ -1002,19 +982,19 @@
             </objects>
             <point key="canvasLocation" x="250" y="210"/>
         </scene>
-        <!--View Controller-->
+        <!--My Blog View Controller-->
         <scene sceneID="5yB-wg-IDZ">
             <objects>
-                <viewController storyboardIdentifier="MyBlogViewController" hidesBottomBarWhenPushed="YES" id="6kV-Do-C1r" sceneMemberID="viewController">
+                <viewController storyboardIdentifier="MyBlogViewController" hidesBottomBarWhenPushed="YES" id="6kV-Do-C1r" customClass="MyBlogViewController" customModule="resou" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="sck-Xx-dj7">
                         <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="bWe-Wt-C8j">
-                                <rect key="frame" x="0.0" y="103" width="393" height="749"/>
+                                <rect key="frame" x="0.0" y="59" width="393" height="793"/>
                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                 <prototypes>
-                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" insetsLayoutMarginsFromSafeArea="NO" selectionStyle="none" hidesAccessoryWhenEditing="NO" indentationLevel="1" indentationWidth="0.0" reuseIdentifier="BLOGCELL" rowHeight="165" id="cXa-bg-jkY" customClass="BlogTableViewCell" customModule="resou" customModuleProvider="target">
+                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" insetsLayoutMarginsFromSafeArea="NO" selectionStyle="none" hidesAccessoryWhenEditing="NO" indentationLevel="1" indentationWidth="0.0" reuseIdentifier="BLOGCELL" rowHeight="165" id="cXa-bg-jkY" customClass="MyBlogTableViewCell" customModule="resou" customModuleProvider="target">
                                         <rect key="frame" x="0.0" y="50" width="393" height="165"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="cXa-bg-jkY" id="Sla-hl-zOW">
@@ -1071,8 +1051,9 @@
                                             </constraints>
                                         </tableViewCellContentView>
                                         <connections>
-                                            <outlet property="content" destination="eYb-Xv-FZ4" id="zQL-2l-yHB"/>
-                                            <outlet property="userNameLable" destination="ed9-P4-PDu" id="slB-uA-WpN"/>
+                                            <outlet property="ThumbUpButton" destination="jvW-fm-dha" id="Nk6-Nx-OhZ"/>
+                                            <outlet property="blogLabel" destination="eYb-Xv-FZ4" id="7Uo-a1-JJE"/>
+                                            <outlet property="topicLabel" destination="ed9-P4-PDu" id="NWl-ts-mH9"/>
                                         </connections>
                                     </tableViewCell>
                                 </prototypes>
@@ -1089,12 +1070,12 @@
                     </view>
                     <navigationItem key="navigationItem" id="uQM-dt-GKr"/>
                     <connections>
-                        <outlet property="blogTableView" destination="bWe-Wt-C8j" id="3CG-Lh-bKv"/>
+                        <outlet property="myBlogTableView" destination="bWe-Wt-C8j" id="fJm-6i-AYt"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="L09-YZ-vgM" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="-1585" y="932"/>
+            <point key="canvasLocation" x="-1633" y="975"/>
         </scene>
     </scenes>
     <resources>

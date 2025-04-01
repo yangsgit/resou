@@ -5,6 +5,7 @@ enum TableRow: Int {
     case userName
     case createTopic
     case myTopic
+//    case myBlog
     case logout
     case rowNumber
 }

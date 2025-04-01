@@ -10,15 +10,6 @@ class BlogViewController: UIViewController {
     override func viewWillAppear(_ animated: Bool) {
         self.blogTableView.delegate = self
         self.blogTableView.dataSource = self
-//
-//        let rightButtonItem = UIBarButtonItem.init(
-//              title: "回答",
-//              style: .plain,
-//              target: self,
-//              action: #selector(rightButtonAction(sender:))
-//              )
-//        rightButtonItem.tintColor = .black
-//        rightButtonItem.image = UIImage(named: "edit")
         
         let button =  UIButton(type: .custom)
         button.setImage(UIImage(named: "edit"), for: .normal)
@@ -34,9 +25,10 @@ class BlogViewController: UIViewController {
         label.textAlignment = .center
         label.textColor = UIColor.black
         label.backgroundColor =   UIColor.clear
-//            button.addSubview(label)
-            let barButton = UIBarButtonItem(customView: button)
+        let barButton = UIBarButtonItem(customView: button)
+        if !viewModel.isMyTopic {
             self.navigationItem.rightBarButtonItem = barButton
+        }
         
 //        self.navigationItem.rightBarButtonItem = rightButtonItem
         

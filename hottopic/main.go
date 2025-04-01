@@ -28,7 +28,7 @@ func main() {
 	r.HandleFunc("/create-blog/{UserID}", controllers.Authorize(controllers.CreateBlog))
 	r.HandleFunc("/delete-blog", controllers.Authorize(controllers.DeleteBlog))
 	r.HandleFunc("/blog-of-topic/{TopicID}", controllers.BlogOfTopic)
-	r.HandleFunc("/blog-of-user/{UserID}", controllers.BlogOfUser)
+	r.HandleFunc("/blogs-of-user/{UserID}", controllers.BlogOfUser)
 
 	// comment
 	r.HandleFunc("/create-comment", controllers.Authorize(controllers.CreateComment))

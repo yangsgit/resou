@@ -21,7 +21,10 @@ enum WebPath {
     // Topic
     case createTopic
     case hotTopic
+    case topicsOfUser(userID: Int)
+
     case blogs(topicID: Int)
+    case blogsOfUser(userID: Int)
     case comments(blogID: String)
     case createBlog(userID: Int)
     
@@ -30,10 +33,12 @@ enum WebPath {
         case .verifyEmail,
             .hotTopic,
             .blogs,
+            .blogsOfUser,
             .comments,
             .downloadImage,
             .getUser,
-            .updatePortrait
+            .updatePortrait,
+            .topicsOfUser
             :
             return .get
         case .login,
@@ -76,6 +81,10 @@ enum WebPath {
             path = "/get-user/\(id)"
         case .getUsers:
             path = "/get-users"
+        case .topicsOfUser(let userID):
+            path = "/topics-of-user/\(userID)"
+        case .blogsOfUser(userID: let userID):
+            path = "/blogs-of-user/\(userID)"
         }
         return domain + path
     }

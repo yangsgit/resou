@@ -61,7 +61,7 @@ func (ts *TopicService) HotTopics() ([]Topic, error) {
 
 func (ts *TopicService) TopicsOfUser(user string) []Topic {
 	var topics []Topic
-	ts.db.Where("user_id = ?").Find(&topics)
+	ts.db.Where("user_id = ?", user).Find(&topics)
 	return topics
 }
 
