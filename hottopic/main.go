@@ -23,6 +23,11 @@ func main() {
 	r.HandleFunc("/create-topic", controllers.Authorize(controllers.CreateTopic))
 	r.HandleFunc("/hot-topics", controllers.HotTopics)
 	r.HandleFunc("/topics-of-user/{UserID}", controllers.TopicOfUser)
+	r.HandleFunc("/follow-topic", controllers.Authorize(controllers.FollowTopic))
+	r.HandleFunc("/unfollow-topic", controllers.Authorize(controllers.UnFollowTopic))
+	r.HandleFunc("/check-if-followed-topic", controllers.CheckIfFollowedTopic)
+	r.HandleFunc("/search-by-keywords/{Keys}", controllers.SearchTopicsByKeyWords)
+	r.HandleFunc("/my-followed-topics/{UserID}", controllers.MyFollowedTopics)
 
 	// blog
 	r.HandleFunc("/create-blog/{UserID}", controllers.Authorize(controllers.CreateBlog))

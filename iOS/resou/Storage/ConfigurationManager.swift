@@ -11,6 +11,15 @@ class ConfigurationManager {
         case email
     }
     
+    static var getMyself: User {
+        let myself = ConfigurationManager.shared
+        return User(ID: myself.getValue(key: .userID) as! Int,
+                    Name: myself.getValue(key: .userName) as? String ?? "",
+                    Email: myself.getValue(key: .email) as! String,
+                    Portrait: myself.getValue(key: .profileImage) as? String
+        )
+    }
+    
     var getMyself: User {
         return User(ID: self.getValue(key: .userID) as! Int,
                     Name: self.getValue(key: .userName) as? String ?? "",

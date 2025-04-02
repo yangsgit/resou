@@ -22,7 +22,12 @@ enum WebPath {
     case createTopic
     case hotTopic
     case topicsOfUser(userID: Int)
-
+    case followTheTopic
+    case unFollowTheTopic
+    case checkIfFollowedTopic
+    case followedTopic(userID: Int)
+    
+    // Blog
     case blogs(topicID: Int)
     case blogsOfUser(userID: Int)
     case comments(blogID: String)
@@ -38,7 +43,8 @@ enum WebPath {
             .downloadImage,
             .getUser,
             .updatePortrait,
-            .topicsOfUser
+            .topicsOfUser,
+            .followedTopic
             :
             return .get
         case .login,
@@ -46,7 +52,10 @@ enum WebPath {
             .uploadImage,
             .createTopic,
             .createBlog,
-            .getUsers
+            .getUsers,
+            .followTheTopic,
+            .unFollowTheTopic,
+            .checkIfFollowedTopic
             :
             return .post
         }
@@ -85,6 +94,14 @@ enum WebPath {
             path = "/topics-of-user/\(userID)"
         case .blogsOfUser(userID: let userID):
             path = "/blogs-of-user/\(userID)"
+        case .followTheTopic:
+            path = "/follow-topic"
+        case .unFollowTheTopic:
+            path = "/unfollow-topic"
+        case .checkIfFollowedTopic:
+            path = "/check-if-followed-topic"
+        case .followedTopic(let userID):
+            path = "/my-followed-topics/\(userID)"
         }
         return domain + path
     }
@@ -98,6 +115,10 @@ enum WebParameters {
     case createTopic(userID: Int, images: String, Topic: String, Content: String)
     case createBlog(userID: Int, content: String, topicID: Int, title: String?, images: String?)
     case getUsers(usersID: [Int])
+    case followTopic(userID: Int, topicID: Int)
+    case unfollowTopic(userID: Int, topicID: Int)
+    case checkIfFlowedTopic(user: Int, topicID: Int)
+    
     
     var parameters: [String: Any] {
         switch self {
@@ -116,6 +137,12 @@ enum WebParameters {
             return dic
         case .getUsers(let usersID):
             return ["UsersID": usersID]
+        case .followTopic(let userID, let topicID):
+            return ["UserID": userID, "TopicID": topicID]
+        case .unfollowTopic(let userID, let topicID):
+            return ["UserID": userID, "TopicID": topicID]
+        case .checkIfFlowedTopic(let userID, let topicID):
+            return ["UserID": userID, "TopicID": topicID]
         default:
             return [:]
         }

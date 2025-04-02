@@ -27,7 +27,7 @@ func HotTopics(w http.ResponseWriter, r *http.Request) {
 	json.NewEncoder(w).Encode(topics)
 }
 
-// create-topic
+// CreateTopic create-topic
 func CreateTopic(w http.ResponseWriter, r *http.Request) {
 	userID := r.Header.Get("UserID")
 	ss, err := models.MainService()
@@ -110,4 +110,109 @@ func DeleteTopic(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Content-Type", "application/json")
 	w.WriteHeader(http.StatusOK)
 	json.NewEncoder(w).Encode(topic)
+}
+
+func FollowTopic(w http.ResponseWriter, r *http.Request) {
+	ss, err := models.MainService()
+	fts := ss.FollowedTopic
+	defer ss.Close()
+	var followedTopic models.FollowedTopic
+	err = json.NewDecoder(r.Body).Decode(&followedTopic)
+	err = fts.Create(&followedTopic)
+	if err != nil {
+		http.Error(w, err.Error(), http.StatusBadRequest)
+		return
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(http.StatusOK)
+	json.NewEncoder(w).Encode(followedTopic)
+}
+
+func UnFollowTopic(w http.ResponseWriter, r *http.Request) {
+	ss, err := models.MainService()
+	fts := ss.FollowedTopic
+	defer ss.Close()
+	var followedTopic models.FollowedTopic
+	err = json.NewDecoder(r.Body).Decode(&followedTopic)
+	err = fts.Delete(&followedTopic)
+	if err != nil {
+		http.Error(w, err.Error(), http.StatusBadRequest)
+		return
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(http.StatusOK)
+	json.NewEncoder(w).Encode(followedTopic)
+}
+
+func MyFollowedTopics(w http.ResponseWriter, r *http.Request) {
+	vars := mux.Vars(r)
+	userID := vars["UserID"]
+	id, error := strconv.ParseInt(userID, 10, 64)
+	if error != nil {
+		http.Error(w, error.Error(), http.StatusBadRequest)
+		return
+	}
+	ss, err := models.MainService()
+	if err != nil {
+		http.Error(w, error.Error(), http.StatusBadRequest)
+		return
+	}
+	fts := ss.FollowedTopic
+	ts := ss.Topic
+
+	defer ss.Close()
+
+	foundFt, er := fts.FindAllTopicsFollowedByUser(uint(id))
+	if er != nil {
+		http.Error(w, error.Error(), http.StatusBadRequest)
+		return
+	}
+
+	var topics []models.Topic
+	for _, ft := range foundFt {
+		t, _ := ts.FindByID(ft.TopicID)
+		if t != nil {
+			topics = append(topics, *t)
+		}
+	}
+
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(http.StatusOK)
+	json.NewEncoder(w).Encode(topics)
+}
+
+func CheckIfFollowedTopic(w http.ResponseWriter, r *http.Request) {
+	ss, err := models.MainService()
+	fts := ss.FollowedTopic
+	defer ss.Close()
+	var followedTopic models.FollowedTopic
+	err = json.NewDecoder(r.Body).Decode(&followedTopic)
+	if err != nil {
+		http.Error(w, err.Error(), http.StatusBadRequest)
+		return
+	}
+	foundFt, error := fts.FindFollowedTopic(&followedTopic)
+	if error != nil {
+		http.Error(w, error.Error(), http.StatusBadRequest)
+		return
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(http.StatusOK)
+	json.NewEncoder(w).Encode(foundFt)
+}
+
+func SearchTopicsByKeyWords(w http.ResponseWriter, r *http.Request) {
+	vars := mux.Vars(r)
+	keys := vars["Keys"]
+	ss, err := models.MainService()
+	ts := ss.Topic
+	defer ss.Close()
+	if err != nil {
+		http.Error(w, err.Error(), http.StatusBadRequest)
+		return
+	}
+	topics := ts.TopicsByKeyWords(keys)
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(http.StatusOK)
+	json.NewEncoder(w).Encode(topics)
 }

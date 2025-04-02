@@ -4,21 +4,21 @@ class HotTopicViewModel {
     var topicsArray: [Topic] = []
     var usersOfTopic: [User] = []
     var dataLoadComletionHander: ((CustomError?) -> Void)?
+    var topicType: TopicType = .HotTopic
     
-    func loadTopics() {
-        RequestManager.requestDecodableWithDecodableResponse(type: [Topic].self, webPath: .hotTopic, webParameters: nil) {[weak self] result in
+    func loadTopics(topicType: TopicType) {
+        RequestManager.requestDecodableWithDecodableResponse(type: [Topic].self, webPath: topicType.webPath, webParameters: nil) {[weak self] result in
             switch result {
             case .success(let topics):
                 self?.topicsArray = topics ?? []
                 self?.loadUsersOfTopics(usersID: self?.topicsArray.map{$0.UserID} ?? [])
             case .failure(let error):
-                print(error)
+                self?.dataLoadComletionHander?(error)
             }
         }
     }
     
     private func loadUsersOfTopics(usersID: [Int]) {
-        
         RequestManager.requestJsonWithDecodableResponse(type: [User].self, webPath: .getUsers, webParameters: .getUsers(usersID: usersID)) {[weak self] result in
             switch result {
             case .success(let users):
@@ -27,11 +27,23 @@ class HotTopicViewModel {
                     handler(nil)
                 }
             case .failure(let error):
-                if let handler = self?.dataLoadComletionHander {
-                    handler(error)
-                }
+                self?.dataLoadComletionHander?(error)
             }
         
+        }
+    }
+}
+
+enum TopicType {
+    case HotTopic
+    case FollowedTopic
+    
+    var webPath: WebPath {
+        switch self {
+        case .HotTopic:
+            return .hotTopic
+        case .FollowedTopic:
+            return .followedTopic(userID: ConfigurationManager.shared.myUserID!)
         }
     }
 }

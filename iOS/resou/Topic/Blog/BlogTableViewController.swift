@@ -18,10 +18,10 @@ class BlogViewController: UIViewController {
         button.imageEdgeInsets = UIEdgeInsets(top: 0, left: -10, bottom: 0, right: 10)//move image to the right
         button.setTitle("回答", for: .normal)
         button.setTitleColor(.black, for: .normal)
-        
-            let label = UILabel(frame: CGRectMake(3, 5, 50, 20))
-            label.font = UIFont(name: "Arial-BoldMT", size: 16)
-            label.text = "回答"
+    
+        let label = UILabel(frame: CGRectMake(3, 5, 50, 20))
+        label.font = UIFont(name: "Arial-BoldMT", size: 15)
+        label.text = "回答"
         label.textAlignment = .center
         label.textColor = UIColor.black
         label.backgroundColor =   UIColor.clear
@@ -29,9 +29,7 @@ class BlogViewController: UIViewController {
         if !viewModel.isMyTopic {
             self.navigationItem.rightBarButtonItem = barButton
         }
-        
-//        self.navigationItem.rightBarButtonItem = rightButtonItem
-        
+    
         let left = UIBarButtonItem(image: UIImage(named: "left"), style: .plain, target: self, action: #selector(leftButtonAction))
         left.tintColor = .darkGray
         self.navigationItem.leftBarButtonItem = left

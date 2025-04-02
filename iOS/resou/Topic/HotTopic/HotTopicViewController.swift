@@ -10,7 +10,7 @@ class HotTopicViewController: UIViewController {
     private var titleButton: UIButton = {
         let button =  UIButton(type: .custom)
         button.frame = CGRect(x: 0, y: 0, width: 100, height: 40)
-        button.setTitle("关注的话题", for: .normal)
+        button.setTitle("热门话题", for: .normal)
         button.setTitleColor(.black, for: .normal)
         button.setImage(UIImage(named: "arrow-down"), for: .normal)
         button.semanticContentAttribute = .forceRightToLeft
@@ -30,7 +30,7 @@ class HotTopicViewController: UIViewController {
             self?.refreshControl.endRefreshing()
         }
         
-        viewModel.loadTopics()
+        viewModel.loadTopics(topicType: viewModel.topicType)
         titleButton.addTarget(self, action: #selector(clickOnButton), for: .touchUpInside)
         navigationItem.titleView = titleButton
         self.topicTableView.delegate = self
@@ -38,7 +38,7 @@ class HotTopicViewController: UIViewController {
     }
     
     @objc override func refresh(_ sender: AnyObject) {
-        viewModel.loadTopics()
+        viewModel.loadTopics(topicType: viewModel.topicType)
     }
     
     private var narrowDown: Bool = true {
@@ -61,16 +61,16 @@ class HotTopicViewController: UIViewController {
     
     private func selectScope() {
         let alert = UIAlertController(title: nil, message: nil, preferredStyle: .actionSheet)
-
-        alert.addAction(UIAlertAction(title: "最新", style: .default , handler:{ (UIAlertAction)in
-            self.changeTitle(with: "最新")
-        }))
         
-        alert.addAction(UIAlertAction(title: "热门", style: .default , handler:{ (UIAlertAction)in
-            self.changeTitle(with: "热门")
+        alert.addAction(UIAlertAction(title: "热门话题", style: .default , handler:{ (UIAlertAction)in
+            self.changeTitle(with: "热门话题")
+            self.viewModel.topicType = .HotTopic
+            self.viewModel.loadTopics(topicType: .HotTopic)
         }))
         
         alert.addAction(UIAlertAction(title: "关注的话题", style: .default , handler:{ (UIAlertAction)in
+            self.viewModel.topicType = .FollowedTopic
+            self.viewModel.loadTopics(topicType: .FollowedTopic)
             self.changeTitle(with: "关注的话题")
         }))
 

@@ -49,7 +49,7 @@ class RequestManager {
     }
     
     // post json get decodable
-    static func requestJsonWithDecodableResponse<T:Decodable>(type: T.Type, webPath: WebPath, webParameters: WebParameters? = nil, completionHandler: @escaping (Result<T?, CustomError>) -> Void) {
+    static func requestJsonWithDecodableResponse<T:Decodable>(type: T.Type, webPath: WebPath, webParameters: WebParameters?, completionHandler: @escaping (Result<T?, CustomError>) -> Void) {
         AF.request(webPath.path, method: webPath.httpMethod, parameters: webParameters?.parameters, encoding: JSONEncoding.default, headers: jwtHeader).responseDecodable(of: T.self) { response in
             debugPrint(response)
             
@@ -82,7 +82,7 @@ class RequestManager {
         let imgData = images.map { (key: UIImage, value: String) in
             
             let targetQuality = 50
-            var imageData =  key.jpegData(compressionQuality: 1)!
+            let imageData =  key.jpegData(compressionQuality: 1)!
             var arg = 1.0
             if imageData.count > targetQuality {
                 arg =  Double(targetQuality) / Double(imageData.count)

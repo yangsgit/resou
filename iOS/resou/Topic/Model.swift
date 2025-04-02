@@ -23,3 +23,8 @@ struct User: Codable {
     let Email: String
     let Portrait: String?
 }
+
+struct FollowedTopic: Codable {
+    let UserID: Int
+    let TopicID: Int
+}

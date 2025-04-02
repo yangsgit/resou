@@ -55,11 +55,12 @@ func MainService() (*Services, error) {
 	}
 
 	dbServices := &Services{
-		User:      UserService{db},
-		Comment:   CommentService{db},
-		Blog:      BlogService{db},
-		Topic:     TopicService{db},
-		Subscribe: SubscribeService{db},
+		User:          UserService{db},
+		Comment:       CommentService{db},
+		Blog:          BlogService{db},
+		Topic:         TopicService{db},
+		Subscribe:     SubscribeService{db},
+		FollowedTopic: FollowedTopicService{db},
 	}
 
 	return dbServices, err
@@ -94,6 +95,10 @@ func (ss *Services) AutoMigrateAll() error {
 		return err
 	}
 	err = ss.Topic.AutoMigrateTopic()
+	if err != nil {
+		return err
+	}
+	err = ss.FollowedTopic.AutoMigrateTopic()
 	if err != nil {
 		return err
 	}
