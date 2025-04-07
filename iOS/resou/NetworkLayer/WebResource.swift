@@ -20,7 +20,7 @@ enum WebPath {
     
     // Topic
     case createTopic
-    case hotTopic
+    case hotTopic(page: Int, pageSize: Int)
     case topicsOfUser(userID: Int)
     case followTheTopic
     case unFollowTheTopic
@@ -74,8 +74,8 @@ enum WebPath {
             path = "/images"
         case .createTopic:
             path = "/create-topic"
-        case .hotTopic:
-            path = "/hot-topics"
+        case .hotTopic(let page, let pageSize):
+            path = "/hot-topics/\(page)/\(pageSize)"
         case .blogs(let topicID):
             path = "/blog-of-topic/\(topicID)"
         case .comments(let blogID):

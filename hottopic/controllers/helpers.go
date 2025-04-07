@@ -5,6 +5,7 @@ import (
 	"github.com/gorilla/mux"
 	"gorm.io/gorm"
 	"net/http"
+	"reflect"
 	"strconv"
 )
 
@@ -12,35 +13,38 @@ func ToString(number uint) string {
 	return strconv.FormatUint(uint64(number), 10)
 }
 
-func paginate(arr interface{}, r *http.Request) (interface{}, error) {
+// Paginate function takes a slice of structs, page number, and items per page,
+// and returns a paginated slice and the total number of items.
+func paginate(data interface{}, r *http.Request) (interface{}, error) {
 	vars := mux.Vars(r)
-	page, e := strconv.Atoi(vars["page"])
-	pageSize, err := strconv.Atoi(vars["page_size"])
-	if e != nil {
-		return arr, e
-	}
-	if err != nil {
-		return arr, err
-	}
-	s, ok := arr.([]interface{})
-	if !ok {
-		return nil, fmt.Errorf("input is not a slice of interface{}")
+
+	page, _ := strconv.Atoi(vars["page"])
+	itemsPerPage, _ := strconv.Atoi(vars["page_size"])
+
+	// Check if data is a slice
+	dataType := reflect.TypeOf(data)
+	if dataType.Kind() != reflect.Slice {
+		return nil, fmt.Errorf("data must be a slice")
 	}
 
-	if page < 1 {
-		page = 1
+	dataValue := reflect.ValueOf(data)
+	totalItems := dataValue.Len()
+
+	// Calculate start and end indices for pagination
+	startIndex := page * itemsPerPage
+	if startIndex >= totalItems {
+		return reflect.MakeSlice(dataType, 0, 0).Interface(), nil // Return empty slice if page out of range
 	}
 
-	startIndex := (page - 1) * pageSize
-	if startIndex >= len(s) {
-		return []interface{}{}, nil // Return empty slice if start index is out of bounds
+	endIndex := startIndex + itemsPerPage
+	if endIndex > totalItems {
+		endIndex = totalItems
 	}
 
-	endIndex := startIndex + pageSize
-	if endIndex > len(s) {
-		endIndex = len(s)
-	}
-	return s[startIndex:endIndex], nil
+	// Extract the paginated slice
+	paginatedSlice := dataValue.Slice(startIndex, endIndex).Interface()
+
+	return paginatedSlice, nil
 }
 
 // Paginate db.Scopes(Paginate(r)).Find(&users)

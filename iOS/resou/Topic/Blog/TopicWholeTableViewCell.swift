@@ -23,26 +23,27 @@ class TopicWholeTableViewCell: UITableViewCell {
     
     @IBAction func followTheTopic(_ sender: UIButton) {
         if topicID > 0 {
-            if !(followed ?? false)  {
-                RequestManager.requestJsonWithDecodableResponse(type: FollowedTopic.self, webPath: .followTheTopic, webParameters: .followTopic(userID: ConfigurationManager.shared.myUserID!, topicID: topicID)) {[weak self] result in
+            if let f = followed, f {
+                RequestManager.requestJsonWithDecodableResponse(type: FollowedTopic.self, webPath: .unFollowTheTopic, webParameters: .unfollowTopic(userID: ConfigurationManager.shared.myUserID!, topicID: topicID)) {[weak self] result in
                     switch result {
                     case .success(let followedTopic):
                         if followedTopic != nil {
                             DispatchQueue.main.async {
-                                self?.followTopicButton.setTitle("已关注", for: .normal)
+                                self?.followed = false
                             }
                         }
                     case .failure(_): break
                         
                     }
                 }
+
             }else {
-                RequestManager.requestJsonWithDecodableResponse(type: FollowedTopic.self, webPath: .unFollowTheTopic, webParameters: .unfollowTopic(userID: ConfigurationManager.shared.myUserID!, topicID: topicID)) {[weak self] result in
+                RequestManager.requestJsonWithDecodableResponse(type: FollowedTopic.self, webPath: .followTheTopic, webParameters: .followTopic(userID: ConfigurationManager.shared.myUserID!, topicID: topicID)) {[weak self] result in
                     switch result {
                     case .success(let followedTopic):
                         if followedTopic != nil {
                             DispatchQueue.main.async {
-                                self?.followTopicButton.setTitle("关注", for: .normal)
+                                self?.followed = true
                             }
                         }
                     case .failure(_): break

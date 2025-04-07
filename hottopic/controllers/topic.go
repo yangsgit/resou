@@ -32,6 +32,29 @@ func HotTopics(w http.ResponseWriter, r *http.Request) {
 	json.NewEncoder(w).Encode(pagedTopics)
 }
 
+func NewTopics(w http.ResponseWriter, r *http.Request) {
+	ss, err := models.MainService()
+	ts := ss.Topic
+	if err != nil {
+		http.Error(w, err.Error(), http.StatusInternalServerError)
+		return
+	}
+	defer ss.Close()
+	topics, err := ts.NewTopics()
+	if err != nil {
+		http.Error(w, err.Error(), http.StatusInternalServerError)
+		return
+	}
+	pagedTopics, e := paginate(topics, r)
+	if e != nil {
+		http.Error(w, err.Error(), http.StatusInternalServerError)
+		return
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(http.StatusOK)
+	json.NewEncoder(w).Encode(pagedTopics)
+}
+
 // CreateTopic create-topic
 func CreateTopic(w http.ResponseWriter, r *http.Request) {
 	userID := r.Header.Get("UserID")
@@ -139,7 +162,12 @@ func UnFollowTopic(w http.ResponseWriter, r *http.Request) {
 	defer ss.Close()
 	var followedTopic models.FollowedTopic
 	err = json.NewDecoder(r.Body).Decode(&followedTopic)
-	err = fts.Delete(&followedTopic)
+	found, e := fts.FindFollowedTopic(&followedTopic)
+	if e != nil {
+		http.Error(w, err.Error(), http.StatusBadRequest)
+		return
+	}
+	err = fts.Delete(found)
 	if err != nil {
 		http.Error(w, err.Error(), http.StatusBadRequest)
 		return
@@ -169,7 +197,6 @@ func MyFollowedTopics(w http.ResponseWriter, r *http.Request) {
 
 	foundFt, er := fts.FindAllTopicsFollowedByUser(uint(id))
 	if er != nil {
-		http.Error(w, error.Error(), http.StatusBadRequest)
 		return
 	}
 

@@ -21,7 +21,8 @@ func main() {
 
 	// topic
 	r.HandleFunc("/create-topic", controllers.Authorize(controllers.CreateTopic))
-	r.HandleFunc("/hot-topics", controllers.HotTopics)
+	r.HandleFunc("/hot-topics/{page}/{page_size}", controllers.HotTopics)
+	r.HandleFunc("/new-topics/{page}/{page_size}", controllers.NewTopics)
 	r.HandleFunc("/topics-of-user/{UserID}", controllers.TopicOfUser)
 	r.HandleFunc("/follow-topic", controllers.Authorize(controllers.FollowTopic))
 	r.HandleFunc("/unfollow-topic", controllers.Authorize(controllers.UnFollowTopic))

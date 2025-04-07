@@ -8,7 +8,15 @@
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/hottopic/controllers/helpers.go" beforeDir="false" afterPath="$PROJECT_DIR$/hottopic/controllers/helpers.go" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/hottopic/controllers/topic.go" beforeDir="false" afterPath="$PROJECT_DIR$/hottopic/controllers/topic.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/hottopic/controllers/users.go" beforeDir="false" afterPath="$PROJECT_DIR$/hottopic/controllers/users.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/hottopic/main.go" beforeDir="false" afterPath="$PROJECT_DIR$/hottopic/main.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/hottopic/models/followedTopic.go" beforeDir="false" afterPath="$PROJECT_DIR$/hottopic/models/followedTopic.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/hottopic/models/topic.go" beforeDir="false" afterPath="$PROJECT_DIR$/hottopic/models/topic.go" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/iOS/resou.xcworkspace/xcuserdata/yangli.xcuserdatad/UserInterfaceState.xcuserstate" beforeDir="false" afterPath="$PROJECT_DIR$/iOS/resou.xcworkspace/xcuserdata/yangli.xcuserdatad/UserInterfaceState.xcuserstate" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/iOS/resou.xcworkspace/xcuserdata/yangli.xcuserdatad/xcdebugger/Breakpoints_v2.xcbkptlist" beforeDir="false" afterPath="$PROJECT_DIR$/iOS/resou.xcworkspace/xcuserdata/yangli.xcuserdatad/xcdebugger/Breakpoints_v2.xcbkptlist" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/iOS/resou/NetworkLayer/WebResource.swift" beforeDir="false" afterPath="$PROJECT_DIR$/iOS/resou/NetworkLayer/WebResource.swift" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/iOS/resou/Topic/Blog/TopicWholeTableViewCell.swift" beforeDir="false" afterPath="$PROJECT_DIR$/iOS/resou/Topic/Blog/TopicWholeTableViewCell.swift" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/iOS/resou/Topic/HotTopic/HotTopicViewModel.swift" beforeDir="false" afterPath="$PROJECT_DIR$/iOS/resou/Topic/HotTopic/HotTopicViewModel.swift" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -139,19 +147,19 @@
           <option name="timeStamp" value="1" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="DlvLineBreakpoint">
+          <url>file:///usr/local/go/src/io/io.go</url>
+          <line>104</line>
+          <option name="timeStamp" value="70" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="DlvLineBreakpoint">
           <url>file://$PROJECT_DIR$/hottopic/controllers/users.go</url>
           <line>77</line>
-          <option name="timeStamp" value="53" />
+          <option name="timeStamp" value="72" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="DlvLineBreakpoint">
-          <url>file://$PROJECT_DIR$/hottopic/controllers/users.go</url>
-          <line>72</line>
-          <option name="timeStamp" value="54" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="DlvLineBreakpoint">
-          <url>file://$PROJECT_DIR$/hottopic/controllers/users.go</url>
-          <line>63</line>
-          <option name="timeStamp" value="55" />
+          <url>file://$PROJECT_DIR$/hottopic/controllers/topic.go</url>
+          <line>159</line>
+          <option name="timeStamp" value="90" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>

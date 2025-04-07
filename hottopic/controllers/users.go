@@ -324,7 +324,8 @@ func SendVerificationEmail(w http.ResponseWriter, r *http.Request) {
 }
 
 func generateEmailCode(email string) (uint, error) {
-	code := uint(rand.Intn(9999))
+	rand.Seed(time.Now().UnixNano())
+	code := uint(rand.Intn(9999) + 1000)
 	ss, err := models.MainService()
 	if err != nil {
 		return 0, err

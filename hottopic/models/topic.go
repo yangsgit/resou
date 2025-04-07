@@ -41,6 +41,15 @@ func (ts *TopicService) TodayTopics() ([]Topic, error) {
 	return topics, err
 }
 
+func (ts *TopicService) NewTopics() ([]Topic, error) {
+	var topics []Topic
+	err := ts.db.Find(&topics).Error
+	if err != nil {
+		return topics, err
+	}
+	return topics, nil
+}
+
 func (ts *TopicService) HotTopics() ([]Topic, error) {
 	var topics []Topic
 	err := ts.db.Find(&topics).Error
@@ -57,6 +66,7 @@ func (ts *TopicService) HotTopics() ([]Topic, error) {
 	sort.SliceStable(topics, func(i, j int) bool {
 		return TopicAndblogsCount[topics[i]] > TopicAndblogsCount[topics[j]]
 	})
+
 	return topics, nil
 }
 

@@ -11,6 +11,11 @@ type FollowedTopic struct {
 }
 
 func (fts *FollowedTopicService) Create(followedTopic *FollowedTopic) error {
+	var ft FollowedTopic
+	fts.db.Find(&ft, followedTopic)
+	if ft.TopicID == followedTopic.TopicID && ft.UserID == followedTopic.UserID {
+		return nil
+	}
 	return fts.db.Create(followedTopic).Error
 }
 

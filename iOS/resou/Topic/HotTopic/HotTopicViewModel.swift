@@ -13,7 +13,12 @@ class HotTopicViewModel {
                 self?.topicsArray = topics ?? []
                 self?.loadUsersOfTopics(usersID: self?.topicsArray.map{$0.UserID} ?? [])
             case .failure(let error):
-                self?.dataLoadComletionHander?(error)
+                if topicType == .FollowedTopic {
+                    self?.topicsArray = []
+                    self?.dataLoadComletionHander?(nil) // need a specific error code from backend then it can be recogized to bypass
+                }else {
+                    self?.dataLoadComletionHander?(error)
+                }
             }
         }
     }
@@ -41,9 +46,14 @@ enum TopicType {
     var webPath: WebPath {
         switch self {
         case .HotTopic:
-            return .hotTopic
+            return .hotTopic(page: 0, pageSize: 100)
         case .FollowedTopic:
             return .followedTopic(userID: ConfigurationManager.shared.myUserID!)
         }
     }
+}
+
+struct Pagination {
+    var currentPage: Int
+    var pageSize: Int
 }
