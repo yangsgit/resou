@@ -49,7 +49,7 @@ func BlogOfUser(w http.ResponseWriter, r *http.Request) {
 	json.NewEncoder(w).Encode(blogs)
 }
 
-// /create-blog
+// create-blog
 func CreateBlog(w http.ResponseWriter, r *http.Request) {
 	userID := r.Header.Get("UserID") // this ID is extracted from jwt
 	ss, err := models.MainService()

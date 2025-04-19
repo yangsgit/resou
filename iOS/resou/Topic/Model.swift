@@ -8,7 +8,8 @@ struct Topic: Codable {
     let Images: String?
 }
 
-struct Blog: Codable {
+struct Blog: Codable, Hashable {
+    let ID: Int
     let UserID: Int
     let Title: String?
     let Content: String
@@ -27,4 +28,9 @@ struct User: Codable {
 struct FollowedTopic: Codable {
     let UserID: Int
     let TopicID: Int
+}
+
+struct ThumbUp: Codable {
+    let UserID: Int
+    let BlogID: Int
 }

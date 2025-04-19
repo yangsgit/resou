@@ -36,6 +36,12 @@ func main() {
 	r.HandleFunc("/blog-of-topic/{TopicID}", controllers.BlogOfTopic)
 	r.HandleFunc("/blogs-of-user/{UserID}", controllers.BlogOfUser)
 
+	r.HandleFunc("/thumb-up-tapped", controllers.Authorize(controllers.ThumbUpTapped))
+	r.HandleFunc("/thumb-up-add", controllers.Authorize(controllers.ThumbUpAdd))
+	r.HandleFunc("/thumb-up-remove", controllers.Authorize(controllers.ThumbUpRemove))
+	r.HandleFunc("/thumb-up-check", controllers.Authorize(controllers.ThumbUpCheck))
+	r.HandleFunc("/thumb-up-count", controllers.Authorize(controllers.ThumbUpCount))
+
 	// comment
 	r.HandleFunc("/create-comment", controllers.Authorize(controllers.CreateComment))
 	r.HandleFunc("/delete-comment", controllers.Authorize(controllers.DeleteComment))

@@ -32,6 +32,10 @@ enum WebPath {
     case blogsOfUser(userID: Int)
     case comments(blogID: String)
     case createBlog(userID: Int)
+    // ThumbUp
+    case thumbUpTapped
+    case thumbUpCheck // pass in blog id array, response which blogs thumb up by me
+    case thumbUpCount
     
     var httpMethod: HTTPMethod {
         switch self {
@@ -55,7 +59,10 @@ enum WebPath {
             .getUsers,
             .followTheTopic,
             .unFollowTheTopic,
-            .checkIfFollowedTopic
+            .checkIfFollowedTopic,
+            .thumbUpTapped,
+            .thumbUpCheck,
+            .thumbUpCount
             :
             return .post
         }
@@ -102,6 +109,12 @@ enum WebPath {
             path = "/check-if-followed-topic"
         case .followedTopic(let userID):
             path = "/my-followed-topics/\(userID)"
+        case .thumbUpTapped:
+            path = "/thumb-up-tapped"
+        case .thumbUpCheck:
+            path = "/thumb-up-check"
+        case .thumbUpCount:
+            path = "/thumb-up-count"
         }
         return domain + path
     }
@@ -118,7 +131,10 @@ enum WebParameters {
     case followTopic(userID: Int, topicID: Int)
     case unfollowTopic(userID: Int, topicID: Int)
     case checkIfFlowedTopic(user: Int, topicID: Int)
-    
+    // ThumbUp
+    case thumbUpTapped(blogID: Int, userID: Int)
+    case thumbUpCheck(blogID: [Int])
+    case thumbUpCount(blogID: [Int])
     
     var parameters: [String: Any] {
         switch self {
@@ -143,6 +159,12 @@ enum WebParameters {
             return ["UserID": userID, "TopicID": topicID]
         case .checkIfFlowedTopic(let userID, let topicID):
             return ["UserID": userID, "TopicID": topicID]
+        case .thumbUpTapped(let blogID, let userID):
+            return ["BlogID": blogID, "UserID": userID]
+        case .thumbUpCheck(let blogIDs):
+            return ["BlogsID": blogIDs]
+        case .thumbUpCount(let blogIDs):
+            return ["BlogsID": blogIDs]
         default:
             return [:]
         }

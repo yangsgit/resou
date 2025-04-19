@@ -13,6 +13,16 @@ func ToString(number uint) string {
 	return strconv.FormatUint(uint64(number), 10)
 }
 
+func ToUint(str string) uint {
+	result64, err := strconv.ParseUint(str, 10, 64) // base 10, 64-bit unsigned integer
+	if err != nil {
+		fmt.Println("Error:", err)
+		return 0
+	}
+	resultUint := uint(result64)
+	return resultUint
+}
+
 // Paginate function takes a slice of structs, page number, and items per page,
 // and returns a paginated slice and the total number of items.
 func paginate(data interface{}, r *http.Request) (interface{}, error) {

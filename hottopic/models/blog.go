@@ -9,6 +9,7 @@ type Blog struct {
 	Content string `gorm:"not_null"`
 	TopicID uint
 	Images  string
+	ThumbUp uint
 }
 
 func (bs *BlogService) Create(blog *Blog) error {

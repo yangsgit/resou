@@ -13,6 +13,7 @@ type Services struct {
 	Topic         TopicService
 	FollowedTopic FollowedTopicService
 	Subscribe     SubscribeService
+	ThumbUp       ThumbUpService
 }
 
 type TopicService struct {
@@ -28,6 +29,10 @@ type UserService struct {
 }
 
 type BlogService struct {
+	db *gorm.DB
+}
+
+type ThumbUpService struct {
 	db *gorm.DB
 }
 
@@ -61,6 +66,7 @@ func MainService() (*Services, error) {
 		Topic:         TopicService{db},
 		Subscribe:     SubscribeService{db},
 		FollowedTopic: FollowedTopicService{db},
+		ThumbUp:       ThumbUpService{db},
 	}
 
 	return dbServices, err
@@ -99,6 +105,10 @@ func (ss *Services) AutoMigrateAll() error {
 		return err
 	}
 	err = ss.FollowedTopic.AutoMigrateTopic()
+	if err != nil {
+		return err
+	}
+	err = ss.ThumbUp.AutoMigrateBlog()
 	if err != nil {
 		return err
 	}

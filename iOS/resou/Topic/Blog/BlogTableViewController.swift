@@ -93,8 +93,14 @@ extension BlogViewController: UITableViewDelegate, UITableViewDataSource {
             
             let blog = viewModel.blogs[indexPath.row]
             let user = viewModel.blogUsers.first{$0.ID == blog.UserID}
-            let cellVM = BlogCellViewModel(blog: blog, user: user)
+            let isThumbUp = viewModel.thumbUPs.first{$0.BlogID == blog.ID}
+            let thumbCount = viewModel.thumbCount[blog] ?? 0
+            let cellVM = BlogCellViewModel(blog: blog, user: user, thumbUpCount: thumbCount, isThumbUp: (isThumbUp != nil))
             cell.render(model: cellVM)
+            cell.thumbUpTapped = {[weak self] thumbUp, added  in
+                self?.viewModel.thumbUpTapped(thumbUp: thumbUp, added: added)
+                self?.blogTableView.reloadData()
+            }
             return cell
         }
     }

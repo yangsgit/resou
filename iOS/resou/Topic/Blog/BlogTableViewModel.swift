@@ -13,7 +13,32 @@ class BlogTableViewModel {
     
     var blogs: [Blog] = []
     var blogUsers: [User] = []
+    var thumbUPs: [ThumbUp] = [] // my thumb ups
+    var thumbCount: [Blog: Int] = [:]
+    
     var loadDataCompletionHandler: ((CustomError?) -> Void)?
+    
+    func thumbUpTapped(thumbUp: ThumbUp, added: Bool) {
+        if added {
+            if !(self.thumbUPs.contains{$0.BlogID == thumbUp.BlogID} ) {
+                self.thumbUPs.append(thumbUp)
+            }
+            if let blog = blogs.first(where: {$0.ID == thumbUp.BlogID}) {
+                let count = thumbCount[blog]
+                thumbCount[blog] = (count ?? 0) + 1
+            }
+            
+        }else {
+            self.thumbUPs.removeAll(where: { thumb in
+                thumb.BlogID == thumbUp.BlogID
+            })
+            if let blog = blogs.first(where: {$0.ID == thumbUp.BlogID}) {
+                let count = thumbCount[blog]
+                thumbCount[blog] = (count ?? 1) - 1
+            }
+            
+        }
+    }
     
     // load data
     func startToloadBlogs() {
@@ -25,6 +50,7 @@ class BlogTableViewModel {
             case .success(let blogs):
                 self?.blogs = blogs ?? []
                 self?.loadUsers()
+                self?.loadThumbUp(blogs: blogs ?? [])
             case .failure(let error):
                 if let handler = self?.loadDataCompletionHandler {
                     handler(error)
@@ -32,8 +58,6 @@ class BlogTableViewModel {
             }
         })
     }
-    
-    
     private func loadUsers() {
         let usersID = blogs.map{$0.UserID}
         
@@ -50,6 +74,42 @@ class BlogTableViewModel {
                 }
             }
         
+        }
+    }
+    
+    private func loadThumbUp(blogs: [Blog]) {
+        if ConfigurationManager.shared.myUserID != nil {
+            
+            // Check which blog I thumb up
+            RequestManager.requestJsonWithDecodableResponse(type: [ThumbUp].self, webPath: .thumbUpCheck, webParameters: .thumbUpCheck(blogID: blogs.map{$0.ID})) {[weak self] result in
+                switch result {
+                case .success(let thumbupArray):
+                    self?.thumbUPs = thumbupArray ?? []
+                    if let handler = self?.loadDataCompletionHandler {
+                        handler(nil)
+                    }
+                case .failure(let error):
+                    if let handler = self?.loadDataCompletionHandler {
+//                        handler(error)
+                    }
+                }
+            }
+            
+            // Got thumb up count for each blog
+            RequestManager.requestDataWithJsonResponse(webPath: .thumbUpCount, webParameters: .thumbUpCount(blogID: blogs.map{$0.ID})) {[weak self] error, dict in
+                if let d = dict as? [String: Int] {
+                    var blogUpCount: [Blog: Int] = [:]
+                    for (key, value) in d {
+                        if let blog = self?.blogs.filter({$0.ID == Int(key)}).first {
+                            blogUpCount[blog] = value
+                        }
+                    }
+                    self?.thumbCount = blogUpCount
+                    if let handler = self?.loadDataCompletionHandler {
+                        handler(nil)
+                    }
+                }
+            }
         }
 
     }
