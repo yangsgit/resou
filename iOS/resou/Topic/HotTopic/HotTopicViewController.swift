@@ -28,8 +28,10 @@ class HotTopicViewController: UIViewController {
             }
             self?.topicTableView.reloadData()
             self?.refreshControl.endRefreshing()
+            self?.stopSpin()
         }
         
+        self.startSpin()
         viewModel.loadTopics(topicType: viewModel.topicType)
         titleButton.addTarget(self, action: #selector(clickOnButton), for: .touchUpInside)
         navigationItem.titleView = titleButton

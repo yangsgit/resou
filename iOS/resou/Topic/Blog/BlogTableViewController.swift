@@ -51,7 +51,9 @@ class BlogViewController: UIViewController {
             }
             self?.blogTableView.reloadData()
             self?.refreshControl.endRefreshing()
+            self?.stopSpin()
         }
+        self.startSpin()
         viewModel.startToloadBlogs()
     }
 

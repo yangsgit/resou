@@ -5,27 +5,8 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="f4abcf3e-a338-413f-b716-aab2945a9f6a" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/hottopic/controllers/thumbup.go" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/hottopic/models/blogThmbUp.go" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/iOS/resou/Assets.xcassets/like1.imageset/like-3.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/iOS/resou/Assets.xcassets/like2.imageset/Contents.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/iOS/resou/Assets.xcassets/like2.imageset/like-2.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/hottopic/controllers/blogs.go" beforeDir="false" afterPath="$PROJECT_DIR$/hottopic/controllers/blogs.go" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/hottopic/controllers/helpers.go" beforeDir="false" afterPath="$PROJECT_DIR$/hottopic/controllers/helpers.go" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/hottopic/main.go" beforeDir="false" afterPath="$PROJECT_DIR$/hottopic/main.go" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/hottopic/models/blog.go" beforeDir="false" afterPath="$PROJECT_DIR$/hottopic/models/blog.go" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/hottopic/models/services.go" beforeDir="false" afterPath="$PROJECT_DIR$/hottopic/models/services.go" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/iOS/resou.xcworkspace/xcuserdata/yangli.xcuserdatad/UserInterfaceState.xcuserstate" beforeDir="false" afterPath="$PROJECT_DIR$/iOS/resou.xcworkspace/xcuserdata/yangli.xcuserdatad/UserInterfaceState.xcuserstate" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/iOS/resou.xcworkspace/xcuserdata/yangli.xcuserdatad/xcdebugger/Breakpoints_v2.xcbkptlist" beforeDir="false" afterPath="$PROJECT_DIR$/iOS/resou.xcworkspace/xcuserdata/yangli.xcuserdatad/xcdebugger/Breakpoints_v2.xcbkptlist" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/iOS/resou/Assets.xcassets/like 1.imageset/Contents.json" beforeDir="false" afterPath="$PROJECT_DIR$/iOS/resou/Assets.xcassets/like1.imageset/Contents.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/iOS/resou/Assets.xcassets/like 1.imageset/like.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/iOS/resou/Base.lproj/Main.storyboard" beforeDir="false" afterPath="$PROJECT_DIR$/iOS/resou/Base.lproj/Main.storyboard" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/iOS/resou/NetworkLayer/WebResource.swift" beforeDir="false" afterPath="$PROJECT_DIR$/iOS/resou/NetworkLayer/WebResource.swift" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/iOS/resou/Topic/Blog/BlogTableViewCell.swift" beforeDir="false" afterPath="$PROJECT_DIR$/iOS/resou/Topic/Blog/BlogTableViewCell.swift" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/iOS/resou/Topic/Blog/BlogTableViewController.swift" beforeDir="false" afterPath="$PROJECT_DIR$/iOS/resou/Topic/Blog/BlogTableViewController.swift" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/iOS/resou/Topic/Blog/BlogTableViewModel.swift" beforeDir="false" afterPath="$PROJECT_DIR$/iOS/resou/Topic/Blog/BlogTableViewModel.swift" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/iOS/resou/Topic/Model.swift" beforeDir="false" afterPath="$PROJECT_DIR$/iOS/resou/Topic/Model.swift" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -174,11 +155,6 @@
           <url>file://$PROJECT_DIR$/hottopic/models/blogThmbUp.go</url>
           <line>46</line>
           <option name="timeStamp" value="98" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="DlvLineBreakpoint">
-          <url>file://$PROJECT_DIR$/hottopic/models/blogThmbUp.go</url>
-          <line>11</line>
-          <option name="timeStamp" value="140" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>
