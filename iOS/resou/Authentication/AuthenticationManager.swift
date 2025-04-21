@@ -61,7 +61,11 @@ class AuthenticationManager {
     }
     
     public func logout() {
-        let _ = configuration.setValue(key: .jwt, value: "")
+        let _ = configuration.setValue(key: .jwt, value: nil)
+        let _ = configuration.setValue(key: .userID, value: nil)
+        let _ = configuration.setValue(key: .email, value: nil)
+        let _ = configuration.setValue(key: .profileImage, value: nil)
+        
     }
     
     struct TokenModel: Decodable {

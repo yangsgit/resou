@@ -78,6 +78,10 @@ class TopicWholeTableViewCell: UITableViewCell {
         }
         
         if followed == nil {
+            guard AuthenticationManager.shared.isAuthenticated else {
+                followed = false
+                return
+            }
             RequestManager.requestJsonWithDecodableResponse(type: FollowedTopic.self, webPath: .checkIfFollowedTopic, webParameters: .checkIfFlowedTopic(user: ConfigurationManager.shared.myUserID!, topicID: topicID)) {[weak self] result in
                 DispatchQueue.main.async {
                     switch result {
