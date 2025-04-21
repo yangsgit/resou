@@ -3,7 +3,6 @@ package controllers
 import (
 	"fmt"
 	"github.com/gorilla/mux"
-	"gorm.io/gorm"
 	"net/http"
 	"reflect"
 	"strconv"
@@ -55,27 +54,4 @@ func paginate(data interface{}, r *http.Request) (interface{}, error) {
 	paginatedSlice := dataValue.Slice(startIndex, endIndex).Interface()
 
 	return paginatedSlice, nil
-}
-
-// Paginate db.Scopes(Paginate(r)).Find(&users)
-// db.Scopes(Paginate(r)).Find(&articles)
-func Paginate(r *http.Request) func(db *gorm.DB) *gorm.DB {
-	return func(db *gorm.DB) *gorm.DB {
-		q := r.URL.Query()
-		page, _ := strconv.Atoi(q.Get("page"))
-		if page <= 0 {
-			page = 1
-		}
-
-		pageSize, _ := strconv.Atoi(q.Get("page_size"))
-		switch {
-		case pageSize > 100:
-			pageSize = 100
-		case pageSize <= 0:
-			pageSize = 10
-		}
-
-		offset := (page - 1) * pageSize
-		return db.Offset(offset).Limit(pageSize)
-	}
 }

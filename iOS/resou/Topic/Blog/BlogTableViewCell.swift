@@ -3,6 +3,7 @@ import UIKit
 class BlogTableViewCell: UITableViewCell {
     var viewModel: BlogCellViewModel?
     var thumbUpTapped: ((ThumbUp, Bool) -> Void)?
+    var showAuthViewController: (() -> Void)?
     
     @IBOutlet weak var content: UILabel!
     
@@ -15,6 +16,10 @@ class BlogTableViewCell: UITableViewCell {
     @IBOutlet weak var thumbUpCountLabel: UILabel!
     
     @IBAction func thumbUp(_ sender: UIButton) {
+        if !AuthenticationManager.shared.isAuthenticated {
+            showAuthViewController?()
+            return
+        }
         if let vm = viewModel, let myID = ConfigurationManager.shared.myUserID {
             RequestManager.requestJsonWithDecodableResponse(type: Bool.self, webPath: .thumbUpTapped, webParameters: .thumbUpTapped(blogID: vm.blog.ID, userID: myID)) {[weak self] result in
                 switch result {

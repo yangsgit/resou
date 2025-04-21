@@ -33,7 +33,7 @@ func main() {
 	// blog
 	r.HandleFunc("/create-blog/{UserID}", controllers.Authorize(controllers.CreateBlog))
 	r.HandleFunc("/delete-blog", controllers.Authorize(controllers.DeleteBlog))
-	r.HandleFunc("/blog-of-topic/{TopicID}", controllers.BlogOfTopic)
+	r.HandleFunc("/blog-of-topic/{TopicID}/{page}/{page_size}", controllers.BlogOfTopic)
 	r.HandleFunc("/blogs-of-user/{UserID}", controllers.BlogOfUser)
 
 	r.HandleFunc("/thumb-up-tapped", controllers.Authorize(controllers.ThumbUpTapped))

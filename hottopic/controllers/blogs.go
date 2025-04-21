@@ -24,9 +24,14 @@ func BlogOfTopic(w http.ResponseWriter, r *http.Request) {
 	}
 	defer ss.Close()
 	blogs := bs.FindByTopic(topid)
+	pagedBlogs, e := paginate(blogs, r)
+	if e != nil {
+		http.Error(w, err.Error(), http.StatusInternalServerError)
+		return
+	}
 	w.Header().Set("Content-Type", "application/json")
 	w.WriteHeader(http.StatusOK)
-	json.NewEncoder(w).Encode(blogs)
+	json.NewEncoder(w).Encode(pagedBlogs)
 }
 
 func BlogOfUser(w http.ResponseWriter, r *http.Request) {

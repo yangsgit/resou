@@ -28,7 +28,7 @@ func (bs *ThumbUpService) RemoveThumbUp(thumbUp BlogThumbUp) error {
 
 func (bs *ThumbUpService) CheckThumbCount(blogID uint) uint {
 	var count int64
-	err := bs.db.Where("blog_id = ?", blogID).Count(&count).Error
+	err := bs.db.Table("blog_thumb_ups").Where("blog_id = ?", blogID).Count(&count).Error
 	if err != nil {
 		return 0
 	}

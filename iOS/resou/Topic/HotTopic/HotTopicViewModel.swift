@@ -1,24 +1,44 @@
 import Foundation
 
+let PageSize = 10
+
 class HotTopicViewModel {
-    var topicsArray: [Topic] = []
-    var usersOfTopic: [User] = []
+    private(set) var topicsArray: [Topic] = []
+    private(set) var usersOfTopic: [User] = []
     var dataLoadComletionHander: ((CustomError?) -> Void)?
-    var topicType: TopicType = .HotTopic
+    private(set) var currentPage = 0
     
-    func loadTopics(topicType: TopicType) {
-        RequestManager.requestDecodableWithDecodableResponse(type: [Topic].self, webPath: topicType.webPath, webParameters: nil) {[weak self] result in
+    var topicType: TopicType = .HotTopic {
+        didSet {
+            resetData()
+        }
+    }
+    
+    func refreshData() {
+        self.resetData()
+        self.loadTopics()
+    }
+    
+    private func resetData() {
+        currentPage = 0
+        topicsArray = []
+        usersOfTopic = []
+    }
+    
+    func loadTopics() {
+        RequestManager.requestDecodableWithDecodableResponse(type: [Topic].self, webPath: topicType.webPath(page: currentPage), webParameters: nil) {[weak self] result in
             switch result {
             case .success(let topics):
-                self?.topicsArray = topics ?? []
-                self?.loadUsersOfTopics(usersID: self?.topicsArray.map{$0.UserID} ?? [])
+                guard let t = topics else {return}
+                self?.topicsArray.append(contentsOf: t)
+                self?.loadUsersOfTopics(usersID: t.map{$0.UserID})
             case .failure(let error):
-                if topicType == .FollowedTopic {
-                    self?.topicsArray = []
-                    self?.dataLoadComletionHander?(nil) // need a specific error code from backend then it can be recogized to bypass
-                }else {
-                    self?.dataLoadComletionHander?(error)
-                }
+//                if topicType == .FollowedTopic {
+//                    self?.topicsArray = []
+//                    self?.dataLoadComletionHander?(nil) // need a specific error code from backend then it can be recogized to bypass
+//                }else {
+                self?.dataLoadComletionHander?(error)
+//                }
             }
         }
     }
@@ -27,7 +47,7 @@ class HotTopicViewModel {
         RequestManager.requestJsonWithDecodableResponse(type: [User].self, webPath: .getUsers, webParameters: .getUsers(usersID: usersID)) {[weak self] result in
             switch result {
             case .success(let users):
-                self?.usersOfTopic = users ?? []
+                self?.usersOfTopic.append(contentsOf: users ?? [])
                 if let handler = self?.dataLoadComletionHander {
                     handler(nil)
                 }
@@ -37,18 +57,26 @@ class HotTopicViewModel {
         
         }
     }
+    
+    func loadMore() {
+        self.currentPage += 1
+        self.loadTopics()
+    }
 }
 
 enum TopicType {
     case HotTopic
     case FollowedTopic
+    case LatestTopic
     
-    var webPath: WebPath {
+    func webPath(page: Int) -> WebPath {
         switch self {
         case .HotTopic:
-            return .hotTopic(page: 0, pageSize: 100)
+            return .hotTopic(page: page, pageSize: PageSize)
         case .FollowedTopic:
             return .followedTopic(userID: ConfigurationManager.shared.myUserID!)
+        case .LatestTopic:
+            return .lastestTopic(page: page, pageSize: PageSize)
         }
     }
 }

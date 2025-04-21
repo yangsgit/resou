@@ -4,6 +4,8 @@ class BlogTableViewModel {
     let topic: Topic
     var topicUser: User?
     var isMyTopic: Bool
+    
+    private(set) var currentPage = 0
 
     init(topic: Topic, topicUser: User?, isMy: Bool = false) {
         self.topic = topic
@@ -15,9 +17,9 @@ class BlogTableViewModel {
     var blogUsers: [User] = []
     var thumbUPs: [ThumbUp] = [] // my thumb ups
     var thumbCount: [Blog: Int] = [:]
-    
+
     var loadDataCompletionHandler: ((CustomError?) -> Void)?
-    
+        
     func thumbUpTapped(thumbUp: ThumbUp, added: Bool) {
         if added {
             if !(self.thumbUPs.contains{$0.BlogID == thumbUp.BlogID} ) {
@@ -40,15 +42,20 @@ class BlogTableViewModel {
         }
     }
     
+    func loadMoreBlogs() {
+        currentPage += 1
+        startToloadBlogs()
+    }
+    
     // load data
     func startToloadBlogs() {
         
         // 1 load the blogs of the topic
         // 2 load the users of blogs
-        RequestManager.requestDecodableWithDecodableResponse(type: [Blog].self, webPath: .blogs(topicID: topic.ID), webParameters: nil, completionHandler: {[weak self] result in
+        RequestManager.requestDecodableWithDecodableResponse(type: [Blog].self, webPath: .blogs(topicID: topic.ID, page: currentPage, pageSize: PageSize), webParameters: nil, completionHandler: {[weak self] result in
             switch result {
             case .success(let blogs):
-                self?.blogs = blogs ?? []
+                self?.blogs.append(contentsOf: blogs ?? [])
                 self?.loadUsers()
                 self?.loadThumbUp(blogs: blogs ?? [])
             case .failure(let error):
@@ -84,7 +91,7 @@ class BlogTableViewModel {
             RequestManager.requestJsonWithDecodableResponse(type: [ThumbUp].self, webPath: .thumbUpCheck, webParameters: .thumbUpCheck(blogID: blogs.map{$0.ID})) {[weak self] result in
                 switch result {
                 case .success(let thumbupArray):
-                    self?.thumbUPs = thumbupArray ?? []
+                    self?.thumbUPs.append(contentsOf: thumbupArray ?? [])
                     if let handler = self?.loadDataCompletionHandler {
                         handler(nil)
                     }

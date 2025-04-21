@@ -22,6 +22,9 @@ class TopicWholeTableViewCell: UITableViewCell {
     }
     
     @IBAction func followTheTopic(_ sender: UIButton) {
+        if !AuthenticationManager.shared.isAuthenticated {
+            return
+        }
         if topicID > 0 {
             if let f = followed, f {
                 RequestManager.requestJsonWithDecodableResponse(type: FollowedTopic.self, webPath: .unFollowTheTopic, webParameters: .unfollowTopic(userID: ConfigurationManager.shared.myUserID!, topicID: topicID)) {[weak self] result in

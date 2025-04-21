@@ -26,9 +26,10 @@ enum WebPath {
     case unFollowTheTopic
     case checkIfFollowedTopic
     case followedTopic(userID: Int)
+    case lastestTopic(page: Int, pageSize: Int)
     
     // Blog
-    case blogs(topicID: Int)
+    case blogs(topicID: Int, page: Int, pageSize: Int)
     case blogsOfUser(userID: Int)
     case comments(blogID: String)
     case createBlog(userID: Int)
@@ -48,7 +49,8 @@ enum WebPath {
             .getUser,
             .updatePortrait,
             .topicsOfUser,
-            .followedTopic
+            .followedTopic,
+            .lastestTopic
             :
             return .get
         case .login,
@@ -83,8 +85,8 @@ enum WebPath {
             path = "/create-topic"
         case .hotTopic(let page, let pageSize):
             path = "/hot-topics/\(page)/\(pageSize)"
-        case .blogs(let topicID):
-            path = "/blog-of-topic/\(topicID)"
+        case .blogs(let topicID, let page, let pageSize):
+            path = "/blog-of-topic/\(topicID)/\(page)/\(pageSize)"
         case .comments(let blogID):
             path = "/comment-of-blog/\(blogID)"
         case .createBlog(let userID):
@@ -115,6 +117,8 @@ enum WebPath {
             path = "/thumb-up-check"
         case .thumbUpCount:
             path = "/thumb-up-count"
+        case .lastestTopic(let page, let pageSize):
+            path = "/new-topics/\(page)/\(pageSize)"
         }
         return domain + path
     }

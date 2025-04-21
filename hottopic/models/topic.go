@@ -3,6 +3,7 @@ package models
 import (
 	"bytes"
 	"gorm.io/gorm"
+	"net/http"
 	"sort"
 )
 
@@ -41,9 +42,9 @@ func (ts *TopicService) TodayTopics() ([]Topic, error) {
 	return topics, err
 }
 
-func (ts *TopicService) NewTopics() ([]Topic, error) {
+func (ts *TopicService) NewTopics(r *http.Request) ([]Topic, error) {
 	var topics []Topic
-	err := ts.db.Find(&topics).Error
+	err := ts.db.Scopes(Paginate(r)).Find(&topics).Error
 	if err != nil {
 		return topics, err
 	}
@@ -52,6 +53,8 @@ func (ts *TopicService) NewTopics() ([]Topic, error) {
 
 func (ts *TopicService) HotTopics() ([]Topic, error) {
 	var topics []Topic
+	//currentTime := time.Now()
+	//sevenDaysAgo := currentTime.AddDate(0, 0, -7)
 	err := ts.db.Find(&topics).Error
 	if err != nil {
 		return topics, err

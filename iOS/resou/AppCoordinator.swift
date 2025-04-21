@@ -16,4 +16,12 @@ class AppCoordinator {
         let vc = storyboard.instantiateViewController(withIdentifier: identifier)
         return vc
     }
+    
+    static func showAuthController(parent: UIViewController) {
+        if !AuthenticationManager.shared.isAuthenticated {
+            let auth = AppCoordinator.shared.authController
+            parent.present(auth, animated: true)
+            auth.navigationItem.hidesBackButton = true
+        }
+    }
 }

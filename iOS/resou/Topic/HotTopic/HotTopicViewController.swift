@@ -32,7 +32,7 @@ class HotTopicViewController: UIViewController {
         }
         
         self.startSpin()
-        viewModel.loadTopics(topicType: viewModel.topicType)
+        viewModel.loadTopics()
         titleButton.addTarget(self, action: #selector(clickOnButton), for: .touchUpInside)
         navigationItem.titleView = titleButton
         self.topicTableView.delegate = self
@@ -40,7 +40,7 @@ class HotTopicViewController: UIViewController {
     }
     
     @objc override func refresh(_ sender: AnyObject) {
-        viewModel.loadTopics(topicType: viewModel.topicType)
+        viewModel.refreshData()
     }
     
     private var narrowDown: Bool = true {
@@ -64,18 +64,26 @@ class HotTopicViewController: UIViewController {
     private func selectScope() {
         let alert = UIAlertController(title: nil, message: nil, preferredStyle: .actionSheet)
         
+        
         alert.addAction(UIAlertAction(title: "热门话题", style: .default , handler:{ (UIAlertAction)in
             self.changeTitle(with: "热门话题")
             self.viewModel.topicType = .HotTopic
-            self.viewModel.loadTopics(topicType: .HotTopic)
+            self.viewModel.loadTopics()
         }))
         
-        alert.addAction(UIAlertAction(title: "关注的话题", style: .default , handler:{ (UIAlertAction)in
-            self.viewModel.topicType = .FollowedTopic
-            self.viewModel.loadTopics(topicType: .FollowedTopic)
-            self.changeTitle(with: "关注的话题")
+        alert.addAction(UIAlertAction(title: "最新话题", style: .default , handler:{ (UIAlertAction)in
+            self.viewModel.topicType = .LatestTopic
+            self.viewModel.loadTopics()
+            self.changeTitle(with: "最新话题")
         }))
 
+        if AuthenticationManager.shared.isAuthenticated {
+            alert.addAction(UIAlertAction(title: "关注的话题", style: .default , handler:{ (UIAlertAction)in
+                self.viewModel.topicType = .FollowedTopic
+                self.viewModel.loadTopics()
+                self.changeTitle(with: "关注的话题")
+            }))
+        }
         alert.addAction(UIAlertAction(title: "取消", style: .cancel, handler:{ (UIAlertAction)in
             self.narrowDown = !self.narrowDown
         }))
@@ -115,6 +123,19 @@ extension HotTopicViewController: UITableViewDelegate, UITableViewDataSource {
         let vc = Coordinator.initializeViewController(with: "BlogViewController") as! BlogViewController
         vc.viewModel = BlogTableViewModel(topic: selectedTopic, topicUser: viewModel.usersOfTopic.first{$0.ID == selectedTopic.UserID})
         self.navigationController?.pushViewController(vc, animated: true)
+    }
+    
+    func scrollViewDidEndDragging(_ scrollView: UIScrollView, willDecelerate decelerate: Bool) {
+
+        // UITableView only moves in one direction, y axis
+        let currentOffset = scrollView.contentOffset.y
+        let maximumOffset = scrollView.contentSize.height - scrollView.frame.size.height
+
+        // Change 10.0 to adjust the distance from bottom
+        if maximumOffset - currentOffset <= 10.0 {
+            self.startSpin()
+            self.viewModel.loadMore()
+        }
     }
     
 }
