@@ -3,6 +3,7 @@ import UIKit
 
 class AuthenticationEntryController: UIViewController {
     let authManager = AuthenticationManager.shared
+    var willDismiss: (() -> Void)?
     
     override func viewDidAppear(_ animated: Bool) {
         if let tabBarController = self.tabBarController, let items = tabBarController.tabBar.items {
@@ -16,7 +17,7 @@ class AuthenticationEntryController: UIViewController {
         }
     }
     
-    func popSelf() {
+    func loginCompleteCallBack() {
         self.navigationController?.popToRootViewController(animated: false)
     }
 }

@@ -68,6 +68,9 @@ class MeTableViewController: UITableViewController {
             let auth = AppCoordinator.shared.authController
             self.navigationController?.pushViewController(auth, animated: false)
             auth.navigationItem.hidesBackButton = true
+            auth.willDismiss = {[weak self] in
+                self?.profileButton.setImage(self?.viewModel.profileImage, for: .normal)
+            }
         }
     }
     

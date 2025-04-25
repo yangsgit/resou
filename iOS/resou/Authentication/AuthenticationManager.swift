@@ -40,22 +40,8 @@ class AuthenticationManager {
                     let _ = self?.configuration.setValue(key: .profileImage, value: model.user.Portrait)
                 }
                 completionHandler(nil)
-                AppCoordinator.shared.authController.popSelf()
             case .failure(let error):
-                    completionHandler(error)
-            }
-        }
-        
-        RequestManager.requestDataWithJsonResponse(webPath: path, webParameters: parameters) { [weak self] (error, responseDict) in
-            if let error = error {
                 completionHandler(error)
-            }
-            if let token = responseDict?["token"] as? String,
-            let userID = responseDict?["userID"] as? Int {
-                let _ = self?.configuration.setValue(key: .jwt, value: token)
-                let _ = self?.configuration.setValue(key: .userID, value: userID)
-                completionHandler(nil)
-                AppCoordinator.shared.authController.popSelf()
             }
         }
     }

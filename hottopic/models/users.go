@@ -3,6 +3,7 @@ package models
 import (
 	"errors"
 	"gorm.io/gorm"
+	"time"
 )
 
 var (
@@ -55,8 +56,8 @@ func (us *UserService) AutoMigrate() error {
 }
 
 func (us *UserService) CreateAuthCode(verification *Verification) error {
-	if us.db.Model(&verification).Where("email = ?", verification.Email).Updates(&verification).RowsAffected == 0 {
-		err := us.db.Create(&verification).Error
+	if us.db.Table("verifications").Where("email = ?", verification.Email).Updates(&verification).RowsAffected == 0 {
+		err := us.db.Table("verifications").Create(&verification).Error
 		if err != nil {
 			panic(err)
 		}
@@ -64,11 +65,10 @@ func (us *UserService) CreateAuthCode(verification *Verification) error {
 	return nil
 }
 
-func (us *UserService) FindCodeByEmail(email string) uint {
+func (us *UserService) FindCodeByEmail(email string) (uint, error) {
 	var auth Verification
-	err := us.db.Where("email = ?", email).First(&auth).Error
-	if err != nil {
-		panic(err)
-	}
-	return auth.Code
+	now := time.Now()
+	lastMinute := now.Truncate(time.Minute).Add(-time.Second)
+	err := us.db.Where("email = ?", email).Where("created_at > ? OR updated_at > ?", lastMinute, lastMinute).First(&auth).Error
+	return auth.Code, err
 }

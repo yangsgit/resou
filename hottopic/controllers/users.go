@@ -7,7 +7,6 @@ import (
 	"github.com/golang-jwt/jwt"
 	"github.com/gorilla/mux"
 	gomail "gopkg.in/gomail.v2"
-	"hash/fnv"
 	"hottopic/models"
 	"math/rand"
 	"net/http"
@@ -178,8 +177,12 @@ func SignUp(w http.ResponseWriter, r *http.Request) {
 		panic(err)
 	}
 
-	hashedCode := us.FindCodeByEmail(user.Email)
-	if hash(uint(vcode)) == hashedCode {
+	foundcode, e := us.FindCodeByEmail(user.Email)
+	if e != nil {
+		http.Error(w, err.Error(), http.StatusInternalServerError)
+		return
+	}
+	if vcode == int(foundcode) {
 		us.Create(&user)
 		w.Header().Set("Content-Type", "application/json")
 		json.NewEncoder(w).Encode(user)
@@ -206,13 +209,17 @@ func SignIn(w http.ResponseWriter, r *http.Request) {
 	}
 	defer ss.Close()
 
-	code := us.FindCodeByEmail(authdetails.Email)
+	code, e := us.FindCodeByEmail(authdetails.Email)
+	if e != nil {
+		http.Error(w, e.Error(), http.StatusNotFound)
+		return
+	}
 	authUser, err1 := us.ByEmail(authdetails.Email)
 	if err1 != nil {
 		http.Error(w, err1.Error(), http.StatusNotFound)
 		return
 	}
-	if code != hash(authdetails.Code) {
+	if code != authdetails.Code {
 		http.Error(w, "Not Authorized", http.StatusInternalServerError)
 		return
 	}
@@ -333,7 +340,7 @@ func generateEmailCode(email string) (uint, error) {
 	us := ss.User
 	authCode := &models.Verification{
 		Email: email,
-		Code:  hash(code),
+		Code:  code,
 	}
 
 	err = us.CreateAuthCode(authCode)
@@ -343,9 +350,9 @@ func generateEmailCode(email string) (uint, error) {
 	return code, nil
 }
 
-func hash(code uint) uint {
-	h := fnv.New32a()
-	str := strconv.FormatUint(uint64(code), 10)
-	h.Write([]byte(str))
-	return uint(h.Sum32())
-}
+//func hash(code uint) uint {
+//	h := fnv.New32a()
+//	str := strconv.FormatUint(uint64(code), 10)
+//	h.Write([]byte(str))
+//	return uint(h.Sum32())
+//}

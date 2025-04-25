@@ -258,6 +258,53 @@
             endingLineNumber = "85"
             landmarkName = "render(viewModel:)"
             landmarkType = "7">
+            <Locations>
+               <Location
+                  uuid = "6DC6A52A-739C-4BF1-BCB2-4A8437151488 - 55b9c70b63087515"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "resou.TopicWholeTableViewCell.render(viewModel: resou.TopicCellViewModel) -&gt; ()"
+                  moduleName = "resou"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/yangli/Documents/Github/resou/iOS/resou/Topic/Blog/TopicWholeTableViewCell.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "85"
+                  endingLineNumber = "85"
+                  offsetFromSymbolStart = "2542">
+               </Location>
+               <Location
+                  uuid = "6DC6A52A-739C-4BF1-BCB2-4A8437151488 - badfd57bafcf3d45"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "closure #2 (Swift.Result&lt;Swift.Optional&lt;resou.FollowedTopic&gt;, resou.CustomError&gt;) -&gt; () in resou.TopicWholeTableViewCell.render(viewModel: resou.TopicCellViewModel) -&gt; ()"
+                  moduleName = "resou"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/yangli/Documents/Github/resou/iOS/resou/Topic/Blog/TopicWholeTableViewCell.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "85"
+                  endingLineNumber = "85"
+                  offsetFromSymbolStart = "191">
+               </Location>
+               <Location
+                  uuid = "6DC6A52A-739C-4BF1-BCB2-4A8437151488 - c68b7245aafcd9b3"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "closure #1 @Swift.MainActor () -&gt; () in closure #2 (Swift.Result&lt;Swift.Optional&lt;resou.FollowedTopic&gt;, resou.CustomError&gt;) -&gt; () in resou.TopicWholeTableViewCell.render(viewModel: resou.TopicCellViewModel) -&gt; ()"
+                  moduleName = "resou"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/yangli/Documents/Github/resou/iOS/resou/Topic/Blog/TopicWholeTableViewCell.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "85"
+                  endingLineNumber = "85"
+                  offsetFromSymbolStart = "77">
+               </Location>
+            </Locations>
          </BreakpointContent>
       </BreakpointProxy>
       <BreakpointProxy
